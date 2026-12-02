@@ -68,12 +68,12 @@ export function getHumanEncouragement(
   }
 
   if (completedCount < 5) {
-    return `Beau démarrage avec ${completedCount} île${completedCount > 1 ? 's' : ''} validée${completedCount > 1 ? 's' : ''}. Continuez à votre rythme, les automatismes se mettent déjà en place.`;
+    return `Beau démarrage avec ${completedCount} cours validé${completedCount > 1 ? 's' : ''}. Continuez à votre rythme, les automatismes se mettent déjà en place.`;
   }
 
   if (solvedDebugCount >= 3) {
-    return `Déjà ${completedCount} îles et ${solvedDebugCount} incidents résolus : vos réflexes techniques se renforcent à chaque atelier.`;
+    return `Déjà ${completedCount} cours et ${solvedDebugCount} incidents résolus : vos réflexes techniques se renforcent à chaque atelier.`;
   }
 
-  return `${completedCount} îles sur ${totalIslands} déjà validées — un pas de plus aujourd’hui et le cap suivant est à vous.`;
+  return `${completedCount} cours sur ${totalIslands} déjà validés — un pas de plus aujourd’hui et le cap suivant est à vous.`;
 }

@@ -5,6 +5,15 @@
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Archipel: teal = action, amber = earned */
+  --color-night: #07141f;
+  --color-island: #10293a;
+  --color-sea-text: #e8f1f5;
+  --color-sea-muted: #9db4c2;
+  --color-action: #2dd4bf;
+  --color-action-deep: #0f766e;
+  --color-reward: #fbbf6b;
 }
 
 @layer base {
@@ -136,23 +145,12 @@
 }
 
 .edtech-hero-surface {
-  background-color: #0a1324;
+  background-color: var(--color-night);
   background-image:
-    radial-gradient(ellipse 58% 82% at 84% 22%, rgba(14, 165, 233, 0.22), transparent 66%),
-    radial-gradient(ellipse 46% 68% at 14% 88%, rgba(16, 185, 129, 0.14), transparent 64%),
-    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-}
-
-.dark .edtech-hero-surface {
-  background-color: #070d19;
-  background-image:
-    radial-gradient(ellipse 58% 82% at 84% 22%, rgba(56, 189, 248, 0.2), transparent 66%),
-    radial-gradient(ellipse 46% 68% at 14% 88%, rgba(16, 185, 129, 0.13), transparent 64%),
-    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    radial-gradient(ellipse 70% 80% at 60% 70%, rgba(45, 212, 191, 0.1), transparent 70%),
+    linear-gradient(rgba(157, 180, 194, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(157, 180, 194, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 72px, 72px 72px;
 }
 
 .docket-stage-halo {

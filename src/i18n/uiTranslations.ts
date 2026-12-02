@@ -46,6 +46,13 @@ export type TranslationKey =
   | 'home.tabEssential'
   | 'home.tabMap'
   | 'home.tabCatalog'
+  | 'home.mapLabel'
+  | 'home.stepNetwork'
+  | 'home.stepTopology'
+  | 'home.stepDone'
+  | 'home.stepCurrent'
+  | 'home.stepTodo'
+  | 'home.listView'
   | 'home.essentialMode'
   | 'home.fullMode'
   | 'home.coursesValidated'
@@ -178,6 +185,13 @@ const FR: Dict = {
   'home.tabEssential': 'Essentiel',
   'home.tabMap': 'Carte visuelle',
   'home.tabCatalog': 'Catalogue (43)',
+  'home.mapLabel': 'Carte de votre parcours',
+  'home.stepNetwork': 'Fondations Réseau',
+  'home.stepTopology': 'Topologie 2D',
+  'home.stepDone': 'Validé',
+  'home.stepCurrent': 'En cours',
+  'home.stepTodo': 'À faire',
+  'home.listView': 'Voir en liste',
   'home.essentialMode': 'Vue essentielle',
   'home.fullMode': 'Mode complet',
   'home.coursesValidated': 'Cours validés',
@@ -309,6 +323,13 @@ const EN: Dict = {
   'home.tabEssential': 'Essential',
   'home.tabMap': 'Visual Map',
   'home.tabCatalog': 'Catalog (43)',
+  'home.mapLabel': 'Map of your learning path',
+  'home.stepNetwork': 'Network Basics',
+  'home.stepTopology': '2D Topology',
+  'home.stepDone': 'Done',
+  'home.stepCurrent': 'In progress',
+  'home.stepTodo': 'To do',
+  'home.listView': 'View as list',
   'home.essentialMode': 'Essential view',
   'home.fullMode': 'Full workspace',
   'home.coursesValidated': 'Courses completed',
@@ -440,6 +461,13 @@ const ES: Dict = {
   'home.tabEssential': 'Esencial',
   'home.tabMap': 'Mapa visual',
   'home.tabCatalog': 'Catálogo (43)',
+  'home.mapLabel': 'Mapa de tu ruta',
+  'home.stepNetwork': 'Fundamentos de red',
+  'home.stepTopology': 'Topología 2D',
+  'home.stepDone': 'Completado',
+  'home.stepCurrent': 'En curso',
+  'home.stepTodo': 'Pendiente',
+  'home.listView': 'Ver como lista',
   'home.essentialMode': 'Vista esencial',
   'home.fullMode': 'Modo completo',
   'home.coursesValidated': 'Cursos completados',
@@ -571,6 +599,13 @@ const DE: Dict = {
   'home.tabEssential': 'Kompakt',
   'home.tabMap': 'Übersichtskarte',
   'home.tabCatalog': 'Katalog (43)',
+  'home.mapLabel': 'Karte deines Lernpfads',
+  'home.stepNetwork': 'Netzwerk-Grundlagen',
+  'home.stepTopology': '2D-Topologie',
+  'home.stepDone': 'Erledigt',
+  'home.stepCurrent': 'Läuft',
+  'home.stepTodo': 'Offen',
+  'home.listView': 'Als Liste anzeigen',
   'home.essentialMode': 'Kompaktansicht',
   'home.fullMode': 'Vollansicht',
   'home.coursesValidated': 'Kurse abgeschlossen',
@@ -702,6 +737,13 @@ const AR: Dict = {
   'home.tabEssential': 'الأساسي',
   'home.tabMap': 'الخريطة المرئية',
   'home.tabCatalog': 'الفهرس (43)',
+  'home.mapLabel': 'خريطة مسارك',
+  'home.stepNetwork': 'أساسيات الشبكات',
+  'home.stepTopology': 'طوبولوجيا 2D',
+  'home.stepDone': 'مكتمل',
+  'home.stepCurrent': 'قيد التقدم',
+  'home.stepTodo': 'لم يبدأ',
+  'home.listView': 'عرض كقائمة',
   'home.essentialMode': 'العرض الأساسي',
   'home.fullMode': 'الوضع الكامل',
   'home.coursesValidated': 'الدورات المكتملة',
