@@ -117,7 +117,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={() => handleNav('archipel')}
-          className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-[-0.025em] text-slate-900 dark:text-white hover:text-[#0284C7] dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-[-0.025em] text-slate-900 dark:text-white hover:text-[#0369A1] dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0"
         >
           <span className="w-7 h-7 rounded-lg bg-[#0A1324] dark:bg-sky-500/15 border border-sky-500/30 text-[#38BDF8] inline-flex items-center justify-center shrink-0">
             <Hexagon className="w-4 h-4 fill-sky-400/20" />
@@ -128,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Zone 2: Clean Single-Line Nav Links */}
         <nav
           aria-label="Navigation principale"
-          className="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-5 text-[13px] lg:text-sm font-medium"
+          className="hidden xl:flex items-center gap-5 text-sm font-medium"
         >
           {PRIMARY_NAV_ITEMS.map((item) => {
             const active =
@@ -141,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => handleNav(item.id)}
                 className={`relative py-1 transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'text-[#0284C7] dark:text-sky-400 font-semibold'
+                    ? 'text-[#0369A1] dark:text-sky-400 font-semibold'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
                 }`}
               >
@@ -159,14 +159,17 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Zone 3: Language Switcher + Quiet Account Link + 1 Cyber Cyan Primary CTA */}
         <div className="flex items-center gap-2.5 lg:gap-3.5 shrink-0">
-          <LanguageSelector variant="compact" align="end" />
+          {/* Also in the menu drawer: no room for it here below 360px */}
+          <div className="max-[359px]:hidden">
+            <LanguageSelector variant="compact" align="end" />
+          </div>
 
           <button
             type="button"
             onClick={() => handleNav('classement')}
             className={`hidden xl:inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
               activeRoute === 'classement'
-                ? 'text-[#0284C7] dark:text-sky-400 font-semibold'
+                ? 'text-[#0369A1] dark:text-sky-400 font-semibold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
             }`}
           >
@@ -181,9 +184,9 @@ export const Header: React.FC<HeaderProps> = ({
               onOpenIsland(nextIslandId);
             }}
             title={`${t('header.openCourse')} : ${nextStepNumber ? `${String(nextStepNumber).padStart(2, '0')}. ` : ''}${lang === 'fr' ? getCourseName(nextIslandId) : nextCourseShortName}`}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] rounded-lg transition-colors whitespace-nowrap shrink-0 max-w-[175px] xl:max-w-[215px] tabular-nums"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors whitespace-nowrap shrink-0 max-w-[175px] xl:max-w-[215px] tabular-nums"
           >
-            <span className="truncate">
+            <span className="sr-only sm:not-sr-only sm:truncate">
               {nextStepNumber
                 ? `${t('header.coursePrefix')} ${String(nextStepNumber).padStart(2, '0')}`
                 : t('header.continue')}{' '}
@@ -199,7 +202,7 @@ export const Header: React.FC<HeaderProps> = ({
               setMobileMenuOpen((v) => !v);
             }}
             aria-label={mobileMenuOpen ? t('header.closeMenu') : t('header.openMenu')}
-            className="md:hidden p-2 -mr-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors shrink-0"
+            className="xl:hidden p-2 -mr-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors shrink-0"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -208,7 +211,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] px-4 py-4 space-y-4 shadow-lg">
+        <div className="xl:hidden bg-white dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] px-4 py-4 space-y-4 shadow-lg">
           <div className="grid grid-cols-2 gap-2">
             {PRIMARY_NAV_ITEMS.map((item) => {
               const active =
@@ -221,7 +224,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() => handleNav(item.id)}
                   className={`px-3 py-2.5 rounded-lg text-left text-sm font-semibold transition-colors ${
                     active
-                      ? 'bg-sky-50 dark:bg-sky-500/15 text-[#0284C7] dark:text-sky-400'
+                      ? 'bg-sky-50 dark:bg-sky-500/15 text-[#0369A1] dark:text-sky-400'
                       : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                   }`}
                 >
@@ -275,7 +278,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-100 dark:bg-white/[0.06] text-slate-800 dark:text-slate-200"
               >
-                <Search className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-400" />
+                <Search className="w-3.5 h-3.5 text-[#0369A1] dark:text-sky-400" />
                 Recherche
               </button>
             )}
@@ -303,7 +306,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-100 dark:bg-white/[0.06] text-slate-800 dark:text-slate-200"
               >
-                <Compass className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-400" />
+                <Compass className="w-3.5 h-3.5 text-[#0369A1] dark:text-sky-400" />
                 Test niveau
               </button>
             )}
@@ -374,7 +377,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium ${
                   learningTourActive
-                    ? 'bg-sky-50 dark:bg-sky-500/15 text-[#0284C7] dark:text-sky-400'
+                    ? 'bg-sky-50 dark:bg-sky-500/15 text-[#0369A1] dark:text-sky-400'
                     : 'bg-slate-100 dark:bg-white/[0.06] text-slate-800 dark:text-slate-200'
                 }`}
               >

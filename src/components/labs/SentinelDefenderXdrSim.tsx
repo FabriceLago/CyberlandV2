@@ -734,7 +734,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
               }}
               className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                 active
-                  ? 'bg-white dark:bg-[#0F1626] text-[#0284C7] dark:text-sky-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#0F1626] text-[#0369A1] dark:text-sky-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -775,7 +775,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                   <button
                     type="button"
                     onClick={() => handleRunKql()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white font-sans text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0369A1] hover:bg-[#075985] text-white font-sans text-xs font-semibold"
                   >
                     <Play className="w-3 h-3" />
                     Exécuter la requête KQL
@@ -1117,7 +1117,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                 <button
                   type="button"
                   onClick={handleDeployAnalytic}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1]"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985]"
                 >
                   <Zap className="w-3.5 h-3.5" />
                   Simuler sur 24h &amp; Déployer la règle Sentinel
@@ -1194,7 +1194,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
               <button
                 type="button"
                 onClick={handleRunSoarAndClose}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985]"
               >
                 <Play className="w-3.5 h-3.5" />
                 Exécuter le Playbook Logic App &amp; Clôturer INC-4082
@@ -1223,7 +1223,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Objectifs SC-200 (Sentinel + XDR)
               </h3>
-              <span className="font-mono text-xs font-semibold text-[#0284C7] dark:text-sky-400 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-[#0369A1] dark:text-sky-400 tabular-nums">
                 {completedCount}/{objectives.length}
               </span>
             </div>

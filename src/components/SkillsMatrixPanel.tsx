@@ -218,7 +218,7 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
           <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
             Couverture MITRE ATT&amp;CK
           </p>
-          <p className="mt-1 font-display text-2xl font-bold text-[#0284C7] dark:text-sky-400 tabular-nums">
+          <p className="mt-1 font-display text-2xl font-bold text-[#0369A1] dark:text-sky-400 tabular-nums">
             {mitreCoveredCount} / {MITRE_TACTICS.length}
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -255,11 +255,11 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="text-xs font-mono text-[#0284C7] dark:text-sky-400">
+            <p className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
               Skills Matrix · 8 domaines opérationnels
             </p>
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Layers className="w-5 h-5 text-[#0284C7] dark:text-sky-400" />
+              <Layers className="w-5 h-5 text-[#0369A1] dark:text-sky-400" />
               Matrice de Compétences par Métier
             </h2>
           </div>
@@ -282,7 +282,7 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
                       {dom.inProgressCount > 0 ? ` · ${dom.inProgressCount} en cours` : ''}
                     </p>
                   </div>
-                  <span className="font-mono text-sm font-bold text-[#0284C7] dark:text-sky-400 tabular-nums shrink-0">
+                  <span className="font-mono text-sm font-bold text-[#0369A1] dark:text-sky-400 tabular-nums shrink-0">
                     {dom.pct}%
                   </span>
                 </div>
@@ -314,7 +314,7 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
                     playClick();
                     onOpenIsland(dom.nextIslandId);
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] dark:text-sky-400 hover:underline whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0369A1] dark:text-sky-400 hover:underline whitespace-nowrap shrink-0"
                 >
                   Pratiquer
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -329,11 +329,11 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="text-xs font-mono text-[#0284C7] dark:text-sky-400">
+            <p className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
               Cartographie Défensive · MITRE ATT&amp;CK Enterprise
             </p>
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Crosshair className="w-5 h-5 text-[#0284C7] dark:text-sky-400" />
+              <Crosshair className="w-5 h-5 text-[#0369A1] dark:text-sky-400" />
               Carte Thermique des 10 Tactiques ATT&amp;CK
             </h2>
           </div>
@@ -374,7 +374,7 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
               >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2 text-xs font-mono tabular-nums">
-                    <span className="font-bold text-[#0284C7] dark:text-sky-400">
+                    <span className="font-bold text-[#0369A1] dark:text-sky-400">
                       {tactic.tacticId}
                     </span>
                     <span className="font-bold text-slate-700 dark:text-slate-200">
@@ -397,7 +397,7 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
                     <span className="tabular-nums">
                       {tactic.covered}/{tactic.islandIds.length} modules
                     </span>
-                    <span className="inline-flex items-center gap-0.5 text-[#0284C7] dark:text-sky-400">
+                    <span className="inline-flex items-center gap-0.5 text-[#0369A1] dark:text-sky-400">
                       {tactic.pct >= 75 ? (
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                       ) : (

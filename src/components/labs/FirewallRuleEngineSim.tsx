@@ -434,7 +434,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
               playClick();
               updateRules(() => ZERO_TRUST_PRESET);
             }}
-            className="px-3 py-2 text-xs font-semibold rounded-lg text-white bg-[#0284C7] hover:bg-[#0369A1]"
+            className="px-3 py-2 text-xs font-semibold rounded-lg text-white bg-[#0369A1] hover:bg-[#075985]"
           >
             Modèle Zero Trust
           </button>
@@ -666,7 +666,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
             </label>
             <button
               type="submit"
-              className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg text-white bg-[#0284C7] hover:bg-[#0369A1]"
+              className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg text-white bg-[#0369A1] hover:bg-[#075985]"
             >
               <Plus className="w-3.5 h-3.5" />
               Ajouter
@@ -692,7 +692,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
                   onClick={() => handleRunPacket(pkt)}
                   className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
                     selected
-                      ? 'bg-[#0284C7] text-white'
+                      ? 'bg-[#0369A1] text-white'
                       : 'bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/10'
                   }`}
                 >
@@ -772,7 +772,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
               Audit de conformité Pare-feu
             </h3>
-            <span className="font-mono text-xs font-semibold text-[#0284C7] dark:text-sky-400 tabular-nums">
+            <span className="font-mono text-xs font-semibold text-[#0369A1] dark:text-sky-400 tabular-nums">
               {passedChecks}/{complianceChecks.length}
             </span>
           </div>

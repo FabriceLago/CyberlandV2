@@ -243,7 +243,7 @@ export const QuizAndSheetsView: React.FC<QuizAndSheetsViewProps> = ({
 
         {/* Audience or Mode segmented selector */}
         <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-200/80 dark:bg-slate-800 rounded-lg">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-200/80 dark:bg-slate-800 rounded-lg">
             <button
               type="button"
               onClick={() => {
@@ -340,7 +340,7 @@ export const QuizAndSheetsView: React.FC<QuizAndSheetsViewProps> = ({
             <div
               role="tablist"
               aria-label="Choisir le public cible"
-              className="inline-flex items-center gap-1 p-1 bg-slate-200/80 dark:bg-slate-800 rounded-lg"
+              className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-200/80 dark:bg-slate-800 rounded-lg"
             >
               {(
                 [

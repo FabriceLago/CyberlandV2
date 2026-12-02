@@ -123,11 +123,11 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
       {/* Header + Mode Switcher */}
       <div className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-mono font-semibold text-[#0284C7] dark:text-sky-400">
+          <p className="text-xs font-mono font-semibold text-[#0369A1] dark:text-sky-400">
             Préparation Carrière · Certifications &amp; Recrutement Cyber
           </p>
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <GraduationCap className="w-5 h-5 text-[#0284C7] dark:text-sky-400" />
+            <GraduationCap className="w-5 h-5 text-[#0369A1] dark:text-sky-400" />
             Examens Blancs Certifications &amp; Simulateur d’Entretien Technique
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -148,7 +148,7 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <Award className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-400" />
+            <Award className="w-3.5 h-3.5 text-[#0369A1] dark:text-sky-400" />
             Examens Blancs (4)
           </button>
           <button
@@ -163,7 +163,7 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <Briefcase className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-400" />
+            <Briefcase className="w-3.5 h-3.5 text-[#0369A1] dark:text-sky-400" />
             Entretien Technique
           </button>
         </div>
@@ -191,7 +191,7 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="font-bold text-[#0284C7] dark:text-sky-400">{cert.code}</span>
+                    <span className="font-bold text-[#0369A1] dark:text-sky-400">{cert.code}</span>
                     <span className="text-slate-500">{cert.vendor}</span>
                   </div>
                   <div className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
@@ -209,7 +209,7 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
           <section className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-6 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/70 dark:border-white/[0.06]">
               <div>
-                <div className="text-xs font-mono text-[#0284C7] dark:text-sky-400">
+                <div className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
                   Examen Blanc · {activeCert.code} · Seuil de réussite {activeCert.passPercent}%
                 </div>
                 <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
@@ -305,7 +305,7 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
                   type="button"
                   disabled={activeCert.questions.some((q) => answers[q.id] === undefined)}
                   onClick={handleSubmitCert}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] disabled:opacity-40 rounded-lg transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] disabled:opacity-40 rounded-lg transition-colors"
                 >
                   <ClipboardCheck className="w-4 h-4" />
                   Corriger et générer mon plan de révision
@@ -380,7 +380,7 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
                   }}
                   className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors ${
                     roleFilter === r.id
-                      ? 'bg-[#0284C7] text-white'
+                      ? 'bg-[#0369A1] text-white'
                       : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
@@ -405,7 +405,7 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
                         : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
                     }`}
                   >
-                    <div className="text-[11px] font-mono text-[#0284C7] dark:text-sky-400">
+                    <div className="text-[11px] font-mono text-[#0369A1] dark:text-sky-400">
                       {q.roleId.toUpperCase()} · {q.difficulty} · Cours #{q.courseId}
                     </div>
                     <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 leading-snug line-clamp-3">
@@ -420,7 +420,7 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
           {/* Right: Interview Response & Live Rubric */}
           <section className="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-6 space-y-5">
             <div className="space-y-2">
-              <div className="text-xs font-mono text-[#0284C7] dark:text-sky-400">
+              <div className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
                 Question Recruteur · Niveau {activeInterviewQ.difficulty}
               </div>
               <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white leading-snug">
@@ -452,7 +452,7 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
                 <span className="font-bold text-slate-700 dark:text-slate-200">
                   Grille de points clés attendus par le jury
                 </span>
-                <span className="font-bold text-[#0284C7] dark:text-sky-400">
+                <span className="font-bold text-[#0369A1] dark:text-sky-400">
                   Couverture : {interviewScorePct}%
                 </span>
               </div>
@@ -486,7 +486,7 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
                     [activeInterviewQ.id]: !prev[activeInterviewQ.id],
                   }));
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 {revealedAnswers[activeInterviewQ.id]
@@ -500,7 +500,7 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
                   playClick();
                   onOpenIsland(activeInterviewQ.courseId);
                 }}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] dark:text-sky-400 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0369A1] dark:text-sky-400 hover:underline"
               >
                 Revoir le Cours #{activeInterviewQ.courseId}
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -515,7 +515,7 @@ export const CertInterviewPanel: React.FC<CertInterviewPanelProps> = ({
                 <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
                   {activeInterviewQ.modelAnswer}
                 </p>
-                <div className="pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-[#0284C7] dark:text-sky-400 font-medium">
+                <div className="pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-[#0369A1] dark:text-sky-400 font-medium">
                   Conseil recruteur : {activeInterviewQ.proTip}
                 </div>
               </div>

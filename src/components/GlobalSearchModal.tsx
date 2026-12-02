@@ -30,6 +30,7 @@ import { LabTab } from './LabsHubView';
 import { AppRoute } from './Header';
 import { ProSuiteTab } from './ProSuiteView';
 import { playClick } from '../utils/sound';
+import { ModalDialog } from './ModalDialog';
 
 type SearchCategory = 'all' | 'courses' | 'labs' | 'missions' | 'glossary' | 'tools';
 
@@ -626,21 +627,20 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   const renderCategoryIcon = (cat: SearchEntry['category'], id: string) => {
     if (id === 'tool-daily') return <Flame className="w-4 h-4 text-amber-500 shrink-0" />;
     if (id === 'tool-passport') return <Share2 className="w-4 h-4 text-emerald-500 shrink-0" />;
-    if (id === 'tool-placement') return <Compass className="w-4 h-4 text-[#0284C7] dark:text-sky-400 shrink-0" />;
+    if (id === 'tool-placement') return <Compass className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0" />;
     if (id === 'tool-certificate') return <Award className="w-4 h-4 text-amber-500 shrink-0" />;
-    if (id === 'tool-cheatsheet') return <FileText className="w-4 h-4 text-[#0284C7] dark:text-sky-400 shrink-0" />;
-    if (cat === 'courses') return <BookOpen className="w-4 h-4 text-[#0284C7] dark:text-sky-400 shrink-0" />;
+    if (id === 'tool-cheatsheet') return <FileText className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0" />;
+    if (cat === 'courses') return <BookOpen className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0" />;
     if (cat === 'labs') return <TerminalSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />;
     if (cat === 'missions') return <FileSearch className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />;
     if (cat === 'glossary') return <Bug className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />;
-    return <Compass className="w-4 h-4 text-[#0284C7] dark:text-sky-400 shrink-0" />;
+    return <Compass className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0" />;
   };
 
   return (
-    <div
+    <ModalDialog
+      onClose={onClose}
       className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-start justify-center pt-[8vh] sm:pt-[11vh] px-4"
-      role="dialog"
-      aria-modal="true"
       aria-label="Recherche globale Cyberland"
       onClick={onClose}
     >
@@ -650,7 +650,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
       >
         {/* Search Input Header */}
         <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-white/10">
-          <Search className="w-5 h-5 text-[#0284C7] dark:text-sky-400 shrink-0" />
+          <Search className="w-5 h-5 text-[#0369A1] dark:text-sky-400 shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -692,7 +692,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-[#0284C7] text-white'
+                    ? 'bg-[#0369A1] text-white'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06]'
                 }`}
               >
@@ -748,7 +748,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                   <ArrowRight
                     className={`w-4 h-4 shrink-0 transition-transform ${
                       active
-                        ? 'text-[#0284C7] dark:text-sky-400 translate-x-0.5'
+                        ? 'text-[#0369A1] dark:text-sky-400 translate-x-0.5'
                         : 'text-slate-300 dark:text-slate-600'
                     }`}
                   />
@@ -768,6 +768,6 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           </span>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 };

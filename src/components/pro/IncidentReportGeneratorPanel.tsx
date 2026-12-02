@@ -172,7 +172,7 @@ export const IncidentReportGeneratorPanel: React.FC<IncidentReportGeneratorPanel
           <button
             type="button"
             onClick={handleDownloadMarkdown}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg text-white bg-[#0284C7] hover:bg-[#0369A1]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg text-white bg-[#0369A1] hover:bg-[#075985]"
           >
             <Download className="w-3.5 h-3.5" />
             Télécharger .md

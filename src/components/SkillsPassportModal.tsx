@@ -18,6 +18,7 @@ import { PlacementProfileResult, SKILL_PILLAR_META, SkillPillar } from '../data/
 import { useLanguage } from '../i18n/LanguageContext';
 import { sanitizeFilenameSlug, sanitizeXmlText } from '../utils/safeExport';
 import { playClick } from '../utils/sound';
+import { ModalDialog } from './ModalDialog';
 
 export interface PassportSnapshot {
   name: string;
@@ -251,15 +252,6 @@ export const SkillsPassportModal: React.FC<SkillsPassportModalProps> = ({
     }).length;
   }, [snapshot.totalXp]);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
-  }, [isOpen, onClose]);
-
   if (!isOpen) return null;
 
   const copyShareLink = async () => {
@@ -336,10 +328,9 @@ export const SkillsPassportModal: React.FC<SkillsPassportModalProps> = ({
   const isIntegrityVerified = snapshot.integrityVerified !== false;
 
   return (
-    <div
+    <ModalDialog
+      onClose={onClose}
       className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4"
-      role="dialog"
-      aria-modal="true"
       aria-label="Passeport de compétences Cyberland"
       onClick={onClose}
     >
@@ -415,7 +406,7 @@ export const SkillsPassportModal: React.FC<SkillsPassportModalProps> = ({
             </div>
             <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.02]">
               <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">Série &amp; CTF</p>
-              <p className="font-mono text-xl font-bold text-[#0284C7] dark:text-sky-400 tabular-nums mt-0.5">
+              <p className="font-mono text-xl font-bold text-[#0369A1] dark:text-sky-400 tabular-nums mt-0.5">
                 {snapshot.dailyStreak}j · {snapshot.ctfFlagsCount}★
               </p>
             </div>
@@ -446,7 +437,7 @@ export const SkillsPassportModal: React.FC<SkillsPassportModalProps> = ({
                       <span className="font-semibold text-slate-800 dark:text-slate-200">
                         {SKILL_PILLAR_META[pillar].label}
                       </span>
-                      <span className="font-mono font-bold tabular-nums text-[#0284C7] dark:text-sky-400">
+                      <span className="font-mono font-bold tabular-nums text-[#0369A1] dark:text-sky-400">
                         {pct}%
                       </span>
                     </div>
@@ -485,7 +476,7 @@ export const SkillsPassportModal: React.FC<SkillsPassportModalProps> = ({
             <button
               type="button"
               onClick={copyShareLink}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0369A1] hover:bg-[#075985] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
             >
               {copiedMode === 'link' ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
               <span>{copiedMode === 'link' ? t('passport.linkCopied') : t('passport.copyLink')}</span>
@@ -523,6 +514,6 @@ export const SkillsPassportModal: React.FC<SkillsPassportModalProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 };

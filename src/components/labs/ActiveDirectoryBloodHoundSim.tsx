@@ -299,11 +299,11 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
       {/* Header */}
       <div className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-mono font-semibold text-[#0284C7] dark:text-sky-400">
+          <p className="text-xs font-mono font-semibold text-[#0369A1] dark:text-sky-400">
             Purple Team AD · BloodHound + Windows Security Event Logs
           </p>
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <FolderTree className="w-5 h-5 text-[#0284C7] dark:text-sky-400" />
+            <FolderTree className="w-5 h-5 text-[#0369A1] dark:text-sky-400" />
             Simulateur Active Directory &amp; Graphe BloodHound
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -506,7 +506,7 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
         {/* Selected Node Details */}
         <aside className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-4">
           <div className="space-y-1">
-            <div className="text-xs font-mono text-[#0284C7] dark:text-sky-400">
+            <div className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
               Objet AD · {selectedNode.type} · {selectedNode.tier}
             </div>
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
@@ -539,7 +539,7 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
         <section className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-[#0284C7] dark:text-sky-400" />
+              <Terminal className="w-4 h-4 text-[#0369A1] dark:text-sky-400" />
               Journaux Windows Security (DC01 &amp; SRV-APP02)
             </h3>
             <div className="flex flex-wrap items-center gap-1">
@@ -553,7 +553,7 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
                   }}
                   className={`px-2 py-1 text-[11px] font-mono font-semibold rounded-md transition-colors ${
                     eventFilter === eid
-                      ? 'bg-[#0284C7] text-white'
+                      ? 'bg-[#0369A1] text-white'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                   }`}
                 >
@@ -598,7 +598,7 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
         <section className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-4">
           <div className="space-y-1">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <KeyRound className="w-4 h-4 text-[#0284C7] dark:text-sky-400" />
+              <KeyRound className="w-4 h-4 text-[#0369A1] dark:text-sky-400" />
               Console de durcissement Active Directory (PowerShell / GPO)
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -631,7 +631,7 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
                       <button
                         type="button"
                         onClick={() => handleApplyRemediation(rem.id)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors whitespace-nowrap shrink-0"
                       >
                         <Lock className="w-3.5 h-3.5" />
                         Durcir AD

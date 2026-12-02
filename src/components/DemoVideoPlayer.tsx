@@ -31,6 +31,7 @@ import { AppRoute } from './Header';
 import { EASE_SWISS } from './MotionPrimitives';
 import { useLanguage } from '../i18n/LanguageContext';
 import { playClick, playSuccess } from '../utils/sound';
+import { ModalDialog } from './ModalDialog';
 
 interface DemoVideoPlayerProps {
   onNavigate?: (route: AppRoute) => void;
@@ -666,9 +667,8 @@ export const DemoVideoModal: React.FC<DemoVideoModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <ModalDialog
+      onClose={onClose}
       aria-label="Vidéo démo interactive Cyberland de 5 minutes"
       className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
     >
@@ -680,6 +680,6 @@ export const DemoVideoModal: React.FC<DemoVideoModalProps> = ({
           onCloseModal={onClose}
         />
       </div>
-    </div>
+    </ModalDialog>
   );
 };

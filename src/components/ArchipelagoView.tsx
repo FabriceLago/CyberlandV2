@@ -1064,7 +1064,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                   }}
                   className={`px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 border-b-2 ${
                     active
-                      ? 'border-[#0284C7] text-[#0284C7] dark:text-sky-400 dark:border-sky-400'
+                      ? 'border-[#0284C7] text-[#0369A1] dark:text-sky-400 dark:border-sky-400'
                       : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -1084,7 +1084,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                 }}
                 className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 hover:border-[#0284C7] dark:hover:border-sky-400 transition-colors whitespace-nowrap"
               >
-                <Search className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-400 shrink-0" />
+                <Search className="w-3.5 h-3.5 text-[#0369A1] dark:text-sky-400 shrink-0" />
                 <span>{t('header.search')}</span>
                 <kbd className="hidden md:inline font-mono text-[10px] text-slate-400 border border-slate-200 dark:border-white/10 rounded px-1">
                   Ctrl K
@@ -1109,7 +1109,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                 playClick();
                 onOpenExam();
               }}
-              className="font-semibold text-[#0284C7] dark:text-sky-400 hover:underline whitespace-nowrap"
+              className="font-semibold text-[#0369A1] dark:text-sky-400 hover:underline whitespace-nowrap"
             >
               Examen Blanc (/20) →
             </button>
@@ -1201,7 +1201,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                                 : node.done
                                 ? 'bg-emerald-100 dark:bg-emerald-500/20 border-2 border-emerald-400 text-emerald-700 dark:text-emerald-300'
                                 : isCurrent
-                                ? 'bg-[#0284C7] text-white ring-4 ring-sky-100 dark:ring-sky-500/30'
+                                ? 'bg-[#0369A1] text-white ring-4 ring-sky-100 dark:ring-sky-500/30'
                                 : 'bg-[#EFF6FF] dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 group-hover:border-[#0284C7]'
                             } ${
                               isSelected
@@ -1227,8 +1227,8 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                           <span
                             className={`mt-2 text-xs font-semibold whitespace-nowrap px-1.5 py-0.5 rounded transition-colors ${
                               isSelected
-                                ? 'text-[#0284C7] dark:text-sky-400'
-                                : 'text-slate-700 dark:text-slate-300 group-hover:text-[#0284C7] dark:group-hover:text-sky-400'
+                                ? 'text-[#0369A1] dark:text-sky-400'
+                                : 'text-slate-700 dark:text-slate-300 group-hover:text-[#0369A1] dark:group-hover:text-sky-400'
                             }`}
                           >
                             {node.shortTitle}
@@ -1266,7 +1266,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                                 : node.done
                                 ? 'bg-emerald-100 text-emerald-700'
                                 : isCurrent
-                                ? 'bg-[#0284C7] text-white'
+                                ? 'bg-[#0369A1] text-white'
                                 : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                             }`}
                           >
@@ -1309,7 +1309,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                           className={`font-semibold ${
                             selectedMilestone.done
                               ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-[#0284C7] dark:text-sky-400'
+                              : 'text-[#0369A1] dark:text-sky-400'
                           }`}
                         >
                           {selectedMilestone.done ? 'Étape validée' : 'Jalon sélectionné'}
@@ -1338,7 +1338,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                               className={`inline-flex items-center gap-1 font-semibold hover:underline ${
                                 sub.done
                                   ? 'text-emerald-700 dark:text-emerald-400'
-                                  : 'text-[#0284C7] dark:text-sky-400'
+                                  : 'text-[#0369A1] dark:text-sky-400'
                               }`}
                             >
                               <span className="font-mono">{sub.done ? '✓' : '→'}</span>
@@ -1355,7 +1355,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                         playClick();
                         selectedMilestone.onLaunch();
                       }}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
                     >
                       {selectedMilestone.ctaLabel}
                       <ArrowRight className="w-4 h-4 shrink-0" />
@@ -1417,7 +1417,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                         }}
                         className="w-full pt-2 mt-1 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between gap-2 text-left group"
                       >
-                        <span className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200 font-medium group-hover:text-[#0284C7] dark:group-hover:text-sky-400 transition-colors">
+                        <span className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200 font-medium group-hover:text-[#0369A1] dark:group-hover:text-sky-400 transition-colors">
                           <Flame className="w-4 h-4 text-amber-500 shrink-0" />
                           <span>Défi du jour · {dailyStreak}j</span>
                         </span>
@@ -1425,7 +1425,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                           className={`font-mono text-xs font-semibold tabular-nums ${
                             dailyCompletedDate === getTodayDateKey()
                               ? 'text-emerald-600 dark:text-emerald-400'
-                              : 'text-[#0284C7] dark:text-sky-400'
+                              : 'text-[#0369A1] dark:text-sky-400'
                           }`}
                         >
                           {dailyCompletedDate === getTodayDateKey() ? 'Validé ✓' : '+40 XP →'}
@@ -1440,7 +1440,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                       playClick();
                       handleTriggerEssentialNextAction();
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] rounded-lg transition-colors whitespace-nowrap"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors whitespace-nowrap"
                   >
                     Reprendre le parcours
                     <ArrowRight className="w-4 h-4 shrink-0" />
@@ -1510,7 +1510,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                         playClick();
                         onOpenCertificate();
                       }}
-                      className="inline-flex items-center gap-1.5 font-semibold text-[#0284C7] dark:text-sky-400 hover:underline whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#0369A1] dark:text-sky-400 hover:underline whitespace-nowrap"
                     >
                       <Award className="w-3.5 h-3.5 shrink-0" />
                       Mon Diplôme
@@ -1561,10 +1561,10 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                   className="text-left p-5 sm:p-6 rounded-2xl bg-sky-50/80 dark:bg-sky-500/[0.08] border border-sky-200/80 dark:border-sky-400/20 hover:border-[#0284C7] dark:hover:border-sky-400 transition-colors flex flex-col justify-between gap-4"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="w-10 h-10 rounded-xl bg-white dark:bg-[#0B0F1A] border border-sky-200/80 dark:border-sky-400/20 inline-flex items-center justify-center text-[#0284C7] dark:text-sky-400">
+                    <span className="w-10 h-10 rounded-xl bg-white dark:bg-[#0B0F1A] border border-sky-200/80 dark:border-sky-400/20 inline-flex items-center justify-center text-[#0369A1] dark:text-sky-400">
                       <Briefcase className="w-5 h-5" />
                     </span>
-                    <span className="font-mono text-xs font-semibold text-[#0284C7] dark:text-sky-300 tabular-nums">
+                    <span className="font-mono text-xs font-semibold text-[#0369A1] dark:text-sky-300 tabular-nums">
                       {completedImmersionDaysCount}/{IMMERSION_DAYS.length} jours
                     </span>
                   </div>
@@ -1618,7 +1618,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                 className="text-left p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#101728] border border-slate-200/90 dark:border-white/[0.08] hover:border-[#0284C7] dark:hover:border-sky-400 transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] inline-flex items-center justify-center text-[#0284C7] dark:text-sky-400">
+                  <span className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] inline-flex items-center justify-center text-[#0369A1] dark:text-sky-400">
                     <TerminalSquare className="w-5 h-5" />
                   </span>
                   <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
@@ -1754,7 +1754,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                           : done
                           ? 'bg-emerald-600 border-emerald-300 text-white z-10'
                           : isNext
-                          ? 'bg-[#0284C7] border-white text-white z-10'
+                          ? 'bg-[#0369A1] border-white text-white z-10'
                           : 'bg-[#0B1220]/90 border-white/35 text-white hover:bg-[#0B1220] z-10'
                       }`}
                     >
@@ -1787,7 +1787,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                   ).padStart(2, '0');
                   return (
                 <div className="space-y-4">
-                  <p className="text-xs font-semibold text-[#0284C7] dark:text-sky-400">
+                  <p className="text-xs font-semibold text-[#0369A1] dark:text-sky-400">
                     {t('header.openCourse')}
                   </p>
 
@@ -1811,7 +1811,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                             ? activePhaseLoc.title.replace(/^(Palier|Phase|Nivel|Stufe|المرحلة)\s*\d+\s*·\s*/i, '')
                             : activeLoc.category}
                         </span>
-                        <span className="font-mono tabular-nums text-[#0284C7] dark:text-sky-400 font-semibold shrink-0">
+                        <span className="font-mono tabular-nums text-[#0369A1] dark:text-sky-400 font-semibold shrink-0">
                           +{activeIslandInfo.xpReward} XP
                         </span>
                       </div>
@@ -1847,7 +1847,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                           playClick();
                           onSelectIsland(activeIslandInfo.id);
                         }}
-                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] rounded-lg transition-colors whitespace-nowrap"
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors whitespace-nowrap"
                       >
                         {t('header.openCourse')}
                         <ArrowRight className="w-4 h-4 shrink-0" />
@@ -1876,7 +1876,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                           }}
                           className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors ${
                             active
-                              ? 'bg-sky-50 dark:bg-sky-500/15 border-[#0284C7] text-[#0284C7] dark:text-sky-300 font-semibold'
+                              ? 'bg-sky-50 dark:bg-sky-500/15 border-[#0284C7] text-[#0369A1] dark:text-sky-300 font-semibold'
                               : 'bg-slate-50 dark:bg-white/[0.03] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:border-slate-300'
                           }`}
                         >
@@ -1900,7 +1900,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex items-start gap-2.5">
-                  <Briefcase className="w-5 h-5 text-[#0284C7] dark:text-sky-400 shrink-0 mt-0.5" />
+                  <Briefcase className="w-5 h-5 text-[#0369A1] dark:text-sky-400 shrink-0 mt-0.5" />
                   <div>
                     <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                       {t('home.chooseTrack')}
@@ -1930,7 +1930,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                       playClick();
                       onOpenCertificate();
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#0284C7] dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-500/30 rounded-lg transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#0369A1] dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-500/30 rounded-lg transition-colors whitespace-nowrap"
                   >
                     <Award className="w-3.5 h-3.5" />
                     {t('header.certificate')}
@@ -1961,7 +1961,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-display text-sm font-bold">{locTrack.label}</span>
-                        <span className="font-mono text-[11px] font-semibold tabular-nums text-[#0284C7] dark:text-sky-400">
+                        <span className="font-mono text-[11px] font-semibold tabular-nums text-[#0369A1] dark:text-sky-400">
                           {doneInTrack}/{track.islandIds.length}
                         </span>
                       </div>
@@ -1988,7 +1988,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                             className={`font-bold ${
                               isPhaseComplete
                                 ? 'text-emerald-700 dark:text-emerald-400'
-                                : 'text-[#0284C7] dark:text-sky-400'
+                                : 'text-[#0369A1] dark:text-sky-400'
                             }`}
                           >
                             0{phase.phaseNumber}
@@ -2072,7 +2072,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                             <div className="space-y-2.5">
                               <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                                 <span className="tabular-nums">
-                                  <strong className="font-mono font-semibold text-[#0284C7] dark:text-sky-400">
+                                  <strong className="font-mono font-semibold text-[#0369A1] dark:text-sky-400">
                                     {cardStepNum}
                                   </strong>{' '}
                                   · {locCard.category} · {island.duration}
@@ -2106,7 +2106,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                                     ? getNumberedCourseName(island, selectedTrackId)
                                     : `${cardStepNum}. ${locCard.title.replace(/^\d+\.\s*/, '')}`}
                                 </h4>
-                                <p className="text-xs font-medium text-[#0284C7] dark:text-sky-400 mt-0.5">
+                                <p className="text-xs font-medium text-[#0369A1] dark:text-sky-400 mt-0.5">
                                   {lang === 'fr' ? island.subtitle : locCard.shortName}
                                 </p>
                               </div>
@@ -2126,7 +2126,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                                 isCompleted
                                   ? 'bg-slate-100 dark:bg-white/[0.06] text-slate-900 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-white/[0.12]'
                                   : isRecommendedNext
-                                  ? 'bg-[#0284C7] text-white hover:bg-[#0369A1]'
+                                  ? 'bg-[#0369A1] text-white hover:bg-[#075985]'
                                   : 'bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200'
                               }`}
                             >
@@ -2173,7 +2173,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                     </p>
                   </div>
                 </div>
-                <span className="font-mono text-xs font-bold text-[#0284C7] dark:text-sky-400 tabular-nums">
+                <span className="font-mono text-xs font-bold text-[#0369A1] dark:text-sky-400 tabular-nums">
                   {unlockedAchievementsCount} / {achievements.length} débloqués
                 </span>
               </div>
@@ -2260,7 +2260,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                       }}
                       className={`px-2 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                         active
-                          ? 'bg-[#0284C7] text-white font-semibold'
+                          ? 'bg-[#0369A1] text-white font-semibold'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -2279,7 +2279,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
               }}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap ${
                 readableMode
-                  ? 'bg-sky-50 dark:bg-sky-500/15 border-[#0284C7] text-[#0284C7] dark:text-sky-300'
+                  ? 'bg-sky-50 dark:bg-sky-500/15 border-[#0284C7] text-[#0369A1] dark:text-sky-300'
                   : 'bg-white dark:bg-white/[0.05] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300'
               }`}
             >
@@ -2295,7 +2295,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
               }}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap ${
                 projectionMode
-                  ? 'bg-sky-50 dark:bg-sky-500/15 border-[#0284C7] text-[#0284C7] dark:text-sky-300'
+                  ? 'bg-sky-50 dark:bg-sky-500/15 border-[#0284C7] text-[#0369A1] dark:text-sky-300'
                   : 'bg-white dark:bg-white/[0.05] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300'
               }`}
             >
@@ -2328,7 +2328,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
               }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.08] hover:border-[#0284C7] rounded-lg transition-colors whitespace-nowrap"
             >
-              <FileText className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-400" />
+              <FileText className="w-3.5 h-3.5 text-[#0369A1] dark:text-sky-400" />
               {t('header.cheatsheets')}
             </button>
 

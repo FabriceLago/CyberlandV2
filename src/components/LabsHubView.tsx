@@ -363,7 +363,7 @@ export const LabsHubView: React.FC<LabsHubViewProps> = ({
                   id: 'simulators',
                   label: 'Simulateurs Live (10)',
                   icon: Cpu,
-                  activeBg: 'bg-[#0284C7] dark:bg-sky-500',
+                  activeBg: 'bg-[#0369A1] dark:bg-sky-500',
                   activeText: 'text-white dark:text-slate-950',
                 },
                 {
@@ -446,7 +446,7 @@ export const LabsHubView: React.FC<LabsHubViewProps> = ({
                     playClick();
                     setActiveLab(tab.id);
                   }}
-                  className={`relative inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                  className={`relative inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg text-left transition-colors ${
                     active
                       ? 'text-slate-900 dark:text-cyan-200'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'

@@ -461,7 +461,7 @@ export const IslandLessonView: React.FC<IslandLessonViewProps> = ({
             }}
             className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
               splitScreen
-                ? 'bg-[#0284C7] border-[#0284C7] text-white shadow-sm'
+                ? 'bg-[#0369A1] border-[#0284C7] text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-[#0284C7] dark:hover:border-sky-400'
             }`}
           >
@@ -477,7 +477,7 @@ export const IslandLessonView: React.FC<IslandLessonViewProps> = ({
           <div className="xl:col-span-5 xl:max-h-[82vh] xl:overflow-y-auto xl:pr-2 space-y-5">
             <div className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-4">
               <div className="space-y-1">
-                <p className="text-xs font-mono font-semibold text-[#0284C7] dark:text-sky-400">
+                <p className="text-xs font-mono font-semibold text-[#0369A1] dark:text-sky-400">
                   Mode Split-Screen · Consignes &amp; Commandes
                 </p>
                 <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">

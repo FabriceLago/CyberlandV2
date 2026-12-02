@@ -381,6 +381,18 @@ export const LearningTourOverlay: React.FC<LearningTourOverlayProps> = ({
     }
   }, [isOpen, stepIndex, viewport.width]);
 
+  // Give focus back to the opener when the tour closes
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    return () => opener?.focus();
+  }, [isOpen]);
+
+  // Each step remounts the card: move focus into it
+  useEffect(() => {
+    if (isOpen) tooltipRef.current?.focus({ preventScroll: true });
+  }, [isOpen, stepIndex]);
+
   const handlePrev = useCallback(() => {
     if (stepIndex > 0) {
       playClick();
@@ -575,6 +587,7 @@ export const LearningTourOverlay: React.FC<LearningTourOverlayProps> = ({
           {/* Interactive anchored tooltip card */}
           <motion.div
             ref={tooltipRef}
+            tabIndex={-1}
             key={`tooltip-${currentStep.id}`}
             initial={{ opacity: 0, y: 8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -585,7 +598,7 @@ export const LearningTourOverlay: React.FC<LearningTourOverlayProps> = ({
               left: tooltipPosition.left,
               width: tooltipPosition.width,
             }}
-            className="fixed z-[75] pointer-events-auto rounded-2xl border border-slate-200 dark:border-cyan-500/40 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xl p-5 space-y-4"
+            className="fixed z-[75] pointer-events-auto outline-none rounded-2xl border border-slate-200 dark:border-cyan-500/40 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xl p-5 space-y-4"
           >
             {/* Directional pointer caret */}
             {tooltipPosition.arrowSide === 'top' && (

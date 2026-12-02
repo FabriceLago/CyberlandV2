@@ -400,7 +400,7 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
               className="rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 space-y-3"
             >
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-white/[0.06]">
-                <span className="font-mono text-xs font-bold text-[#0284C7] dark:text-sky-400">
+                <span className="font-mono text-xs font-bold text-[#0369A1] dark:text-sky-400">
                   ns/{ns}
                 </span>
                 <span className="font-mono text-[11px] text-slate-500">
@@ -483,7 +483,7 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985]"
               >
                 <Play className="w-3 h-3" />
                 Lancer
@@ -497,7 +497,7 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
                 key={c}
                 type="button"
                 onClick={() => runKubectl(c)}
-                className="px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-500/15 hover:text-[#0284C7] dark:hover:text-sky-300"
+                className="px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-500/15 hover:text-[#0369A1] dark:hover:text-sky-300"
               >
                 {c}
               </button>
@@ -551,7 +551,7 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Objectifs Durcissement CKS
               </h3>
-              <span className="font-mono text-xs font-semibold text-[#0284C7] dark:text-sky-400 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-[#0369A1] dark:text-sky-400 tabular-nums">
                 {completedCount}/{objectives.length}
               </span>
             </div>

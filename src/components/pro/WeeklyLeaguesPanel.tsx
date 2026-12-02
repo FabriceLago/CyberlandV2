@@ -90,7 +90,7 @@ export const WeeklyLeaguesPanel: React.FC<WeeklyLeaguesPanelProps> = ({
         {/* Weekly Scenario Card */}
         <section className="lg:col-span-7 p-6 rounded-xl bg-white dark:bg-[#0F1626] border border-slate-200/80 dark:border-white/[0.08] space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#0284C7] dark:text-sky-400">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#0369A1] dark:text-sky-400">
               <Calendar className="w-4 h-4" />
               <span>
                 Défi {weekInfo.key} · {challenge.theme} · +{challenge.xpReward} XP

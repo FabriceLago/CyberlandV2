@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { playClick, playSuccess } from '../utils/sound';
+import { ModalDialog } from './ModalDialog';
 
 interface CheatsheetModalProps {
   isOpen: boolean;
@@ -129,10 +130,9 @@ export const CheatsheetModal: React.FC<CheatsheetModalProps> = ({ isOpen, onClos
   };
 
   return (
-    <div
+    <ModalDialog
+      onClose={onClose}
       className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
-      role="dialog"
-      aria-modal="true"
       aria-labelledby="cheatsheet-title"
     >
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-5xl w-full p-5 sm:p-7 space-y-5 my-auto shadow-xl max-h-[90vh] flex flex-col">
@@ -268,6 +268,6 @@ export const CheatsheetModal: React.FC<CheatsheetModalProps> = ({ isOpen, onClos
           </div>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 };

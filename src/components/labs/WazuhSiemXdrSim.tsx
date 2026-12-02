@@ -553,7 +553,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
               }}
               className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                 active
-                  ? 'bg-white dark:bg-[#0F1626] text-[#0284C7] dark:text-sky-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#0F1626] text-[#0369A1] dark:text-sky-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -589,7 +589,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                       }}
                       className={`px-2.5 py-1 text-xs font-semibold rounded-md ${
                         minLevel === f.val
-                          ? 'bg-white dark:bg-[#0F1626] text-[#0284C7] dark:text-sky-400'
+                          ? 'bg-white dark:bg-[#0F1626] text-[#0369A1] dark:text-sky-400'
                           : 'text-slate-600 dark:text-slate-400'
                       }`}
                     >
@@ -727,7 +727,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
               <button
                 type="button"
                 onClick={handleRunLogtest}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985]"
               >
                 <Play className="w-3.5 h-3.5" />
                 Exécuter /var/ossec/bin/wazuh-logtest
@@ -798,7 +798,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                     Audit Configuration Sécurité (SCA · CIS Ubuntu 24.04)
                   </h3>
-                  <span className="font-mono text-xs font-bold text-[#0284C7] dark:text-sky-400 tabular-nums">
+                  <span className="font-mono text-xs font-bold text-[#0369A1] dark:text-sky-400 tabular-nums">
                     Conformité : {scaScore} %
                   </span>
                 </div>
@@ -823,7 +823,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 ${
                           ctrl.passed
                             ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
-                            : 'bg-[#0284C7] hover:bg-[#0369A1] text-white'
+                            : 'bg-[#0369A1] hover:bg-[#075985] text-white'
                         }`}
                       >
                         {ctrl.passed ? 'Conforme ✓' : 'Appliquer correctif'}
@@ -898,7 +898,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
               <button
                 type="button"
                 onClick={handleSimulateArWave}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985]"
               >
                 <Terminal className="w-3.5 h-3.5" />
                 Simuler une vague SSH brute-force (198.51.100.88)
@@ -933,7 +933,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Missions Wazuh SOC
               </h3>
-              <span className="font-mono text-xs font-semibold text-[#0284C7] dark:text-sky-400 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-[#0369A1] dark:text-sky-400 tabular-nums">
                 {completedCount}/{objectives.length}
               </span>
             </div>

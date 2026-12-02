@@ -125,11 +125,11 @@ export const SrsFlashcardsPanel: React.FC<SrsFlashcardsPanelProps> = ({
       {/* Summary Header */}
       <div className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-mono font-semibold text-[#0284C7] dark:text-sky-400">
+          <p className="text-xs font-mono font-semibold text-[#0369A1] dark:text-sky-400">
             Répétition Espacée · Algorithme SM-2 (Anki)
           </p>
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Brain className="w-5 h-5 text-[#0284C7] dark:text-sky-400" />
+            <Brain className="w-5 h-5 text-[#0369A1] dark:text-sky-400" />
             Flashcards de mémorisation long terme
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -140,7 +140,7 @@ export const SrsFlashcardsPanel: React.FC<SrsFlashcardsPanelProps> = ({
         <div className="flex flex-wrap items-center gap-6 shrink-0">
           <div>
             <div className="text-[11px] font-mono text-slate-500">À réviser</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-[#0284C7] dark:text-sky-400">
+            <div className="text-lg font-bold font-mono tabular-nums text-[#0369A1] dark:text-sky-400">
               {dueCards.length} / {deckCards.length}
             </div>
           </div>
@@ -175,7 +175,7 @@ export const SrsFlashcardsPanel: React.FC<SrsFlashcardsPanelProps> = ({
           }`}
         >
           <div className="flex items-center justify-between text-xs font-mono">
-            <span className="font-bold text-[#0284C7] dark:text-sky-400">Tous les decks</span>
+            <span className="font-bold text-[#0369A1] dark:text-sky-400">Tous les decks</span>
             <span className="text-slate-500">{SRS_FLASHCARDS.length} cartes</span>
           </div>
           <div className="text-sm font-bold text-slate-900 dark:text-white">
@@ -235,7 +235,7 @@ export const SrsFlashcardsPanel: React.FC<SrsFlashcardsPanelProps> = ({
                 playClick();
                 onOpenIsland(activeCard.courseId);
               }}
-              className="inline-flex items-center gap-1 font-semibold text-[#0284C7] dark:text-sky-400 hover:underline"
+              className="inline-flex items-center gap-1 font-semibold text-[#0369A1] dark:text-sky-400 hover:underline"
             >
               Ouvrir le cours #{activeCard.courseId}
               <ArrowRight className="w-3.5 h-3.5" />
@@ -281,7 +281,7 @@ export const SrsFlashcardsPanel: React.FC<SrsFlashcardsPanelProps> = ({
                   playClick();
                   setFlipped(true);
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] rounded-lg transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors"
               >
                 <Eye className="w-4 h-4" />
                 Afficher la réponse

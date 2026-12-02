@@ -340,7 +340,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 dark:border-white/[0.08] pb-5">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-x-2 text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
-            <span className="font-semibold text-[#0284C7] dark:text-sky-400">
+            <span className="font-semibold text-[#0369A1] dark:text-sky-400">
               Tableau de bord Cyberland
             </span>
             <span aria-hidden="true">·</span>
@@ -396,7 +396,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-400 shrink-0" />
+                <Icon className="w-3.5 h-3.5 text-[#0369A1] dark:text-sky-400 shrink-0" />
                 {tab.label}
               </button>
             );
@@ -413,7 +413,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
             <section className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-6 flex flex-col justify-between gap-6">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-mono font-semibold text-[#0284C7] dark:text-sky-400">
+                  <span className="text-xs font-mono font-semibold text-[#0369A1] dark:text-sky-400">
                     Reprendre l’apprentissage · Parcours actif
                   </span>
                   <select
@@ -468,7 +468,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
                       playClick();
                       onOpenIsland(nextRecommendedIsland.id);
                     }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#0284C7] hover:bg-sky-700 text-white transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#0369A1] hover:bg-[#075985] text-white transition-colors"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     Continuer ce cours (Split-Screen disponible)
@@ -529,7 +529,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
                         onClick={() => handleSetWeeklyGoal(days)}
                         className={`px-2 py-0.5 text-xs font-mono font-semibold rounded transition-colors ${
                           hub.weeklyGoalDays === days
-                            ? 'bg-[#0284C7] text-white'
+                            ? 'bg-[#0369A1] text-white'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
@@ -574,11 +574,11 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
           <section className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-mono text-[#0284C7] dark:text-sky-400">
+                <p className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
                   Journal d’activité · 90 derniers jours
                 </p>
                 <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-[#0284C7] dark:text-sky-400" />
+                  <Calendar className="w-4 h-4 text-[#0369A1] dark:text-sky-400" />
                   Heatmap d’entraînement ({streakStats.totalActiveDays90} jour
                   {streakStats.totalActiveDays90 > 1 ? 's' : ''} actif
                   {streakStats.totalActiveDays90 > 1 ? 's' : ''})
@@ -634,11 +634,11 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
           <section className="space-y-4">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
-                <p className="text-xs font-mono text-[#0284C7] dark:text-sky-400">
+                <p className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
                   Environnements temps réel · Sans installation ou Docker local
                 </p>
                 <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Cpu className="w-5 h-5 text-[#0284C7] dark:text-sky-400" />
+                  <Cpu className="w-5 h-5 text-[#0369A1] dark:text-sky-400" />
                   Simulateurs Live &amp; Passerelle AttackBox / Docker
                 </h2>
               </div>
@@ -648,7 +648,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
                   playClick();
                   onOpenLab('extsims');
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284C7] dark:text-sky-400 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0369A1] dark:text-sky-400 hover:underline"
               >
                 Kits Docker / Packet Tracer / GNS3
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -709,7 +709,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
                     className="rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0D1424] p-4 flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-1.5">
-                      <Icon className="w-5 h-5 text-[#0284C7] dark:text-sky-400" />
+                      <Icon className="w-5 h-5 text-[#0369A1] dark:text-sky-400" />
                       <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
                         {item.title}
                       </h3>
@@ -722,7 +722,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
                           playClick();
                           onOpenLab(item.lab);
                         }}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] dark:text-sky-400 hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#0369A1] dark:text-sky-400 hover:underline"
                       >
                         Lancer Lab
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -796,7 +796,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
               onClick={handleExportAllNotes}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-sky-500 transition-colors whitespace-nowrap"
             >
-              <Download className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-400" />
+              <Download className="w-3.5 h-3.5 text-[#0369A1] dark:text-sky-400" />
               Exporter mes notes ({notesCount}) en .md
             </button>
           </div>
@@ -875,7 +875,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
                           playClick();
                           onOpenIsland(island.id);
                         }}
-                        className="inline-flex items-center gap-1 font-semibold text-[#0284C7] dark:text-sky-400 hover:underline"
+                        className="inline-flex items-center gap-1 font-semibold text-[#0369A1] dark:text-sky-400 hover:underline"
                       >
                         Ouvrir
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -895,7 +895,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
           {/* Weekly Quests */}
           <section className="lg:col-span-7 space-y-4">
             <div>
-              <p className="text-xs font-mono text-[#0284C7] dark:text-sky-400">
+              <p className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
                 Quêtes Hebdomadaires · Semaine {weekKey}
               </p>
               <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
@@ -924,7 +924,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
                           {q.description}
                         </p>
                       </div>
-                      <span className="text-xs font-mono font-semibold text-[#0284C7] dark:text-sky-400 whitespace-nowrap">
+                      <span className="text-xs font-mono font-semibold text-[#0369A1] dark:text-sky-400 whitespace-nowrap">
                         +{q.xpReward} XP{q.grantsFreeze ? ' · +1 Freeze' : ''}
                       </span>
                     </div>
@@ -950,7 +950,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
                           type="button"
                           disabled={!ready}
                           onClick={() => handleClaimWeeklyQuest(q)}
-                          className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#0284C7] text-white hover:bg-sky-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                          className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#0369A1] text-white hover:bg-[#075985] disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
                         >
                           Réclamer
                         </button>
@@ -994,7 +994,7 @@ export const DashboardHubView: React.FC<DashboardHubViewProps> = ({
                           playClick();
                           onOpenIsland(m.targetIslandId);
                         }}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] dark:text-sky-400 hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#0369A1] dark:text-sky-400 hover:underline"
                       >
                         Ouvrir le cours
                         <ArrowRight className="w-3.5 h-3.5" />

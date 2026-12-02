@@ -222,7 +222,7 @@ export const ArchitectureStudioPanel: React.FC<ArchitectureStudioPanelProps> = (
           <button
             type="button"
             onClick={handleExportJson}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-white bg-[#0284C7] hover:bg-[#0369A1]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-white bg-[#0369A1] hover:bg-[#075985]"
           >
             <Download className="w-3.5 h-3.5" />
             Exporter JSON
@@ -248,7 +248,7 @@ export const ArchitectureStudioPanel: React.FC<ArchitectureStudioPanelProps> = (
                 }}
                 className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
                   targetZone === z.id
-                    ? 'bg-white dark:bg-[#0F1626] text-[#0284C7] dark:text-sky-400 font-semibold shadow-xs'
+                    ? 'bg-white dark:bg-[#0F1626] text-[#0369A1] dark:text-sky-400 font-semibold shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >

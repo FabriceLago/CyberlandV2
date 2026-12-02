@@ -19,6 +19,7 @@ import { auth } from '../firebase';
 import { callSecureApi } from '../utils/secureApi';
 import { sanitizeCsvCell, sanitizeFilenameSlug } from '../utils/safeExport';
 import { playClick, playError, playSuccess } from '../utils/sound';
+import { ModalDialog } from './ModalDialog';
 
 interface AssignedTrackPreset {
   id: string;
@@ -394,10 +395,9 @@ export const TransferAndClassModal: React.FC<TransferAndClassModalProps> = ({
   };
 
   return (
-    <div
+    <ModalDialog
+      onClose={onClose}
       className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
-      role="dialog"
-      aria-modal="true"
       aria-labelledby="transfer-modal-title"
     >
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full p-6 sm:p-8 space-y-6 my-auto shadow-xl">
@@ -779,6 +779,6 @@ export const TransferAndClassModal: React.FC<TransferAndClassModalProps> = ({
           </div>
         )}
       </div>
-    </div>
+    </ModalDialog>
   );
 };

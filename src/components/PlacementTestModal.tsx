@@ -15,6 +15,7 @@ import {
 } from '../data/placementAndDailyData';
 import { CareerTrack, getCourseName } from '../data/courseData';
 import { playClick } from '../utils/sound';
+import { ModalDialog } from './ModalDialog';
 
 interface PlacementTestModalProps {
   isOpen: boolean;
@@ -51,15 +52,6 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
     }
   }, [isOpen, existingProfile]);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
-  }, [isOpen, onClose]);
-
   if (!isOpen) return null;
 
   const currentQ = PLACEMENT_QUESTIONS[stepIndex];
@@ -92,10 +84,9 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
   };
 
   return (
-    <div
+    <ModalDialog
+      onClose={onClose}
       className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4"
-      role="dialog"
-      aria-modal="true"
       aria-label="Test de positionnement Cyberland"
       onClick={onClose}
     >
@@ -135,7 +126,7 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
               {/* Progress Bar */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                  <span className="font-semibold text-[#0284C7] dark:text-sky-400">
+                  <span className="font-semibold text-[#0369A1] dark:text-sky-400">
                     {currentQ.pillarLabel}
                   </span>
                   <span className="font-mono tabular-nums">
@@ -182,7 +173,7 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
                       <span
                         className={`w-6 h-6 rounded-full border font-mono text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5 ${
                           chosen
-                            ? 'bg-[#0284C7] border-[#0284C7] text-white'
+                            ? 'bg-[#0369A1] border-[#0284C7] text-white'
                             : 'border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-400'
                         }`}
                       >
@@ -211,7 +202,7 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
                   type="button"
                   disabled={selectedOption === undefined}
                   onClick={handleNext}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] disabled:opacity-40 text-white text-xs sm:text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0369A1] hover:bg-[#075985] disabled:opacity-40 text-white text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>{isLastQuestion ? 'Voir mon diagnostic' : 'Question suivante'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -256,7 +247,7 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
                           <span className="font-semibold text-slate-800 dark:text-slate-200">
                             {SKILL_PILLAR_META[pillar].shortLabel}
                           </span>
-                          <span className="font-mono font-bold tabular-nums text-[#0284C7] dark:text-sky-400">
+                          <span className="font-mono font-bold tabular-nums text-[#0369A1] dark:text-sky-400">
                             {pct}%
                           </span>
                         </div>
@@ -283,7 +274,7 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Parcours recommandé :{' '}
-                    <span className="text-[#0284C7] dark:text-sky-400">
+                    <span className="text-[#0369A1] dark:text-sky-400">
                       {result.recommendedTrackLabel}
                     </span>
                   </p>
@@ -309,7 +300,7 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
                           {getCourseName(islandId)}
                         </p>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-[#0284C7] dark:text-sky-400 shrink-0" />
+                      <ArrowRight className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0" />
                     </button>
                   ))}
                 </div>
@@ -335,7 +326,7 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
                     );
                     onClose();
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0369A1] hover:bg-[#075985] text-white text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>Appliquer ce parcours et démarrer</span>
                   <ArrowRight className="w-4 h-4" />
@@ -345,6 +336,6 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
           ) : null}
         </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 };

@@ -111,7 +111,7 @@ export const CertificationRadarPanel: React.FC<CertificationRadarPanelProps> = (
             >
               <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
                 <span>{cert.code}</span>
-                <span className="font-semibold text-[#0284C7] dark:text-sky-400 tabular-nums">
+                <span className="font-semibold text-[#0369A1] dark:text-sky-400 tabular-nums">
                   {pct}%
                 </span>
               </div>
@@ -132,7 +132,7 @@ export const CertificationRadarPanel: React.FC<CertificationRadarPanelProps> = (
           <div className="p-6 rounded-xl bg-white dark:bg-[#0F1626] border border-slate-200/80 dark:border-white/[0.08] space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="space-y-1">
-                <div className="text-xs font-mono text-[#0284C7] dark:text-sky-400 font-semibold">
+                <div className="text-xs font-mono text-[#0369A1] dark:text-sky-400 font-semibold">
                   {activeCert.vendor} · {activeCert.code} · {activeCert.level}
                 </div>
                 <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
@@ -144,7 +144,7 @@ export const CertificationRadarPanel: React.FC<CertificationRadarPanelProps> = (
               </div>
               <div className="text-end shrink-0">
                 <div className="text-xs text-slate-500 dark:text-slate-400">Préparation pondérée</div>
-                <div className="font-mono text-3xl font-bold text-[#0284C7] dark:text-sky-400 tabular-nums">
+                <div className="font-mono text-3xl font-bold text-[#0369A1] dark:text-sky-400 tabular-nums">
                   {weightedReadiness}%
                 </div>
               </div>
@@ -187,7 +187,7 @@ export const CertificationRadarPanel: React.FC<CertificationRadarPanelProps> = (
                             playClick();
                             onOpenIsland(islandId);
                           }}
-                          className="inline-flex items-center gap-1 font-semibold text-[#0284C7] dark:text-sky-400 hover:underline"
+                          className="inline-flex items-center gap-1 font-semibold text-[#0369A1] dark:text-sky-400 hover:underline"
                         >
                           #{islandId} {getShortCourseName(islandId)}
                           <ArrowRight className="w-3 h-3" />

@@ -80,7 +80,7 @@ export const ProSuiteView: React.FC<ProSuiteViewProps> = ({
       {/* Top Section Header */}
       <div className="space-y-4">
         <div className="space-y-1.5">
-          <div className="text-xs font-mono text-[#0284C7] dark:text-sky-400 font-semibold">
+          <div className="text-xs font-mono text-[#0369A1] dark:text-sky-400 font-semibold">
             Centre Opérationnel Pro · 7 modules d’entraînement avancé
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
@@ -112,7 +112,7 @@ export const ProSuiteView: React.FC<ProSuiteViewProps> = ({
                 }}
                 className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
                   active
-                    ? 'bg-white dark:bg-[#0F1626] text-[#0284C7] dark:text-sky-400 shadow-xs'
+                    ? 'bg-white dark:bg-[#0F1626] text-[#0369A1] dark:text-sky-400 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >

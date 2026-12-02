@@ -799,7 +799,7 @@ export const CiscoIosRouterSim: React.FC<CiscoIosRouterSimProps> = ({ onComplete
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985] shrink-0"
               >
                 <Play className="w-3 h-3" />
                 Exécuter
@@ -821,7 +821,7 @@ export const CiscoIosRouterSim: React.FC<CiscoIosRouterSimProps> = ({ onComplete
                     playClick();
                     executeCommand(s.cmd);
                   }}
-                  className="px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-500/15 hover:text-[#0284C7] dark:hover:text-sky-300 transition-colors"
+                  className="px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-500/15 hover:text-[#0369A1] dark:hover:text-sky-300 transition-colors"
                 >
                   {s.label}
                 </button>
@@ -837,7 +837,7 @@ export const CiscoIosRouterSim: React.FC<CiscoIosRouterSimProps> = ({ onComplete
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Cahier des charges CCNA
               </h3>
-              <span className="font-mono text-xs font-semibold text-[#0284C7] dark:text-sky-400 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-[#0369A1] dark:text-sky-400 tabular-nums">
                 {completedCount}/{objectives.length}
               </span>
             </div>

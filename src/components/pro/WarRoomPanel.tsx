@@ -202,7 +202,7 @@ export const WarRoomPanel: React.FC<WarRoomPanelProps> = ({
         </div>
         <div className="p-4 rounded-xl bg-white dark:bg-[#0F1626] border border-slate-200/80 dark:border-white/[0.08]">
           <div className="text-xs text-slate-500 dark:text-slate-400">Score de résilience</div>
-          <div className="mt-1 font-mono text-2xl font-bold text-[#0284C7] dark:text-sky-400 tabular-nums">
+          <div className="mt-1 font-mono text-2xl font-bold text-[#0369A1] dark:text-sky-400 tabular-nums">
             {score}/100
           </div>
         </div>
@@ -231,7 +231,7 @@ export const WarRoomPanel: React.FC<WarRoomPanelProps> = ({
                   playClick();
                   resetForScenario(scenario, true);
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] rounded-lg transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors"
               >
                 <Play className="w-4 h-4" />
                 Lancer la simulation de crise
@@ -358,7 +358,7 @@ export const WarRoomPanel: React.FC<WarRoomPanelProps> = ({
                   playClick();
                   resetForScenario(scenario, true);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] rounded-lg transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 Rejouer cette crise

@@ -442,7 +442,7 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
               }}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                 filter === f.id
-                  ? 'bg-white dark:bg-[#0F1626] text-[#0284C7] dark:text-sky-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#0F1626] text-[#0369A1] dark:text-sky-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -495,7 +495,7 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
           <div className="rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div className="space-y-1">
-                <div className="text-xs font-mono text-[#0284C7] dark:text-sky-400">
+                <div className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
                   {activeKit.categoryLabel} · {activeKit.level}
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -507,7 +507,7 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
                 href={activeKit.officialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] shrink-0 w-fit"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985] shrink-0 w-fit"
               >
                 <span>{activeKit.officialLabel}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -541,7 +541,7 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
                   <button
                     type="button"
                     onClick={() => handleDownload(activeKit)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#0284C7] hover:bg-[#0369A1] text-white text-[11px]"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#0369A1] hover:bg-[#075985] text-white text-[11px]"
                   >
                     <Download className="w-3 h-3" />
                     Télécharger

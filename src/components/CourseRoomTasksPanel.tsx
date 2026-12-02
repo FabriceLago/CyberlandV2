@@ -165,7 +165,7 @@ export const CourseRoomTasksPanel: React.FC<CourseRoomTasksPanelProps> = ({
       <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-x-2 text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
-            <span className="font-semibold text-[#0284C7] dark:text-sky-400">
+            <span className="font-semibold text-[#0369A1] dark:text-sky-400">
               Validation Room · Mode TryHackMe
             </span>
             <span aria-hidden="true">·</span>
@@ -192,7 +192,7 @@ export const CourseRoomTasksPanel: React.FC<CourseRoomTasksPanelProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <Flag className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-400" />
+            <Flag className="w-3.5 h-3.5 text-[#0369A1] dark:text-sky-400" />
             Tâches ({completedCount}/{tasks.length})
           </button>
           <button
@@ -318,7 +318,7 @@ export const CourseRoomTasksPanel: React.FC<CourseRoomTasksPanelProps> = ({
                           <>
                             <button
                               type="submit"
-                              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#0284C7] hover:bg-sky-700 text-white transition-colors whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#0369A1] hover:bg-[#075985] text-white transition-colors whitespace-nowrap"
                             >
                               <Send className="w-3.5 h-3.5" />
                               Valider

@@ -60,9 +60,9 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         }
       >
         {isTranslating ? (
-          <Loader2 className="w-4 h-4 text-[#0284C7] dark:text-sky-400 shrink-0 animate-spin" />
+          <Loader2 className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0 animate-spin" />
         ) : (
-          <Globe className="w-4 h-4 text-[#0284C7] dark:text-sky-400 shrink-0" />
+          <Globe className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0" />
         )}
         <span className="font-mono text-xs font-semibold tracking-wide">
           {variant === 'toolbar' ? meta.nativeName : meta.shortCode}
@@ -96,7 +96,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                   onClick={() => handleSelect(item.code)}
                   className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-start text-sm transition-colors ${
                     active
-                      ? 'bg-sky-50 dark:bg-sky-500/15 text-[#0284C7] dark:text-sky-300 font-semibold'
+                      ? 'bg-sky-50 dark:bg-sky-500/15 text-[#0369A1] dark:text-sky-300 font-semibold'
                       : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.05]'
                   }`}
                 >
@@ -106,7 +106,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                     </span>
                     <span className="truncate">{item.nativeName}</span>
                   </span>
-                  {active && <Check className="w-4 h-4 text-[#0284C7] dark:text-sky-400 shrink-0" />}
+                  {active && <Check className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0" />}
                 </button>
               );
             })}
