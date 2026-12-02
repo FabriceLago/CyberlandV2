@@ -3,6 +3,7 @@ import {
   Activity,
   AlertTriangle,
   CheckCircle2,
+  Circle,
   ClipboardCheck,
   Copy,
   Download,
@@ -697,7 +698,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-              <span className="font-mono font-semibold text-sky-700 dark:text-cyan-400">
+              <span className="font-mono font-semibold text-action-deep dark:text-action">
                 {isSentinel ? 'SOC & SIEM Cloud · Microsoft Sentinel' : 'Détection Réseau · Suricata IDS/IPS'}
               </span>
               <span aria-hidden="true">·</span>
@@ -705,13 +706,13 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                 {completedCount}/{objectives.length} objectifs validés
               </span>
               <span aria-hidden="true">·</span>
-              <span className={allDone ? 'font-semibold text-emerald-700 dark:text-emerald-400' : ''}>
+              <span className={allDone ? 'font-semibold text-amber-700 dark:text-reward' : ''}>
                 {allDone ? 'Mission validée (+110 XP)' : 'En cours de configuration'}
               </span>
             </div>
 
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2.5">
-              <HeaderIcon className="w-6 h-6 text-sky-600 dark:text-cyan-400 shrink-0" />
+              <HeaderIcon className="w-6 h-6 text-action-deep dark:text-action shrink-0" />
               {isSentinel
                 ? 'Lab Temps Réel · Microsoft Sentinel (Data Connectors, KQL, Watchlist & SOAR)'
                 : 'Lab Temps Réel · Suricata (suricata.yaml, Signatures IPS & EVE JSON)'}
@@ -738,7 +739,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
           <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
             <div
               className={`h-full rounded-full transition-all duration-300 ${
-                allDone ? 'bg-emerald-500' : 'bg-sky-600 dark:bg-cyan-400'
+                allDone ? 'bg-reward' : 'bg-action-deep dark:bg-action'
               }`}
               style={{ width: `${Math.round((completedCount / objectives.length) * 100)}%` }}
             />
@@ -811,7 +812,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                       onClick={item.toggle}
                       className={`text-left p-3.5 rounded-xl border transition-colors ${
                         item.active
-                          ? 'bg-sky-50 dark:bg-cyan-950/40 border-sky-400 dark:border-cyan-500/60'
+                          ? 'bg-teal-50 dark:bg-teal-950/40 border-teal-400 dark:border-teal-500/60'
                           : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
                       }`}
                     >
@@ -823,7 +824,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                           className={`text-xs font-mono font-semibold ${
                             item.active
                               ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-slate-400 dark:text-slate-500'
+                              : 'text-slate-600 dark:text-slate-400'
                           }`}
                         >
                           {item.active ? 'ACTIF' : 'INACTIF'}
@@ -908,7 +909,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                           className={`text-xs font-mono font-semibold shrink-0 ${
                             ctrl.active
                               ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-slate-400 dark:text-slate-500'
+                              : 'text-slate-600 dark:text-slate-400'
                           }`}
                         >
                           {ctrl.active ? 'ON' : 'OFF'}
@@ -944,7 +945,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                   <button
                     type="button"
                     onClick={runSentinelSimulation}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-sky-600 hover:bg-sky-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-300 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0"
                   >
                     <Play className="w-3.5 h-3.5" />
                     Exécuter simulation KQL &amp; SOAR
@@ -962,7 +963,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                     {sentinelEval.matched.length} / {SIMULATED_SIGNINS.length} lignes retenues
                   </span>
                 </div>
-                <div className="overflow-x-auto">
+                <div tabIndex={0} className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
@@ -993,7 +994,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                             <td className="py-2.5 pr-3 font-sans font-medium text-slate-900 dark:text-slate-100">
                               {evt.user}
                               {evt.isVip && (
-                                <span className="ml-1.5 text-[11px] font-mono text-amber-700 dark:text-amber-400">
+                                <span className="ml-1.5 text-xs font-mono text-amber-700 dark:text-amber-400">
                                   [VIP]
                                 </span>
                               )}
@@ -1001,7 +1002,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                             <td className="py-2.5 pr-3 text-slate-700 dark:text-slate-300">
                               {evt.ip}
                               {evt.isTrustedNat && (
-                                <span className="ml-1.5 text-[11px] text-sky-700 dark:text-cyan-400">
+                                <span className="ml-1.5 text-xs text-action-deep dark:text-action">
                                   (NAT)
                                 </span>
                               )}
@@ -1075,7 +1076,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                       onClick={item.toggle}
                       className={`text-left p-3.5 rounded-xl border transition-colors ${
                         item.active
-                          ? 'bg-sky-50 dark:bg-cyan-950/40 border-sky-400 dark:border-cyan-500/60'
+                          ? 'bg-teal-50 dark:bg-teal-950/40 border-teal-400 dark:border-teal-500/60'
                           : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-slate-300'
                       }`}
                     >
@@ -1087,7 +1088,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                           className={`text-xs font-mono font-semibold ${
                             item.active
                               ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-slate-400 dark:text-slate-500'
+                              : 'text-slate-600 dark:text-slate-400'
                           }`}
                         >
                           {item.active ? 'ON' : 'OFF'}
@@ -1178,7 +1179,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                           className={`text-xs font-mono font-semibold shrink-0 ${
                             ctrl.active
                               ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-slate-400 dark:text-slate-500'
+                              : 'text-slate-600 dark:text-slate-400'
                           }`}
                         >
                           {ctrl.active ? 'ON' : 'OFF'}
@@ -1210,7 +1211,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                   <button
                     type="button"
                     onClick={runSuricataSimulation}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-sky-600 hover:bg-sky-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-300 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0"
                   >
                     <Play className="w-3.5 h-3.5" />
                     Rejouer le trafic (5 flux HTTP)
@@ -1229,7 +1230,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                   </span>
                 </div>
 
-                <div className="overflow-x-auto">
+                <div tabIndex={0} className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
@@ -1245,13 +1246,18 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                         return (
                           <tr
                             key={flow.id}
+                            tabIndex={0}
+                            aria-current={isSelected}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' && e.target === e.currentTarget) e.currentTarget.click();
+                            }}
                             onClick={() => {
                               playClick();
                               setSelectedFlowId(flow.flowId);
                             }}
                             className={`cursor-pointer transition-colors ${
                               isSelected
-                                ? 'bg-sky-50/90 dark:bg-cyan-950/40'
+                                ? 'bg-teal-50/90 dark:bg-teal-950/40'
                                 : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
                             }`}
                           >
@@ -1262,7 +1268,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                               <div className="font-medium text-slate-900 dark:text-slate-100">
                                 {flow.label}
                               </div>
-                              <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-xs">
+                              <div className="font-mono text-xs text-slate-500 dark:text-slate-400 truncate max-w-xs">
                                 {flow.method} {flow.uri}
                               </div>
                             </td>
@@ -1292,11 +1298,11 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
 
                 {/* EVE JSON Inspector */}
                 <div className="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 text-xs font-mono text-slate-400">
                     <span>/var/log/suricata/eve.json · Pivot flow_id</span>
                     <span>event_type: {selectedEveEvent.event_type}</span>
                   </div>
-                  <pre className="text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed">
+                  <pre tabIndex={0} className="text-xs font-mono text-teal-300 overflow-x-auto leading-relaxed">
                     {JSON.stringify(selectedEveEvent, null, 2)}
                   </pre>
                 </div>
@@ -1310,7 +1316,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
           {/* Mission Objectives */}
           <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3">
             <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <Shield className="w-4 h-4 text-sky-600 dark:text-cyan-400" />
+              <Shield className="w-4 h-4 text-action-deep dark:text-action" />
               Objectifs de validation (3★)
             </h3>
             <ul className="space-y-2.5">
@@ -1319,14 +1325,14 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                   key={obj.id}
                   className={`flex items-start gap-2.5 text-xs p-2.5 rounded-lg border ${
                     obj.done
-                      ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200'
+                      ? 'bg-amber-50 dark:bg-reward/10 border-amber-300 dark:border-reward/40 text-amber-900 dark:text-reward'
                       : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
                   }`}
                 >
                   {obj.done ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-700 dark:text-reward shrink-0 mt-0.5" />
                   ) : (
-                    <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                    <Circle className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0 mt-0.5" />
                   )}
                   <span className="leading-relaxed">{obj.label}</span>
                 </li>
@@ -1338,7 +1344,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
           <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                <Activity className="w-4 h-4 text-sky-600 dark:text-cyan-400" />
+                <Activity className="w-4 h-4 text-action-deep dark:text-action" />
                 {isSentinel ? 'Artefact KQL & SOAR généré' : 'Artefact suricata.yaml & local.rules'}
               </h3>
               <div className="flex items-center gap-2">
@@ -1360,7 +1366,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                 </button>
               </div>
             </div>
-            <pre className="p-4 rounded-xl bg-slate-950 text-emerald-300 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800">
+            <pre tabIndex={0} className="p-4 rounded-xl bg-slate-950 text-emerald-300 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800">
               {generatedArtifact}
             </pre>
           </section>
@@ -1368,7 +1374,7 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
           {/* Interactive CLI Console */}
           <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3">
             <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-sky-600 dark:text-cyan-400" />
+              <Terminal className="w-4 h-4 text-action-deep dark:text-action" />
               {isSentinel ? 'Console Azure Sentinel CLI' : 'Console Sonde Suricata Linux'}
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -1388,22 +1394,22 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
                   key={cmd}
                   type="button"
                   onClick={() => runQuickCli(cmd)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-teal-100 dark:hover:bg-teal-950/60 text-slate-800 dark:text-teal-300 border border-slate-200 dark:border-slate-700 transition-colors text-start break-all"
                 >
-                  <Zap className="w-3 h-3 text-sky-600 dark:text-cyan-400" />
+                  <Zap className="w-3 h-3 text-action-deep dark:text-action" />
                   {cmd.length > 36 ? `${cmd.slice(0, 36)}…` : cmd}
                 </button>
               ))}
             </div>
             <div className="rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs space-y-2.5 min-h-[120px] max-h-[240px] overflow-y-auto">
               {terminalLog.length === 0 ? (
-                <p className="text-slate-500">
+                <p className="text-slate-400">
                   Lancez une commande ci-dessus pour auditer votre configuration en direct.
                 </p>
               ) : (
                 terminalLog.map((entry, i) => (
                   <div key={`${entry.cmd}-${i}`} className="space-y-1">
-                    <div className="text-sky-400">$ {entry.cmd}</div>
+                    <div className="text-action">$ {entry.cmd}</div>
                     <div className={entry.ok ? 'text-emerald-300' : 'text-amber-300'}>
                       {entry.out}
                     </div>
@@ -1414,9 +1420,9 @@ ${action} http ${srcNet} any -> ${dstNet} any (${parts.join(' ')})`;
           </section>
 
           {allDone && (
-            <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700/70 p-4 flex items-start gap-3">
-              <ShieldAlert className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
-              <div className="text-xs text-emerald-900 dark:text-emerald-200 space-y-1">
+            <div className="rounded-2xl bg-amber-50 dark:bg-reward/10 border border-amber-300 dark:border-reward/40 p-4 flex items-start gap-3">
+              <ShieldAlert className="w-5 h-5 text-amber-700 dark:text-reward shrink-0 mt-0.5" />
+              <div className="text-xs text-amber-900 dark:text-reward space-y-1">
                 <p className="font-bold">
                   Atelier {isSentinel ? 'Microsoft Sentinel' : 'Suricata IDS/IPS'} maîtrisé !
                 </p>

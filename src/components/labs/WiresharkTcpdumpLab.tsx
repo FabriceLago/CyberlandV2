@@ -563,7 +563,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-sky-700 dark:text-sky-400">
+            <p className="text-xs font-medium text-action-deep dark:text-action">
               Laboratoire animé · Capture réseau &amp; Dissection de trames
             </p>
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
@@ -589,7 +589,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                   setCapturing((c) => !c);
                 }
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
             >
               {capturing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               {capturing ? 'Pause capture' : 'Lancer capture'}
@@ -617,46 +617,46 @@ export const WiresharkTcpdumpLab: React.FC = () => {
         {/* Live Animated Pipeline Flow Strip */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3 bg-[#F4F8FC] dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3 space-y-1">
-            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               1. Carte réseau (eth0)
             </p>
             <p className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100 tabular-nums">
               {capturedCount} / {PACKET_SCENARIO.length} trames vues
             </p>
-            <p className="text-[11px] text-sky-700 dark:text-sky-400 truncate">
+            <p className="text-xs text-action-deep dark:text-action truncate">
               {latestPacket ? `Dernière : ${latestPacket.protocol} (${latestPacket.length} o)` : 'En attente'}
             </p>
           </div>
 
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3 space-y-1">
-            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               2. Moteur libpcap + BPF
             </p>
             <p className="font-mono text-xs font-bold text-amber-800 dark:text-amber-300 tabular-nums">
               Filtre : {bpfPreset === 'all' ? 'aucun (tout garder)' : bpfPreset}
             </p>
-            <p className="text-[11px] text-slate-600 dark:text-slate-400 tabular-nums">
+            <p className="text-xs text-slate-600 dark:text-slate-400 tabular-nums">
               {bpfCapturedPackets.length} conservé(s) · {capturedCount - bpfCapturedPackets.length} écarté(s)
             </p>
           </div>
 
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3 space-y-1">
-            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               3. Filtre d&apos;affichage Wireshark
             </p>
             <p className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 tabular-nums truncate">
               {displayFilter.trim() || 'tout afficher'}
             </p>
-            <p className="text-[11px] text-slate-600 dark:text-slate-400 tabular-nums">
+            <p className="text-xs text-slate-600 dark:text-slate-400 tabular-nums">
               {filterState.list.length} affiché(s) (non destructif)
             </p>
           </div>
 
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3 flex flex-col justify-between gap-2">
-            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               4. Mode d&apos;affichage
             </p>
-            <div className="inline-flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-md w-fit">
+            <div className="flex flex-wrap items-center gap-1 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-md w-fit">
               {(
                 [
                   { id: 'both', label: 'Double', icon: Columns2 },
@@ -673,7 +673,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                       playClick();
                       setViewMode(m.id);
                     }}
-                    className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold rounded transition-colors whitespace-nowrap ${
+                    className={`inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded transition-colors whitespace-nowrap ${
                       viewMode === m.id
                         ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                         : 'text-slate-600 dark:text-slate-400'
@@ -700,7 +700,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
           >
             <div className="px-5 py-3.5 bg-slate-900 dark:bg-slate-950 text-white flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 text-sm font-semibold">
-                <Eye className="w-4 h-4 text-sky-400" />
+                <Eye className="w-4 h-4 text-action" />
                 Wireshark — Analyse graphique en 3 volets
               </span>
               <span className="font-mono text-xs text-slate-300 tabular-nums">
@@ -742,7 +742,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                     </button>
                   )}
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
                   <span className="text-slate-500 dark:text-slate-400 mr-1">Filtres rapides :</span>
                   {[
                     { label: 'Tout', val: '' },
@@ -762,7 +762,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                       }}
                       className={`px-2 py-1 font-mono rounded border transition-colors whitespace-nowrap ${
                         displayFilter === chip.val
-                          ? 'bg-sky-700 border-sky-700 text-white'
+                          ? 'bg-action-deep border-action-deep text-white'
                           : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
                       }`}
                     >
@@ -774,12 +774,12 @@ export const WiresharkTcpdumpLab: React.FC = () => {
 
               {/* Pane 1: Packet List */}
               <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-                <div className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between">
+                <div className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800/80 text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between">
                   <span>Volet 1 · Liste des paquets capturés (cliquez pour disséquer)</span>
                   <span className="font-mono">eth0</span>
                 </div>
-                <div className="overflow-x-auto max-h-[225px] overflow-y-auto">
-                  <table className="w-full text-left font-mono text-[11px]">
+                <div tabIndex={0} className="overflow-x-auto max-h-[225px] overflow-y-auto">
+                  <table className="w-full text-left font-mono text-xs">
                     <thead className="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 sticky top-0">
                       <tr>
                         <th className="py-1.5 px-2.5">N°</th>
@@ -811,14 +811,19 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                           return (
                             <tr
                               key={pkt.id}
+                              tabIndex={0}
+                              aria-current={isSelected}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' && e.target === e.currentTarget) e.currentTarget.click();
+                              }}
                               onClick={() => {
                                 playClick();
                                 setSelectedPacketId(pkt.id);
                               }}
                               className={`cursor-pointer transition-colors ${
                                 isSelected
-                                  ? 'bg-sky-700 text-white font-semibold'
-                                  : `${rowTone} hover:bg-sky-50 dark:hover:bg-slate-800`
+                                  ? 'bg-action-deep text-white font-semibold'
+                                  : `${rowTone} hover:bg-teal-50 dark:hover:bg-slate-800`
                               }`}
                             >
                               <td className="py-1.5 px-2.5 tabular-nums">{pkt.id}</td>
@@ -842,13 +847,13 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {/* Pane 2: Protocol Tree */}
                   <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-                    <div className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between">
+                    <div className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800/80 text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between">
                       <span className="inline-flex items-center gap-1">
                         <Layers className="w-3 h-3" />
                         Volet 2 · Dissection Paquet #{selectedPacket.id}
                       </span>
                     </div>
-                    <div className="p-2.5 space-y-1.5 text-[11px]">
+                    <div className="p-2.5 space-y-1.5 text-xs">
                       {(
                         [
                           { id: 'l2', title: 'Couche 2 · Ethernet II (MAC)', items: selectedPacket.layers.l2 },
@@ -868,7 +873,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                             }}
                             className={`w-full text-left p-2 rounded-lg border transition-colors ${
                               open
-                                ? 'bg-sky-50 dark:bg-sky-950/50 border-sky-500 text-slate-900 dark:text-slate-100'
+                                ? 'bg-teal-50 dark:bg-teal-950/50 border-teal-500 text-slate-900 dark:text-slate-100'
                                 : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                             }`}
                           >
@@ -876,7 +881,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                               <span>{open ? '▾' : '▸'} {sec.title}</span>
                             </p>
                             {open && (
-                              <ul className="mt-1.5 pl-3 space-y-0.5 font-mono text-[10px] text-slate-700 dark:text-slate-300">
+                              <ul className="mt-1.5 pl-3 space-y-0.5 font-mono text-xs text-slate-700 dark:text-slate-300">
                                 {sec.items.map((line) => (
                                   <li key={line}>{line}</li>
                                 ))}
@@ -890,7 +895,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
 
                   {/* Pane 3: Hex & ASCII + Follow Stream */}
                   <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden flex flex-col">
-                    <div className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between gap-2">
+                    <div className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800/80 text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between gap-2">
                       <span>Volet 3 · Octets Hex / ASCII</span>
                       {selectedPacket.streamId && (
                         <button
@@ -899,7 +904,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                             playClick();
                             setShowFollowStream((s) => !s);
                           }}
-                          className="text-[10px] font-semibold text-sky-700 dark:text-sky-400 hover:underline whitespace-nowrap"
+                          className="text-xs font-semibold text-action-deep dark:text-action hover:underline whitespace-nowrap"
                         >
                           {showFollowStream ? 'Voir octets bruts' : 'Follow TCP Stream'}
                         </button>
@@ -907,8 +912,8 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                     </div>
 
                     {showFollowStream && selectedPacket.streamId ? (
-                      <div className="p-3 bg-slate-950 text-slate-100 font-mono text-[11px] space-y-2 flex-1">
-                        <p className="text-sky-300 font-semibold">
+                      <div className="p-3 bg-slate-950 text-slate-100 font-mono text-xs space-y-2 flex-1">
+                        <p className="text-teal-300 font-semibold">
                           Reconstitution du flux ({selectedPacket.streamId}) :
                         </p>
                         {PACKET_SCENARIO.filter(
@@ -925,31 +930,31 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                             {p.streamLine}
                           </p>
                         ))}
-                        <p className="text-[10px] text-slate-400 pt-1">
+                        <p className="text-xs text-slate-400 pt-1">
                           {selectedPacket.severity === 'secure'
                             ? 'Avec HTTPS (TLS 1.3), même en reconstituant tout le flux TCP, les données restent illisibles.'
                             : 'Sans chiffrement (HTTP/Telnet), Wireshark reconstitue instantanément tout le dialogue en clair !'}
                         </p>
                       </div>
                     ) : (
-                      <div className="p-3 bg-slate-950 text-slate-200 font-mono text-[10px] space-y-1 flex-1 overflow-x-auto">
+                      <div className="p-3 bg-slate-950 text-slate-200 font-mono text-xs space-y-1 flex-1 overflow-x-auto" tabIndex={0}>
                         {selectedPacket.hexRows.map((row) => {
                           const highlighted = row.layer === activeLayer;
                           return (
                             <div
                               key={row.offset}
                               className={`flex items-center justify-between gap-2 px-1.5 py-1 rounded ${
-                                highlighted ? 'bg-sky-700/70 text-white font-semibold' : 'text-slate-400'
+                                highlighted ? 'bg-action-deep/70 text-white font-semibold' : 'text-slate-400'
                               }`}
                             >
-                              <span className="text-slate-500">{row.offset}</span>
+                              <span>{row.offset}</span>
                               <span className="flex-1 whitespace-nowrap">{row.hex}</span>
                               <span className="text-emerald-300 whitespace-nowrap">{row.ascii}</span>
                             </div>
                           );
                         })}
-                        <p className="text-[10px] text-slate-400 pt-2">
-                          Les octets surlignés en bleu correspondent à la couche sélectionnée dans le Volet 2.
+                        <p className="text-xs text-slate-400 pt-2">
+                          Les octets surlignés en turquoise correspondent à la couche sélectionnée dans le Volet 2.
                         </p>
                       </div>
                     )}
@@ -975,7 +980,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
               <button
                 type="button"
                 onClick={handleDownloadTrace}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 rounded-md transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 rounded-md transition-colors whitespace-nowrap"
               >
                 {exportedPcap ? <CheckCircle2 className="w-3 h-3 text-emerald-400" /> : <FileDown className="w-3 h-3" />}
                 {exportedPcap ? 'Exporté' : 'Exporter log'}
@@ -997,7 +1002,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                     }}
                     className={`px-2.5 py-1.5 text-xs font-mono font-semibold rounded-lg border transition-colors ${
                       flagNumeric
-                        ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-600 text-sky-900 dark:text-sky-200'
+                        ? 'bg-teal-50 dark:bg-teal-950/60 border-action-deep text-teal-900 dark:text-teal-200'
                         : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -1011,7 +1016,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                     }}
                     className={`px-2.5 py-1.5 text-xs font-mono font-semibold rounded-lg border transition-colors ${
                       flagVerbose
-                        ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-600 text-sky-900 dark:text-sky-200'
+                        ? 'bg-teal-50 dark:bg-teal-950/60 border-action-deep text-teal-900 dark:text-teal-200'
                         : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -1034,7 +1039,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                 </div>
 
                 {/* BPF Kernel Filter Presets */}
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
                   <span className="text-slate-500 dark:text-slate-400 mr-1">Filtre BPF :</span>
                   {(
                     [
@@ -1055,7 +1060,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                       }}
                       className={`px-2 py-1 font-mono rounded border transition-colors ${
                         bpfPreset === opt.id
-                          ? 'bg-amber-600 border-amber-600 text-white font-semibold'
+                          ? 'bg-amber-700 border-amber-700 text-white font-semibold'
                           : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                       }`}
                     >
@@ -1066,7 +1071,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
               </div>
 
               {/* Live Terminal Output */}
-              <div className="bg-slate-950 text-slate-100 rounded-xl p-4 font-mono text-[11px] space-y-2 border border-slate-800 min-h-[290px] max-h-[380px] overflow-y-auto">
+              <div className="bg-slate-950 text-slate-100 rounded-xl p-4 font-mono text-xs space-y-2 border border-slate-800 min-h-[290px] max-h-[380px] overflow-y-auto" tabIndex={0}>
                 <p className="text-emerald-400 font-semibold break-all">$ {tcpdumpCommand}</p>
                 <p className="text-slate-400">
                   listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
@@ -1085,7 +1090,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                       }}
                       className={`cursor-pointer p-1.5 rounded transition-colors ${
                         selectedPacket?.id === pkt.id
-                          ? 'bg-sky-900/70 text-white'
+                          ? 'bg-teal-900/70 text-white'
                           : 'hover:bg-slate-900'
                       }`}
                     >
@@ -1103,12 +1108,12 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                         {pkt.tcpdumpLine}
                       </p>
                       {flagVerbose && (
-                        <p className="text-slate-400 text-[10px] pl-2">{pkt.tcpdumpVerbose}</p>
+                        <p className="text-slate-400 text-xs pl-2">{pkt.tcpdumpVerbose}</p>
                       )}
                     </div>
                   ))
                 )}
-                <p className="text-sky-300 pt-2 border-t border-slate-800 tabular-nums">
+                <p className="text-teal-300 pt-2 border-t border-slate-800 tabular-nums">
                   {bpfCapturedPackets.length} packets captured · {capturedCount} received by filter · 0 dropped by kernel
                 </p>
               </div>
@@ -1120,7 +1125,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                     <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
                     HTTP (80) &amp; Telnet (23)
                   </p>
-                  <p className="text-[11px] leading-relaxed">
+                  <p className="text-xs leading-relaxed">
                     En clair : un sniffer réseau lit directement mots de passe et cookies !
                   </p>
                 </div>
@@ -1129,7 +1134,7 @@ export const WiresharkTcpdumpLab: React.FC = () => {
                     <Lock className="w-3.5 h-3.5 shrink-0" />
                     HTTPS / TLS 1.3 (443)
                   </p>
-                  <p className="text-[11px] leading-relaxed">
+                  <p className="text-xs leading-relaxed">
                     Wireshark voit les IP et ports, mais la charge applicative reste chiffrée.
                   </p>
                 </div>

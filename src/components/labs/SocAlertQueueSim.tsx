@@ -448,7 +448,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
       {/* Header & Live SOC Metrics */}
       <div className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-mono font-semibold text-[#0369A1] dark:text-sky-400">
+          <p className="text-xs font-mono font-semibold text-action-deep dark:text-action">
             SOC Tier 1 / Tier 2 · File d’alertes &amp; Threat Intelligence
           </p>
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
@@ -461,20 +461,20 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
 
         <div className="flex flex-wrap items-center gap-6 shrink-0">
           <div className="text-left">
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">Traités</div>
+            <div className="text-xs font-mono text-slate-500 dark:text-slate-400">Traités</div>
             <div className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
               {resolvedList.length} / {SOC_ALERTS.length}
             </div>
           </div>
           <div className="text-left">
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">Précision</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs font-mono text-slate-500 dark:text-slate-400">Précision</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-emerald-700 dark:text-emerald-400">
               {accuracyPct}%
             </div>
           </div>
           <div className="text-left">
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">MTTR moyen</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-[#0369A1] dark:text-sky-400">
+            <div className="text-xs font-mono text-slate-500 dark:text-slate-400">MTTR moyen</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-action-deep dark:text-action">
               {avgMttr > 0 ? `${avgMttr}s` : '—'}
             </div>
           </div>
@@ -497,7 +497,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
             <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-200">
               Boîte d’alertes SIEM ({SOC_ALERTS.length - resolvedList.length} ouvertes)
             </span>
-            <span className="text-[11px] font-mono text-slate-500">SLA &lt; 15 min</span>
+            <span className="text-xs font-mono text-slate-600 dark:text-slate-400">SLA &lt; 15 min</span>
           </div>
           <div className="divide-y divide-slate-200/70 dark:divide-white/[0.06]">
             {SOC_ALERTS.map((alert) => {
@@ -511,7 +511,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
                   onClick={() => handleSelectAlert(alert)}
                   className={`w-full text-left p-4 transition-colors space-y-1.5 ${
                     active
-                      ? 'bg-sky-50/80 dark:bg-sky-500/10 border-l-2 border-l-[#0284C7]'
+                      ? 'bg-teal-50/80 dark:bg-teal-500/10 border-l-2 border-l-action-deep'
                       : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
                   }`}
                 >
@@ -520,10 +520,10 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
                     <span
                       className={`font-semibold ${
                         alert.severity === 'Critique'
-                          ? 'text-rose-600 dark:text-rose-400'
+                          ? 'text-rose-700 dark:text-rose-400'
                           : alert.severity === 'Haute'
-                            ? 'text-amber-600 dark:text-amber-400'
-                            : 'text-sky-600 dark:text-sky-400'
+                            ? 'text-amber-700 dark:text-amber-400'
+                            : 'text-sky-700 dark:text-sky-400'
                       }`}
                     >
                       {alert.severity} · {alert.mitreId}
@@ -532,7 +532,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
                   <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-snug">
                     {alert.ruleName}
                   </div>
-                  <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono">
                     <span className="truncate">
                       {alert.host} · {alert.user}
                     </span>
@@ -540,14 +540,14 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
                       <span
                         className={`font-bold shrink-0 ${
                           res.correct
-                            ? 'text-emerald-600 dark:text-emerald-400'
-                            : 'text-rose-600 dark:text-rose-400'
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-rose-700 dark:text-rose-400'
                         }`}
                       >
                         {res.correct ? 'Validé ✓' : 'À revoir'}
                       </span>
                     ) : owned ? (
-                      <span className="text-amber-600 dark:text-amber-400 font-semibold shrink-0">
+                      <span className="text-amber-700 dark:text-amber-400 font-semibold shrink-0">
                         Assigné
                       </span>
                     ) : (
@@ -567,7 +567,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
-                  <span className="font-bold text-[#0369A1] dark:text-sky-400">{selectedAlert.id}</span>
+                  <span className="font-bold text-action-deep dark:text-action">{selectedAlert.id}</span>
                   <span>·</span>
                   <span>{selectedAlert.timestamp}</span>
                   <span>·</span>
@@ -586,7 +586,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
                 <button
                   type="button"
                   onClick={handleTakeOwnership}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   <UserCheck className="w-4 h-4" />
                   Prendre en charge le ticket
@@ -635,20 +635,20 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 pt-2">
               <div className="space-y-2">
                 <div className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                  <Terminal className="w-3.5 h-3.5 text-[#0369A1] dark:text-sky-400" />
+                  <Terminal className="w-3.5 h-3.5 text-action-deep dark:text-action" />
                   Arbre de processus / Chronologie
                 </div>
-                <pre className="p-3.5 rounded-xl bg-slate-950 text-sky-200 text-[11px] font-mono overflow-x-auto leading-relaxed">
+                <pre tabIndex={0} className="p-3.5 rounded-xl bg-slate-950 text-teal-200 text-xs font-mono overflow-x-auto leading-relaxed">
                   {selectedAlert.processTree.join('\n')}
                 </pre>
               </div>
 
               <div className="space-y-2">
                 <div className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                  <FileSearch className="w-3.5 h-3.5 text-[#0369A1] dark:text-sky-400" />
+                  <FileSearch className="w-3.5 h-3.5 text-action-deep dark:text-action" />
                   Journaux SIEM / EDR bruts
                 </div>
-                <pre className="p-3.5 rounded-xl bg-slate-950 text-slate-200 text-[11px] font-mono overflow-x-auto leading-relaxed whitespace-pre-wrap">
+                <pre tabIndex={0} className="p-3.5 rounded-xl bg-slate-950 text-slate-200 text-xs font-mono overflow-x-auto leading-relaxed whitespace-pre-wrap">
                   {selectedAlert.rawLogs.join('\n')}
                 </pre>
               </div>
@@ -659,7 +659,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
           <div className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Globe className="w-4 h-4 text-[#0369A1] dark:text-sky-400" />
+                <Globe className="w-4 h-4 text-action-deep dark:text-action" />
                 Console Threat Intelligence (VirusTotal · AbuseIPDB · CMDB)
               </h4>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -668,7 +668,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
                     key={ioc}
                     type="button"
                     onClick={() => handleLookupThreatIntel(undefined, ioc)}
-                    className="px-2.5 py-1 text-[11px] font-mono font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/40 transition-colors"
+                    className="px-2.5 py-1 text-xs font-mono font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/40 transition-colors"
                   >
                     Analyser {ioc.length > 22 ? `${ioc.slice(0, 18)}…` : ioc}
                   </button>
@@ -680,13 +680,14 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
               <input
                 type="text"
                 value={tiQuery}
+                aria-label="IP, domaine ou hash à analyser"
                 onChange={(e) => setTiQuery(e.target.value)}
                 placeholder="Collez une IP, un domaine ou un hash SHA256 à analyser..."
-                className="flex-1 px-3.5 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="flex-1 px-3.5 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-900 dark:bg-[#0369A1] hover:bg-slate-800 dark:hover:bg-[#075985] rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-900 dark:bg-action-deep hover:bg-slate-800 dark:hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
               >
                 <Search className="w-3.5 h-3.5" />
                 Vérifier l’IoC
@@ -720,7 +721,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
                   </span>
                 </div>
                 <p className="text-slate-700 dark:text-slate-200 leading-relaxed">{tiResult.summary}</p>
-                <div className="text-[11px] font-mono text-slate-600 dark:text-slate-400">
+                <div className="text-xs font-mono text-slate-600 dark:text-slate-400">
                   {tiResult.asnOrSource} · Tags : {tiResult.tags.join(' · ')}
                 </div>
               </div>
@@ -735,7 +736,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
           <div className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Eye className="w-4 h-4 text-[#0369A1] dark:text-sky-400" />
+                <Eye className="w-4 h-4 text-action-deep dark:text-action" />
                 Playbook SOC &amp; Décision de clôture
               </h4>
 
@@ -756,7 +757,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
 
             {!isOwned && (
               <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2">
-                <Play className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
+                <Play className="w-3.5 h-3.5 text-action-deep shrink-0" />
                 Cliquez d’abord sur « Prendre en charge le ticket » pour démarrer votre MTTR et activer les actions de réponse.
               </div>
             )}
@@ -774,7 +775,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
                       disabled={!isOwned || Boolean(caseResult)}
                       checked={checked}
                       onChange={() => handleTogglePlaybookStep(idx)}
-                      className="mt-0.5 rounded border-slate-300 text-[#0284C7] focus:ring-sky-500"
+                      className="mt-0.5 rounded border-slate-300 text-action-deep focus:ring-teal-500"
                     />
                     <span className={checked ? 'line-through text-slate-400' : ''}>{step}</span>
                   </label>
@@ -802,7 +803,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
                     <AlertTriangle className="w-3.5 h-3.5 text-rose-500" />
                     Vrai Positif (True Positive)
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Activité malveillante confirmée — confinement et escalade requis.
                   </div>
                 </button>
@@ -824,7 +825,7 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                     Faux Positif (False Positive)
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Activité métier ou sécurité autorisée — aucune isolation requise.
                   </div>
                 </button>
@@ -835,15 +836,16 @@ export const SocAlertQueueSim: React.FC<SocAlertQueueSimProps> = ({ onCompleteLa
                   type="text"
                   disabled={!isOwned || Boolean(caseResult)}
                   value={analystNote}
+                  aria-label="Note de clôture analyste"
                   onChange={(e) => setAnalystNote(e.target.value)}
                   placeholder="Note de clôture analyste (optionnel : ex. IP C2 confirmée, poste isolé)..."
-                  className="flex-1 px-3.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:opacity-50"
+                  className="flex-1 px-3.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:opacity-50"
                 />
                 <button
                   type="button"
                   disabled={!isOwned || !verdictChoice || Boolean(caseResult)}
                   onClick={handleCloseCase}
-                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985] disabled:opacity-40 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-action-deep hover:bg-teal-800 disabled:opacity-40 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   Clôturer le ticket

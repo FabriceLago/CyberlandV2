@@ -350,7 +350,7 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-sky-700 dark:text-cyan-400">
+            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-action-deep dark:text-action">
               <ShieldAlert className="w-4 h-4 shrink-0" />
               <span>CHAÎNE D’INCIDENT COMPLÈTE DE A À Z · INC-2026-MAREE-NOIRE</span>
             </div>
@@ -364,10 +364,10 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-4 py-2.5 text-right shrink-0">
-            <div className="text-[11px] font-mono uppercase text-slate-500">Progression chaîne</div>
-            <div className="font-mono text-lg font-bold tabular-nums text-slate-900 dark:text-cyan-300">
+            <div className="text-xs font-mono uppercase text-slate-600 dark:text-slate-400">Progression chaîne</div>
+            <div className="font-mono text-lg font-bold tabular-nums text-slate-900 dark:text-teal-300">
               {completedPhases.length} / 4 phases
-              {xpAwarded && <span className="ml-2 text-xs text-emerald-600 dark:text-emerald-400">+150 XP</span>}
+              {xpAwarded && <span className="ml-2 text-xs text-amber-700 dark:text-reward">+150 XP</span>}
             </div>
           </div>
         </div>
@@ -388,9 +388,9 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
                 }}
                 className={`text-left px-3.5 py-2.5 rounded-xl border transition-colors ${
                   active
-                    ? 'bg-sky-700 text-white border-sky-700 dark:bg-cyan-400 dark:text-slate-950 dark:border-cyan-400'
+                    ? 'bg-action-deep text-white border-action-deep dark:bg-action dark:text-slate-950 dark:border-action'
                     : done
-                      ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+                      ? 'bg-amber-50 dark:bg-reward/10 border-amber-300 dark:border-reward/40 text-amber-900 dark:text-reward'
                       : locked
                         ? 'bg-slate-50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 text-slate-400 opacity-60 cursor-not-allowed'
                         : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200'
@@ -400,7 +400,7 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
                   <span>{p.title}</span>
                   {done && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
                 </div>
-                <div className={`text-[11px] mt-0.5 ${active ? 'opacity-90' : 'opacity-75'}`}>{p.tool}</div>
+                <div className={`text-xs mt-0.5 ${active ? 'opacity-90' : 'opacity-75'}`}>{p.tool}</div>
               </button>
             );
           })}
@@ -412,7 +412,7 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <Radar className="w-5 h-5 text-sky-600 dark:text-cyan-400 shrink-0" />
+              <Radar className="w-5 h-5 text-action-deep dark:text-action shrink-0" />
               <span>Phase 1 · Triage Microsoft Sentinel (KQL) &amp; Suricata</span>
             </h3>
             <div className="flex flex-wrap gap-1.5 text-xs">
@@ -424,7 +424,7 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
                     playClick();
                     setKqlFilter(preset);
                   }}
-                  className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-[11px] text-slate-700 dark:text-slate-300 hover:border-sky-500 whitespace-nowrap shrink-0"
+                  className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs text-slate-700 dark:text-slate-300 hover:border-teal-500 whitespace-nowrap shrink-0"
                 >
                   {preset}
                 </button>
@@ -432,21 +432,21 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl bg-slate-950 px-3.5 py-2.5 font-mono text-xs text-cyan-300">
-            <Terminal className="w-4 h-4 shrink-0 text-sky-400" />
+          <div className="flex items-center gap-2 rounded-xl bg-slate-950 px-3.5 py-2.5 font-mono text-xs text-teal-300">
+            <Terminal className="w-4 h-4 shrink-0 text-action" />
             <span className="text-slate-400 shrink-0">SecurityAlert | where</span>
             <input
               type="text"
               aria-label="Filtre KQL"
               value={kqlFilter}
               onChange={(e) => setKqlFilter(e.target.value)}
-              className="flex-1 bg-transparent text-cyan-200 focus:outline-none"
+              className="flex-1 min-w-0 bg-transparent text-teal-200 focus:outline-none"
             />
           </div>
 
-          <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
+          <div tabIndex={0} className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
             <table className="w-full text-left border-collapse text-xs">
-              <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 font-mono uppercase text-[11px]">
+              <thead className="bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 font-mono uppercase text-xs">
                 <tr>
                   <th className="px-3.5 py-2.5">Heure</th>
                   <th className="px-3.5 py-2.5">Source</th>
@@ -458,22 +458,22 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
                 {filteredLogs.map((log) => (
                   <tr key={log.id} className="bg-white dark:bg-slate-900">
-                    <td className="px-3.5 py-2.5 whitespace-nowrap text-slate-500 tabular-nums">{log.time}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-slate-600 dark:text-slate-400 tabular-nums">{log.time}</td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap font-semibold text-slate-800 dark:text-slate-200">
                       {log.source}
                     </td>
                     <td
                       className={`px-3.5 py-2.5 whitespace-nowrap font-bold ${
                         log.severity === 'Critical'
-                          ? 'text-rose-600 dark:text-rose-400'
+                          ? 'text-rose-700 dark:text-rose-400'
                           : log.severity === 'High'
-                            ? 'text-amber-600 dark:text-amber-400'
-                            : 'text-slate-500'
+                            ? 'text-amber-700 dark:text-amber-400'
+                            : 'text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       {log.severity}
                     </td>
-                    <td className="px-3.5 py-2.5 whitespace-nowrap text-sky-700 dark:text-cyan-300">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-action-deep dark:text-teal-300">
                       {log.srcIp} → {log.dstIp}
                     </td>
                     <td className="px-3.5 py-2.5 font-sans text-slate-700 dark:text-slate-300">{log.summary}</td>
@@ -530,7 +530,7 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
             <button
               type="button"
               onClick={handleValidatePhase1}
-              className="inline-flex items-center gap-2 rounded-xl bg-sky-700 hover:bg-sky-800 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 px-5 py-2.5 text-xs font-bold whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 rounded-xl bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-300 text-white dark:text-slate-950 px-5 py-2.5 text-xs font-bold whitespace-nowrap shrink-0"
             >
               <span>Valider les IOC &amp; Ouvrir le Sniffer</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
@@ -543,14 +543,14 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
       {phase === 2 && (
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
           <h3 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <Network className="w-5 h-5 text-sky-600 dark:text-cyan-400 shrink-0" />
+            <Network className="w-5 h-5 text-action-deep dark:text-action shrink-0" />
             <span>Phase 2 · Capture Réseau sur srv-web-02 (10.20.4.18)</span>
           </h3>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div className="lg:col-span-7 overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
               <table className="w-full text-left border-collapse text-xs font-mono">
-                <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 text-[11px] uppercase">
+                <thead className="bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 text-xs uppercase">
                   <tr>
                     <th className="px-3 py-2">No.</th>
                     <th className="px-3 py-2">Proto</th>
@@ -564,13 +564,18 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
                     return (
                       <tr
                         key={frame.no}
+                        tabIndex={0}
+                        aria-current={selected}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && e.target === e.currentTarget) e.currentTarget.click();
+                        }}
                         onClick={() => {
                           playClick();
                           setSelectedFrameNo(frame.no);
                         }}
                         className={`cursor-pointer transition-colors ${
                           selected
-                            ? 'bg-sky-50 dark:bg-cyan-950/50 text-sky-950 dark:text-cyan-100'
+                            ? 'bg-teal-50 dark:bg-teal-950/50 text-teal-950 dark:text-teal-100'
                             : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
                         }`}
                       >
@@ -588,15 +593,15 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
             </div>
 
             <div className="lg:col-span-5 rounded-xl bg-slate-950 text-slate-100 p-4 space-y-3 font-mono text-xs">
-              <div className="text-cyan-400 font-bold">
+              <div className="text-action font-bold">
                 Décodage Trame #{activeFrame.no} ({activeFrame.proto} · {activeFrame.length} octets)
               </div>
-              <ul className="space-y-1 text-[11px] text-slate-300">
+              <ul className="space-y-1 text-xs text-slate-300">
                 {activeFrame.headers.map((h) => (
                   <li key={h}>{h}</li>
                 ))}
               </ul>
-              <div className="rounded-lg bg-slate-900 border border-slate-800 p-3 text-[11px] text-emerald-300 break-words">
+              <div className="rounded-lg bg-slate-900 border border-slate-800 p-3 text-xs text-emerald-300 break-words">
                 {activeFrame.asciiPayload}
               </div>
             </div>
@@ -621,7 +626,7 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
               <button
                 type="button"
                 onClick={handleValidatePhase2}
-                className="inline-flex items-center gap-2 rounded-xl bg-sky-700 hover:bg-sky-800 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 px-5 py-2.5 text-xs font-bold whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 rounded-xl bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-300 text-white dark:text-slate-950 px-5 py-2.5 text-xs font-bold text-start"
               >
                 <span>Confirmer la preuve PCAP &amp; Passer au Pare-feu</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
@@ -642,7 +647,7 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
       {phase === 3 && (
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
           <h3 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <ShieldCheck className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
             <span>Phase 3 · Déployer le Confinement (Pare-feu ACL + DNS + EDR)</span>
           </h3>
           <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -685,7 +690,7 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
                 key={item.id}
                 className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-colors ${
                   item.checked
-                    ? 'bg-sky-50 dark:bg-cyan-950/30 border-sky-500 dark:border-cyan-500'
+                    ? 'bg-teal-50 dark:bg-teal-950/30 border-teal-500 dark:border-action'
                     : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800'
                 }`}
               >
@@ -696,7 +701,7 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
                     playClick();
                     item.toggle();
                   }}
-                  className="mt-1 accent-sky-600"
+                  className="mt-1 accent-action-deep"
                 />
                 <span className="space-y-0.5">
                   <span className="block font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
@@ -751,7 +756,7 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
             <button
               type="button"
               onClick={handleTestContainment}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 text-xs font-bold whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 rounded-xl bg-action-deep hover:bg-teal-800 text-white px-5 py-2.5 text-xs font-bold whitespace-nowrap shrink-0"
             >
               <Play className="w-4 h-4 shrink-0" />
               <span>Tester les règles &amp; Générer le rapport SOC</span>
@@ -765,10 +770,10 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <FileText className="w-5 h-5 text-action-deep dark:text-action shrink-0" />
               <span>Phase 4 · Rapport d’Incident Post-Mortem (Prêt à exporter)</span>
             </h3>
-            <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
+            <span className="font-mono text-xs font-bold text-amber-700 dark:text-reward">
               INCIDENT CONFINÉ · +150 XP
             </span>
           </div>
@@ -786,7 +791,7 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
             />
           </div>
 
-          <pre className="rounded-xl bg-slate-950 text-cyan-200 p-4 font-mono text-[11px] overflow-x-auto max-h-72">
+          <pre tabIndex={0} className="rounded-xl bg-slate-950 text-teal-200 p-4 font-mono text-xs overflow-x-auto max-h-72">
             {JSON.stringify(incidentReportObject, null, 2)}
           </pre>
 
@@ -794,7 +799,7 @@ export const FullIncidentChainLab: React.FC<FullIncidentChainLabProps> = ({
             <button
               type="button"
               onClick={() => handleExportReport('md')}
-              className="inline-flex items-center gap-2 rounded-xl bg-sky-700 hover:bg-sky-800 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 px-4 py-2.5 text-xs font-bold whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 rounded-xl bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-300 text-white dark:text-slate-950 px-4 py-2.5 text-xs font-bold whitespace-nowrap shrink-0"
             >
               <Download className="w-4 h-4 shrink-0" />
               <span>{exportedFormat === 'md' ? 'Rapport Markdown téléchargé' : 'Exporter Rapport (.md)'}</span>

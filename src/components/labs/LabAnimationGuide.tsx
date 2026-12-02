@@ -351,14 +351,14 @@ export const LabAnimationGuide: React.FC<LabAnimationGuideProps> = ({
               <div className="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-2.5">
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-600 dark:text-slate-400">
                       <Terminal className="w-3.5 h-3.5 text-action-deep dark:text-action shrink-0" />
                       <span>Exemple concret à reproduire</span>
                     </span>
                     <button
                       type="button"
                       onClick={() => void handleCopyExample()}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-teal-400 whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-teal-400 whitespace-nowrap shrink-0"
                     >
                       <Copy className="w-3 h-3 shrink-0" />
                       <span>{copiedExample ? 'Copié' : 'Copier'}</span>
@@ -400,10 +400,10 @@ export const LabAnimationGuide: React.FC<LabAnimationGuideProps> = ({
                       ? 'bg-white dark:bg-slate-900 border-teal-500 dark:border-teal-400 text-slate-900 dark:text-slate-100 shadow-sm'
                       : isRevealed
                         ? 'bg-white/70 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
-                        : 'bg-slate-100/70 dark:bg-slate-900/30 border-slate-200/70 dark:border-slate-800/70 text-slate-500 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+                        : 'bg-slate-100/70 dark:bg-slate-900/30 border-slate-200/70 dark:border-slate-800/70 text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-1 text-[11px] font-mono font-semibold tabular-nums">
+                  <div className="flex items-center justify-between gap-1 text-xs font-mono font-semibold tabular-nums">
                     <span className={isCurrent ? 'text-action-deep dark:text-action' : ''}>
                       0{idx + 1}
                     </span>

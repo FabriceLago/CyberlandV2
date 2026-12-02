@@ -442,11 +442,11 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
       {/* Header */}
       <div className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-mono font-semibold text-[#0369A1] dark:text-sky-400">
+          <p className="text-xs font-mono font-semibold text-action-deep dark:text-action">
             Forensic Réseau · Capture incident_corp_2026.pcapng
           </p>
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Network className="w-5 h-5 text-[#0369A1] dark:text-sky-400" />
+            <Network className="w-5 h-5 text-action-deep dark:text-action" />
             Inspecteur PCAP / Wireshark interactif
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -456,8 +456,8 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
 
         <div className="flex items-center gap-4 shrink-0">
           <div>
-            <div className="text-[11px] font-mono text-slate-500">Enquête PCAP</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs font-mono text-slate-600 dark:text-slate-400">Enquête PCAP</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-amber-700 dark:text-reward">
               {solvedIds.length} / {PCAP_QUESTIONS.length} preuves
             </div>
           </div>
@@ -485,9 +485,10 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
             <input
               type="text"
               value={filterInput}
+              aria-label="Filtre d’affichage Wireshark"
               onChange={(e) => setFilterInput(e.target.value)}
               placeholder="Filtre d’affichage Wireshark (ex: dns, http.request, tls.handshake.sni, tcp.stream eq 2, smb2, ip.addr == 198.51.100.77)"
-              className="w-full pl-9 pr-3 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-emerald-300 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="w-full pl-9 pr-3 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-emerald-300 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <button
@@ -497,7 +498,7 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
               setStreamModalId(selectedPacket.streamId);
             }}
             disabled={!STREAM_TRANSCRIPTS[selectedPacket.streamId]}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985] disabled:opacity-40 rounded-lg transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-action-deep hover:bg-teal-800 disabled:opacity-40 rounded-lg transition-colors whitespace-nowrap"
           >
             <Eye className="w-3.5 h-3.5" />
             Follow TCP/UDP Stream #{selectedPacket.streamId}
@@ -505,7 +506,7 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-mono text-slate-500 mr-1">Filtres rapides :</span>
+          <span className="text-xs font-mono text-slate-600 dark:text-slate-400 mr-1">Filtres rapides :</span>
           {['', 'dns', 'http.request', 'tls.handshake.sni', 'tcp.stream eq 2', 'smb2', 'ip.addr == 198.51.100.77'].map(
             (preset) => (
               <button
@@ -515,10 +516,10 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
                   playClick();
                   setFilterInput(preset);
                 }}
-                className={`px-2.5 py-1 text-[11px] font-mono font-semibold rounded-md transition-colors ${
+                className={`px-2.5 py-1 text-xs font-mono font-semibold rounded-md transition-colors ${
                   filterInput === preset
-                    ? 'bg-[#0369A1] text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-sky-900/40'
+                    ? 'bg-action-deep text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-teal-100 dark:hover:bg-teal-900/40'
                 }`}
               >
                 {preset || 'Tous (11)'}
@@ -530,7 +531,7 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
 
       {/* Pane 1: Packet List Table */}
       <div className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] overflow-hidden">
-        <div className="overflow-x-auto">
+        <div tabIndex={0} className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs font-mono">
             <thead>
               <tr className="bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400">
@@ -559,29 +560,34 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
                 return (
                   <tr
                     key={pkt.no}
+                    tabIndex={0}
+                    aria-current={selected}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && e.target === e.currentTarget) e.currentTarget.click();
+                    }}
                     onClick={() => {
                       playClick();
                       setSelectedPacketNo(pkt.no);
                     }}
                     className={`cursor-pointer transition-colors ${
                       selected
-                        ? 'bg-sky-100/80 dark:bg-sky-500/20'
+                        ? 'bg-teal-100/80 dark:bg-teal-500/20'
                         : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
                     }`}
                   >
                     <td className="py-2 px-3 tabular-nums font-bold">{pkt.no}</td>
-                    <td className="py-2 px-3 tabular-nums text-slate-500">{pkt.time}</td>
+                    <td className="py-2 px-3 tabular-nums text-slate-600 dark:text-slate-400">{pkt.time}</td>
                     <td className="py-2 px-3">{pkt.srcIp}</td>
                     <td className="py-2 px-3">{pkt.dstIp}</td>
                     <td className={`py-2 px-3 font-bold ${protoColor}`}>{pkt.protocol}</td>
-                    <td className="py-2 px-3 tabular-nums text-slate-500">{pkt.length}</td>
+                    <td className="py-2 px-3 tabular-nums text-slate-600 dark:text-slate-400">{pkt.length}</td>
                     <td className="py-2 px-3 text-slate-800 dark:text-slate-200">{pkt.info}</td>
                   </tr>
                 );
               })}
               {visiblePackets.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="py-6 text-center text-slate-500">
+                  <td colSpan={7} className="py-6 text-center text-slate-600 dark:text-slate-400">
                     Aucun paquet ne correspond au filtre « {filterInput} ».
                   </td>
                 </tr>
@@ -595,7 +601,7 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <section className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-3">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <FileSearch className="w-4 h-4 text-[#0369A1] dark:text-sky-400" />
+            <FileSearch className="w-4 h-4 text-action-deep dark:text-action" />
             Dissection du Paquet #{selectedPacket.no} ({selectedPacket.protocol})
           </h3>
           <div className="space-y-2 text-xs font-mono">
@@ -611,12 +617,12 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
               <span className="font-bold text-slate-900 dark:text-white">▸ Transport :</span>{' '}
               {selectedPacket.layers.transport}
             </div>
-            <div className="p-3 rounded-lg bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/60 space-y-1">
-              <div className="font-bold text-[#0369A1] dark:text-sky-400">
+            <div className="p-3 rounded-lg bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-800/60 space-y-1">
+              <div className="font-bold text-action-deep dark:text-action">
                 ▾ Couche Application ({selectedPacket.protocol})
               </div>
               {selectedPacket.layers.application.map((line, i) => (
-                <div key={i} className="text-slate-800 dark:text-sky-100 pl-3">
+                <div key={i} className="text-slate-800 dark:text-teal-100 pl-3">
                   {line}
                 </div>
               ))}
@@ -626,10 +632,10 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
 
         <section className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-slate-950 p-5 space-y-3">
           <div className="text-xs font-mono font-bold text-slate-300 flex items-center gap-2">
-            <Terminal className="w-4 h-4 text-sky-400" />
+            <Terminal className="w-4 h-4 text-action" />
             Hex / ASCII Payload Dump (Paquet #{selectedPacket.no})
           </div>
-          <pre className="text-[11px] font-mono text-emerald-300 overflow-x-auto leading-relaxed">
+          <pre tabIndex={0} className="text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed">
             {selectedPacket.hexDump}
           </pre>
         </section>
@@ -637,9 +643,9 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
 
       {/* Follow TCP/UDP Stream Viewer */}
       {streamModalId !== null && STREAM_TRANSCRIPTS[streamModalId] && (
-        <section className="rounded-2xl border-2 border-[#0284C7] bg-slate-950 p-5 space-y-4">
+        <section className="rounded-2xl border-2 border-action-deep bg-slate-950 p-5 space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <div className="text-xs font-mono font-bold text-sky-400">
+            <div className="text-xs font-mono font-bold text-action">
               {STREAM_TRANSCRIPTS[streamModalId].title}
             </div>
             <button
@@ -661,7 +667,7 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
                 className={`p-3 rounded-lg text-xs font-mono overflow-x-auto whitespace-pre-wrap ${
                   entry.dir === 'client'
                     ? 'bg-rose-950/50 text-rose-200 border border-rose-500/30'
-                    : 'bg-sky-950/50 text-sky-200 border border-sky-500/30'
+                    : 'bg-teal-950/50 text-teal-200 border border-teal-500/30'
                 }`}
               >
                 {entry.dir === 'client' ? '[CLIENT → SERVER]\n' : '[SERVER → CLIENT]\n'}
@@ -676,10 +682,10 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
       <section className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-4">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Flag className="w-4 h-4 text-[#0369A1] dark:text-sky-400" />
+            <Flag className="w-4 h-4 text-action-deep dark:text-action" />
             Questions d’investigation PCAP (Validez les 4 preuves pour +140 XP)
           </h3>
-          <span className="text-xs font-mono text-slate-500">
+          <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
             {solvedIds.length}/{PCAP_QUESTIONS.length} validées
           </span>
         </div>
@@ -693,7 +699,7 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
                 onSubmit={(e) => handleCheckAnswer(q, e)}
                 className={`p-4 rounded-xl border space-y-2.5 ${
                   solved
-                    ? 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50/40 dark:bg-emerald-950/20'
+                    ? 'border-amber-300 dark:border-reward/40 bg-amber-50/60 dark:bg-reward/10'
                     : 'border-slate-200 dark:border-white/[0.08] bg-slate-50/60 dark:bg-slate-900/50'
                 }`}
               >
@@ -701,7 +707,7 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
                   {q.prompt}
                 </div>
                 {solved ? (
-                  <div className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                  <div className="text-xs font-mono font-bold text-amber-700 dark:text-reward flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" />
                     Preuve validée ({q.accepted[0]})
                   </div>
@@ -713,34 +719,35 @@ export const PcapWiresharkSim: React.FC<PcapWiresharkSimProps> = ({ onCompleteLa
                         value={answers[q.id] ?? ''}
                         onChange={(e) => setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))}
                         placeholder={q.placeholder}
-                        className="flex-1 px-3 py-1.5 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                        aria-label={q.prompt}
+                        className="flex-1 px-3 py-1.5 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
                       />
                       <button
                         type="submit"
-                        className="px-3 py-1.5 text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors whitespace-nowrap"
+                        className="px-3 py-1.5 text-xs font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
                       >
                         Valider
                       </button>
                     </div>
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <button
                         type="button"
                         onClick={() => {
                           playClick();
                           setHintShown((prev) => ({ ...prev, [q.id]: !prev[q.id] }));
                         }}
-                        className="text-[#0369A1] dark:text-sky-400 hover:underline font-medium"
+                        className="text-action-deep dark:text-action hover:underline font-medium"
                       >
                         {hintShown[q.id] ? 'Masquer l’indice' : 'Voir un indice'}
                       </button>
                       {errorId === q.id && (
-                        <span className="text-rose-600 dark:text-rose-400 font-semibold">
+                        <span className="text-rose-700 dark:text-rose-400 font-semibold">
                           Réponse incorrecte, inspectez les paquets.
                         </span>
                       )}
                     </div>
                     {hintShown[q.id] && (
-                      <p className="text-[11px] text-slate-600 dark:text-slate-400 font-mono">
+                      <p className="text-xs text-slate-600 dark:text-slate-400 font-mono">
                         Indice : {q.hint}
                       </p>
                     )}

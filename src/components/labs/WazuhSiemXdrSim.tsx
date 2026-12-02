@@ -507,17 +507,17 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                   {ag.name}
                 </span>
                 <span
-                  className={`font-mono text-[11px] font-semibold ${
+                  className={`font-mono text-xs font-semibold ${
                     isolated
-                      ? 'text-amber-600 dark:text-amber-400'
-                      : 'text-emerald-600 dark:text-emerald-400'
+                      ? 'text-amber-700 dark:text-amber-400'
+                      : 'text-emerald-700 dark:text-emerald-400'
                   }`}
                 >
                   {isolated ? 'ISOLÉ' : 'ACTIF'}
                 </span>
               </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">{ag.os}</div>
-              <div className="text-[11px] font-mono text-slate-600 dark:text-slate-300 tabular-nums">
+              <div className="text-xs text-slate-500 dark:text-slate-400">{ag.os}</div>
+              <div className="text-xs font-mono text-slate-600 dark:text-slate-300 tabular-nums">
                 Wazuh 4.9 · SCA {ag.sca}
               </div>
             </div>
@@ -553,7 +553,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
               }}
               className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                 active
-                  ? 'bg-white dark:bg-[#0F1626] text-[#0369A1] dark:text-sky-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#0F1626] text-action-deep dark:text-action shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -589,7 +589,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                       }}
                       className={`px-2.5 py-1 text-xs font-semibold rounded-md ${
                         minLevel === f.val
-                          ? 'bg-white dark:bg-[#0F1626] text-[#0369A1] dark:text-sky-400'
+                          ? 'bg-white dark:bg-[#0F1626] text-action-deep dark:text-action'
                           : 'text-slate-600 dark:text-slate-400'
                       }`}
                     >
@@ -613,17 +613,17 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                       }}
                       className={`w-full text-left p-3.5 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
                         selected
-                          ? 'bg-sky-50/80 dark:bg-sky-500/15'
+                          ? 'bg-teal-50/80 dark:bg-teal-500/15'
                           : 'hover:bg-slate-50 dark:hover:bg-white/[0.03]'
                       }`}
                     >
                       <div className="space-y-0.5 min-w-0">
-                        <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                        <div className="font-mono text-xs text-slate-500 dark:text-slate-400">
                           rule.{al.ruleId} · level{' '}
                           <strong
                             className={
                               al.level >= 12
-                                ? 'text-rose-600 dark:text-rose-400'
+                                ? 'text-rose-700 dark:text-rose-400'
                                 : 'text-slate-700 dark:text-slate-300'
                             }
                           >
@@ -635,7 +635,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                           {al.description}
                         </div>
                       </div>
-                      <span className="font-mono text-[11px] text-slate-500 shrink-0">
+                      <span className="font-mono text-xs text-slate-600 dark:text-slate-400 shrink-0">
                         {ipBlocked ? 'IP BLOQUÉE ✓' : al.srcIp}
                       </span>
                     </button>
@@ -646,7 +646,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
               {/* Selected Alert Inspector */}
               <div className="rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-[#070D19] text-slate-100 p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                  <span className="text-sky-400">
+                  <span className="text-action">
                     alerts.json · rule.id={activeAlert.ruleId} (level {activeAlert.level})
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
@@ -670,7 +670,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                     </button>
                   </div>
                 </div>
-                <pre className="text-[11px] font-mono text-slate-300 overflow-x-auto leading-relaxed">
+                <pre tabIndex={0} className="text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed">
                   {JSON.stringify(
                     {
                       timestamp: activeAlert.timestamp,
@@ -697,7 +697,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
             <div className="rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-5 space-y-4">
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                  Éditeur <code className="font-mono">/var/ossec/etc/rules/local_rules.xml</code> &amp; Testeur <code className="font-mono">wazuh-logtest</code>
+                  Éditeur <code className="font-mono break-all">/var/ossec/etc/rules/local_rules.xml</code> &amp; Testeur <code className="font-mono">wazuh-logtest</code>
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400">
                   Vérifiez la règle corrélée <code className="font-mono">id="100105"</code> (level 12, basée sur <code className="font-mono">5710</code> et taguée MITRE <code className="font-mono">T1110</code>) puis lancez <code className="font-mono">wazuh-logtest</code>.
@@ -709,7 +709,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                 value={rulesXml}
                 onChange={(e) => setRulesXml(e.target.value)}
                 aria-label="Contenu local_rules.xml"
-                className="w-full p-3.5 rounded-lg bg-[#070D19] text-sky-200 font-mono text-xs border border-slate-700 leading-relaxed"
+                className="w-full p-3.5 rounded-lg bg-[#070D19] text-teal-200 font-mono text-xs border border-slate-700 leading-relaxed"
               />
 
               <div className="space-y-1.5">
@@ -719,6 +719,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                 <input
                   type="text"
                   value={logtestInput}
+                  aria-label="Ligne de log brute soumise à wazuh-logtest"
                   onChange={(e) => setLogtestInput(e.target.value)}
                   className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#0B1220] border border-slate-300 dark:border-white/15 font-mono text-xs"
                 />
@@ -727,14 +728,14 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
               <button
                 type="button"
                 onClick={handleRunLogtest}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-action-deep hover:bg-teal-800"
               >
                 <Play className="w-3.5 h-3.5" />
                 Exécuter /var/ossec/bin/wazuh-logtest
               </button>
 
               {logtestOutput && (
-                <pre className="p-4 rounded-lg bg-[#070D19] text-emerald-300 font-mono text-[11px] overflow-x-auto leading-relaxed">
+                <pre tabIndex={0} className="p-4 rounded-lg bg-[#070D19] text-emerald-300 font-mono text-xs overflow-x-auto leading-relaxed">
                   {logtestOutput}
                 </pre>
               )}
@@ -760,11 +761,11 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                           <span className="font-mono text-xs font-bold text-slate-900 dark:text-white">
                             {ev.path}
                           </span>
-                          <span className="font-mono text-[11px] text-slate-500">
+                          <span className="font-mono text-xs text-slate-600 dark:text-slate-400">
                             {ev.event.toUpperCase()} · {ev.owner}
                           </span>
                         </div>
-                        <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                        <div className="font-mono text-xs text-slate-500 dark:text-slate-400">
                           SHA-256 : {ev.sha256Before} → {ev.sha256After}
                         </div>
                         <p className="text-xs text-slate-600 dark:text-slate-300">{ev.note}</p>
@@ -774,7 +775,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                             onClick={() => handleQuarantineFim(ev)}
                             className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
                               q
-                                ? 'bg-emerald-600 text-white'
+                                ? 'bg-emerald-700 text-white'
                                 : ev.suspicious
                                   ? 'bg-rose-600 hover:bg-rose-700 text-white'
                                   : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300'
@@ -798,7 +799,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                     Audit Configuration Sécurité (SCA · CIS Ubuntu 24.04)
                   </h3>
-                  <span className="font-mono text-xs font-bold text-[#0369A1] dark:text-sky-400 tabular-nums">
+                  <span className="font-mono text-xs font-bold text-action-deep dark:text-action tabular-nums">
                     Conformité : {scaScore} %
                   </span>
                 </div>
@@ -812,7 +813,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                         <div className="text-xs font-semibold text-slate-900 dark:text-white">
                           {ctrl.cisId} · {ctrl.title}
                         </div>
-                        <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        <div className="font-mono text-xs text-slate-500 dark:text-slate-400 truncate">
                           {ctrl.remediationCmd}
                         </div>
                       </div>
@@ -823,7 +824,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 ${
                           ctrl.passed
                             ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
-                            : 'bg-[#0369A1] hover:bg-[#075985] text-white'
+                            : 'bg-action-deep hover:bg-teal-800 text-white'
                         }`}
                       >
                         {ctrl.passed ? 'Conforme ✓' : 'Appliquer correctif'}
@@ -856,7 +857,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                 </label>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-slate-500 mb-1">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                     Seuil rule.level minimal
                   </label>
                   <input
@@ -864,13 +865,14 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                     min={5}
                     max={15}
                     value={arMinLevel}
+                    aria-label="Seuil rule.level minimal"
                     onChange={(e) => setArMinLevel(Number(e.target.value))}
                     className="w-full px-3 py-2 text-xs font-mono rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-slate-500 mb-1">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                     Timeout blocage (sec)
                   </label>
                   <input
@@ -879,13 +881,14 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
                     max={3600}
                     step={60}
                     value={arTimeout}
+                    aria-label="Timeout blocage (sec)"
                     onChange={(e) => setArTimeout(Number(e.target.value))}
                     className="w-full px-3 py-2 text-xs font-mono rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
                   />
                 </div>
               </div>
 
-              <pre className="p-3.5 rounded-lg bg-[#070D19] text-sky-200 font-mono text-[11px] overflow-x-auto">
+              <pre tabIndex={0} className="p-3.5 rounded-lg bg-[#070D19] text-teal-200 font-mono text-xs overflow-x-auto">
 {`<active-response>
   <disabled>${arEnabled ? 'no' : 'yes'}</disabled>
   <command>firewall-drop</command>
@@ -898,14 +901,14 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
               <button
                 type="button"
                 onClick={handleSimulateArWave}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-action-deep hover:bg-teal-800"
               >
                 <Terminal className="w-3.5 h-3.5" />
                 Simuler une vague SSH brute-force (198.51.100.88)
               </button>
 
               {arLog.length > 0 && (
-                <div className="p-3.5 rounded-lg bg-[#070D19] font-mono text-[11px] space-y-1 text-slate-200">
+                <div className="p-3.5 rounded-lg bg-[#070D19] font-mono text-xs space-y-1 text-slate-200">
                   {arLog.slice(0, 6).map((line, i) => (
                     <div
                       key={i}
@@ -933,7 +936,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Missions Wazuh SOC
               </h3>
-              <span className="font-mono text-xs font-semibold text-[#0369A1] dark:text-sky-400 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-action-deep dark:text-action tabular-nums">
                 {completedCount}/{objectives.length}
               </span>
             </div>
@@ -942,14 +945,14 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
               {objectives.map((obj) => (
                 <div key={obj.id} className="pt-3 first:pt-0 flex items-start gap-2.5 text-xs">
                   {obj.done ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-700 dark:text-reward shrink-0 mt-0.5" />
                   ) : (
                     <Circle className="w-4 h-4 text-slate-300 dark:text-slate-600 shrink-0 mt-0.5" />
                   )}
                   <span
                     className={
                       obj.done
-                        ? 'text-emerald-700 dark:text-emerald-400 font-medium'
+                        ? 'text-amber-700 dark:text-reward font-medium'
                         : 'text-slate-700 dark:text-slate-300'
                     }
                   >
@@ -960,7 +963,7 @@ export const WazuhSiemXdrSim: React.FC<WazuhSiemXdrSimProps> = ({ onCompleteLab 
             </div>
 
             {completedCount === objectives.length && (
-              <div className="p-3.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2">
+              <div className="p-3.5 rounded-lg bg-amber-50 dark:bg-reward/10 border border-amber-300 dark:border-reward/40 text-xs text-amber-900 dark:text-reward flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
                 <div>
                   <strong>Plateforme Wazuh SIEM/XDR maîtrisée !</strong> +150 XP attribués.

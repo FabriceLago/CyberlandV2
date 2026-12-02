@@ -109,7 +109,7 @@ function getClassificationLabel(classification: CapturedSnifferFrame['classifica
     case 'encrypted':
       return { label: 'Chiffré', className: 'text-emerald-700 dark:text-emerald-400' };
     default:
-      return { label: 'Normal', className: 'text-slate-500 dark:text-slate-400' };
+      return { label: 'Normal', className: 'text-slate-600 dark:text-slate-400' };
   }
 }
 
@@ -385,7 +385,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="space-y-1.5 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-sky-700 dark:text-cyan-400">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-action-deep dark:text-action">
               <span>Network Sniffer</span>
               <span aria-hidden="true">·</span>
               <span>Mini-Wireshark interactif</span>
@@ -420,7 +420,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
             <div className="h-7 w-px bg-slate-200 dark:bg-slate-800" />
             <div>
               <div className="text-slate-500 dark:text-slate-400">Preuves (+100 XP)</div>
-              <div className="text-base font-bold text-emerald-700 dark:text-emerald-400">
+              <div className="text-base font-bold text-amber-700 dark:text-reward">
                 {foundEvidenceIds.length} / {SNIFFER_MISSIONS.length}
               </div>
             </div>
@@ -436,7 +436,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
             <div className="flex flex-wrap items-center gap-3 font-mono text-slate-500 dark:text-slate-400">
               <span>
                 Sonde active :{' '}
-                <strong className="text-sky-700 dark:text-cyan-300">
+                <strong className="text-action-deep dark:text-teal-300">
                   {activeConnection ? `${activeConnection.label} (${activeConnection.iface})` : 'Aucune — cliquez sur un lien'}
                 </strong>
               </span>
@@ -456,8 +456,8 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/80 p-3 sm:p-4 overflow-x-auto">
             <svg
               viewBox="0 0 860 345"
-              className="w-full min-w-[680px] h-auto select-none"
-              role="img"
+              className="w-full min-w-[1032px] h-auto select-none"
+              role="group"
               aria-label="Simulateur de topologie réseau avec connexions cliquables pour capturer les trames"
             >
               <defs>
@@ -475,16 +475,16 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
               <rect width="860" height="345" rx="10" fill="url(#sniffer-grid)" />
 
               {/* Subtle zone column captions */}
-              <text x="92" y="24" textAnchor="middle" className="fill-slate-400 dark:fill-slate-500 text-[10px] font-mono font-semibold">
+              <text x="92" y="24" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[10px] font-mono font-semibold">
                 POSTES CLIENTS (LAN / ADMIN)
               </text>
-              <text x="300" y="24" textAnchor="middle" className="fill-slate-400 dark:fill-slate-500 text-[10px] font-mono font-semibold">
+              <text x="300" y="24" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[10px] font-mono font-semibold">
                 CŒUR L3
               </text>
-              <text x="525" y="24" textAnchor="middle" className="fill-slate-400 dark:fill-slate-500 text-[10px] font-mono font-semibold">
+              <text x="525" y="24" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[10px] font-mono font-semibold">
                 PARE-FEU
               </text>
-              <text x="760" y="24" textAnchor="middle" className="fill-slate-400 dark:fill-slate-500 text-[10px] font-mono font-semibold">
+              <text x="760" y="24" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[10px] font-mono font-semibold">
                 DMZ · INTERNE · WAN
               </text>
 
@@ -526,7 +526,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                         stroke="currentColor"
                         strokeWidth={9}
                         strokeLinecap="round"
-                        className="text-sky-500/25 dark:text-cyan-400/25"
+                        className="text-teal-500/25 dark:text-teal-400/25"
                       />
                     )}
 
@@ -539,15 +539,15 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                       strokeDasharray={isSelected && isCapturing ? '8 5' : undefined}
                       className={
                         isSelected
-                          ? 'text-sky-600 dark:text-cyan-400 transition-colors'
-                          : 'text-slate-300 dark:text-slate-700 group-hover:text-sky-500 dark:group-hover:text-cyan-400 transition-colors'
+                          ? 'text-action-deep dark:text-action transition-colors'
+                          : 'text-slate-300 dark:text-slate-700 group-hover:text-teal-500 dark:group-hover:text-action transition-colors'
                       }
                     />
 
                     {/* Animated traveling packet pulse on active link */}
                     {isSelected && isCapturing && (
                       <>
-                        <circle r="4.5" className="fill-sky-600 dark:fill-cyan-300">
+                        <circle r="4.5" className="fill-action-deep dark:fill-teal-300">
                           <animateMotion
                             dur={captureSpeed === 'fast' ? '1.1s' : captureSpeed === 'slow' ? '2.8s' : '1.8s'}
                             repeatCount="indefinite"
@@ -579,8 +579,8 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                         rx="6"
                         className={
                           isSelected
-                            ? 'fill-sky-700 dark:fill-cyan-500 stroke-sky-800 dark:stroke-cyan-300'
-                            : 'fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700 group-hover:stroke-sky-500 dark:group-hover:stroke-cyan-400'
+                            ? 'fill-action-deep dark:fill-action stroke-teal-800 dark:stroke-teal-300'
+                            : 'fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700 group-hover:stroke-teal-500 dark:group-hover:stroke-action'
                         }
                         strokeWidth="1.25"
                       />
@@ -590,7 +590,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                         className={`text-[10px] font-mono font-bold ${
                           isSelected
                             ? 'fill-white dark:fill-slate-950'
-                            : 'fill-slate-700 dark:fill-slate-200 group-hover:fill-sky-700 dark:group-hover:fill-cyan-300'
+                            : 'fill-slate-700 dark:fill-slate-200 group-hover:fill-action-deep dark:group-hover:fill-teal-300'
                         }`}
                       >
                         {isSelected ? `TAP · ${conn.iface.split(' ')[0]}` : conn.iface.split(' ')[0]}
@@ -614,7 +614,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                       rx="10"
                       className={
                         isEndpointOfSelected
-                          ? 'fill-white dark:fill-slate-900 stroke-sky-600 dark:stroke-cyan-400'
+                          ? 'fill-white dark:fill-slate-900 stroke-action-deep dark:stroke-action'
                           : 'fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700'
                       }
                       strokeWidth={isEndpointOfSelected ? '2' : '1.25'}
@@ -625,7 +625,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                           <span
                             className={
                               isEndpointOfSelected
-                                ? 'text-sky-600 dark:text-cyan-400 shrink-0'
+                                ? 'text-action-deep dark:text-action shrink-0'
                                 : 'text-slate-500 dark:text-slate-400 shrink-0'
                             }
                           >
@@ -636,7 +636,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                         <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                           {node.role}
                         </div>
-                        <div className="text-[10px] font-mono text-sky-700 dark:text-cyan-300 truncate">
+                        <div className="text-[10px] font-mono text-action-deep dark:text-teal-300 truncate">
                           {node.ip}
                         </div>
                       </div>
@@ -658,8 +658,8 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                   onClick={() => handleSelectConnection(conn.id)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 border ${
                     active
-                      ? 'bg-sky-700 dark:bg-cyan-500 text-white dark:text-slate-950 border-sky-700 dark:border-cyan-400'
-                      : 'bg-slate-50 dark:bg-slate-950/60 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-cyan-500/60'
+                      ? 'bg-action-deep dark:bg-action text-white dark:text-slate-950 border-action-deep dark:border-action'
+                      : 'bg-slate-50 dark:bg-slate-950/60 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-500/60'
                   }`}
                 >
                   <Radar className="w-3.5 h-3.5 shrink-0" />
@@ -695,8 +695,8 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                 }}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 ${
                   isCapturing
-                    ? 'bg-amber-600 hover:bg-amber-700 text-white'
-                    : 'bg-sky-700 hover:bg-sky-800 text-white'
+                    ? 'bg-amber-700 hover:bg-amber-800 text-white'
+                    : 'bg-action-deep hover:bg-teal-800 text-white'
                 }`}
               >
                 {isCapturing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -743,7 +743,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                     playClick();
                     setPreserveAcrossLinks(e.target.checked);
                   }}
-                  className="rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+                  className="rounded border-slate-300 text-action-deep focus:ring-teal-500"
                 />
                 Conserver entre liens
               </label>
@@ -786,7 +786,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                 onChange={(e) => setDisplayFilter(e.target.value)}
                 placeholder="Filtre d'affichage (ex. http, dns, ip.addr == 192.168.10.25, port == 8443, alert)..."
                 aria-label="Filtre d'affichage Wireshark"
-                className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-sky-500"
+                className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-teal-500"
               />
             </div>
 
@@ -811,7 +811,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                   }}
                   className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     quickFilter === f.id
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-cyan-300 shadow-xs'
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-teal-300 shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                   }`}
                 >
@@ -826,7 +826,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
         <div className="border-b border-slate-200 dark:border-slate-800">
           {!selectedLinkId && frames.length === 0 ? (
             <div className="p-10 text-center space-y-2">
-              <Activity className="w-7 h-7 text-sky-600 dark:text-cyan-400 mx-auto" />
+              <Activity className="w-7 h-7 text-action-deep dark:text-action mx-auto" />
               <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 Aucune connexion sélectionnée dans le simulateur
               </p>
@@ -842,7 +842,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
               Aucune trame ne correspond au filtre actif. Réinitialisez le filtre ou capturez une nouvelle trame.
             </div>
           ) : (
-            <div className="overflow-x-auto max-h-64 overflow-y-auto">
+            <div tabIndex={0} className="overflow-x-auto max-h-64 overflow-y-auto">
               <table className="w-full text-left border-collapse font-mono text-xs tabular-nums">
                 <thead className="sticky top-0 z-10 bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
                   <tr>
@@ -863,6 +863,11 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                     return (
                       <tr
                         key={frame.captureNo}
+                        tabIndex={0}
+                        aria-current={isSelected}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && e.target === e.currentTarget) e.currentTarget.click();
+                        }}
                         onClick={() => {
                           playClick();
                           setSelectedCaptureNo(frame.captureNo);
@@ -871,7 +876,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                         }}
                         className={`cursor-pointer transition-colors ${
                           isSelected
-                            ? 'bg-sky-100/90 dark:bg-cyan-950/60 text-slate-950 dark:text-white'
+                            ? 'bg-teal-100/90 dark:bg-teal-950/60 text-slate-950 dark:text-white'
                             : frame.classification === 'anomaly'
                               ? 'bg-rose-50/60 dark:bg-rose-950/20 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-800 dark:text-slate-200'
                               : frame.classification === 'cleartext'
@@ -915,7 +920,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
             <div className="lg:col-span-7 p-4 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-slate-100">
-                  <Layers className="w-4 h-4 text-sky-600 dark:text-cyan-400" />
+                  <Layers className="w-4 h-4 text-action-deep dark:text-action" />
                   Dissection de la trame #{selectedFrame.captureNo} ({selectedFrame.protocol})
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -935,7 +940,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                   <button
                     type="button"
                     onClick={handleMarkEvidence}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-action-deep hover:bg-teal-800 text-white transition-colors whitespace-nowrap shrink-0"
                   >
                     <ShieldAlert className="w-3.5 h-3.5" />
                     Marquer comme preuve
@@ -946,11 +951,11 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
               {/* Contextual Analyst Callout */}
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-3.5 flex items-start gap-2.5 text-xs">
                 {selectedFrame.classification === 'anomaly' ? (
-                  <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0 mt-0.5" />
                 ) : selectedFrame.classification === 'cleartext' ? (
-                  <Unlock className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                  <Unlock className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
                 ) : (
-                  <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                  <Lock className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                 )}
                 <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
                   <strong className="text-slate-900 dark:text-slate-100">Note d&apos;analyse :</strong>{' '}
@@ -959,7 +964,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
               </div>
 
               {evidenceFeedback && (
-                <div className="rounded-xl border border-sky-200 dark:border-cyan-800 bg-sky-50/70 dark:bg-cyan-950/30 px-3.5 py-2.5 text-xs font-semibold text-sky-900 dark:text-cyan-200">
+                <div className="rounded-xl border border-teal-200 dark:border-teal-800 bg-teal-50/70 dark:bg-teal-950/30 px-3.5 py-2.5 text-xs font-semibold text-teal-900 dark:text-teal-200">
                   {evidenceFeedback}
                 </div>
               )}
@@ -967,10 +972,10 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
               {/* Optional Reconstructed Follow Stream View */}
               {showStreamModal && selectedFrame.streamTranscript && (
                 <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-950 text-slate-100 p-3.5 space-y-2">
-                  <div className="text-[11px] font-mono text-cyan-400 font-semibold">
+                  <div className="text-xs font-mono text-action font-semibold">
                     Flux applicatif reconstruit (Follow Stream)
                   </div>
-                  <pre className="font-mono text-xs leading-relaxed overflow-x-auto whitespace-pre-wrap text-slate-200">
+                  <pre tabIndex={0} className="font-mono text-xs leading-relaxed overflow-x-auto whitespace-pre-wrap text-slate-200">
                     {selectedFrame.streamTranscript.join('\n')}
                   </pre>
                 </div>
@@ -987,7 +992,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                       key={layerKey}
                       className={`rounded-lg border transition-colors ${
                         isHighlighted
-                          ? 'border-sky-400 dark:border-cyan-500/70 bg-sky-50/40 dark:bg-cyan-950/20'
+                          ? 'border-teal-400 dark:border-teal-500/70 bg-teal-50/40 dark:bg-teal-950/20'
                           : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40'
                       }`}
                     >
@@ -998,19 +1003,19 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                       >
                         <span className="inline-flex items-center gap-1.5 min-w-0">
                           {isOpen ? (
-                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                            <ChevronDown className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400 shrink-0" />
                           ) : (
-                            <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                            <ChevronRight className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400 shrink-0" />
                           )}
                           <span className="truncate">{layer.title}</span>
                         </span>
-                        <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
+                        <span className="font-mono text-xs text-slate-500 dark:text-slate-400 shrink-0">
                           {layerKey.toUpperCase()}
                         </span>
                       </button>
 
                       {isOpen && (
-                        <ul className="px-7 pb-2.5 space-y-1 font-mono text-[11px] text-slate-700 dark:text-slate-300">
+                        <ul className="px-7 pb-2.5 space-y-1 font-mono text-xs text-slate-700 dark:text-slate-300">
                           {layer.fields.map((field) => (
                             <li key={field} className="leading-relaxed break-words">
                               {field}
@@ -1028,15 +1033,15 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
             <div className="lg:col-span-5 p-4 sm:p-5 space-y-3 bg-slate-50/50 dark:bg-slate-950/50">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-slate-100">
-                  <Binary className="w-4 h-4 text-sky-600 dark:text-cyan-400" />
+                  <Binary className="w-4 h-4 text-action-deep dark:text-action" />
                   Octets bruts (Hexadécimal &amp; ASCII)
                 </div>
-                <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                   {selectedFrame.length} octets
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
                 <span>Cliquez une couche pour surligner :</span>
                 {(['l2', 'l3', 'l4', 'l7'] as const).map((lk) => (
                   <button
@@ -1046,9 +1051,9 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                       playClick();
                       setHighlightedLayer(lk);
                     }}
-                    className={`px-2 py-0.5 rounded border text-[11px] font-semibold transition-colors ${
+                    className={`px-2 py-0.5 rounded border text-xs font-semibold transition-colors ${
                       highlightedLayer === lk
-                        ? 'border-sky-500 dark:border-cyan-400 bg-sky-100 dark:bg-cyan-950 text-sky-900 dark:text-cyan-200'
+                        ? 'border-teal-500 dark:border-action bg-teal-100 dark:bg-teal-950 text-teal-900 dark:text-teal-200'
                         : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -1057,8 +1062,8 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                 ))}
               </div>
 
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 font-mono text-[11px] tabular-nums overflow-x-auto space-y-1">
-                <div className="grid grid-cols-[44px_1fr_112px] gap-2 pb-1.5 border-b border-slate-200 dark:border-slate-800 text-slate-400">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 font-mono text-xs tabular-nums overflow-x-auto space-y-1" tabIndex={0}>
+                <div className="grid grid-cols-[44px_1fr_112px] gap-2 pb-1.5 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400">
                   <span>Off.</span>
                   <span>Hexadécimal</span>
                   <span>ASCII</span>
@@ -1075,7 +1080,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                           : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900'
                       }`}
                     >
-                      <span className="text-slate-400">{row.offset}</span>
+                      <span className="text-slate-600 dark:text-slate-400">{row.offset}</span>
                       <span className="whitespace-pre">{row.hex}</span>
                       <span className="whitespace-pre truncate">{row.ascii}</span>
                     </div>
@@ -1083,7 +1088,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                 })}
               </div>
 
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              <div className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                 Les octets de couche L2 (Ethernet), L3 (IPv4), L4 (TCP/UDP) et L7 (Application)
                 sont synchronisés avec l&apos;arbre de dissection à gauche.
               </div>
@@ -1105,7 +1110,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
             </p>
           </div>
           {xpAwarded && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-reward">
               <CheckCircle2 className="w-4 h-4" />
               Toutes les preuves validées (+100 XP)
             </span>
@@ -1120,16 +1125,16 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                 key={m.id}
                 className={`p-4 rounded-xl border space-y-2 transition-colors ${
                   done
-                    ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20'
+                    ? 'border-amber-300 dark:border-reward/40 bg-amber-50/60 dark:bg-reward/10'
                     : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50'
                 }`}
               >
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
                     {m.title}
                   </div>
                   {done ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 shrink-0">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-reward shrink-0">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       Validée
                     </span>
@@ -1137,7 +1142,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                     <button
                       type="button"
                       onClick={() => handleSelectConnection(m.targetLinkId)}
-                      className="text-xs font-semibold text-sky-700 dark:text-cyan-400 hover:underline whitespace-nowrap shrink-0"
+                      className="text-xs font-semibold text-action-deep dark:text-action hover:underline whitespace-nowrap shrink-0"
                     >
                       Sonder {m.targetLinkName}
                     </button>
@@ -1146,7 +1151,7 @@ export const NetworkSnifferLab: React.FC<NetworkSnifferLabProps> = ({ onComplete
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                   {m.objective}
                 </p>
-                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
                   Indice : {m.hint}
                 </p>
               </div>

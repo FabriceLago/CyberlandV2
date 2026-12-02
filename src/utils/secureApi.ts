@@ -99,14 +99,17 @@ export async function callSecureApi<T = Record<string, unknown>>(
   const latencyMs = Math.max(1, Math.round(performance.now() - startedAt));
 
   let data: unknown = {};
+  let isJson = true;
   try {
     data = await res.json();
   } catch {
-    data = { message: res.statusText };
+    isJson = false;
+    data = { message: res.ok ? 'Serveur API indisponible.' : res.statusText };
   }
 
   return {
-    ok: res.ok,
+    // A 200 page that is not JSON (a host without the API) is not an answer
+    ok: res.ok && isJson,
     status: res.status,
     latencyMs,
     data: data as T,

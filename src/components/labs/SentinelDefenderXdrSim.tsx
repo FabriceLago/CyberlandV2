@@ -734,7 +734,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
               }}
               className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                 active
-                  ? 'bg-white dark:bg-[#0F1626] text-[#0369A1] dark:text-sky-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#0F1626] text-action-deep dark:text-action shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -759,7 +759,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                     key={tbl}
                     type="button"
                     onClick={() => handleRunKql(`${tbl}\n| take 10`)}
-                    className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] text-slate-800 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-500/15"
+                    className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] text-slate-800 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-500/15"
                   >
                     {tbl} ({KQL_TABLES[tbl].length})
                   </button>
@@ -769,13 +769,13 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
               {/* KQL Editor */}
               <div className="rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-[#070D19] text-slate-100 overflow-hidden">
                 <div className="px-4 py-2.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                  <span className="text-sky-400">
+                  <span className="text-action">
                     KQL Advanced Hunting · law-sentinel-prod
                   </span>
                   <button
                     type="button"
                     onClick={() => handleRunKql()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0369A1] hover:bg-[#075985] text-white font-sans text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-action-deep hover:bg-teal-800 text-white font-sans text-xs font-semibold"
                   >
                     <Play className="w-3 h-3" />
                     Exécuter la requête KQL
@@ -787,7 +787,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                   value={queryText}
                   onChange={(e) => setQueryText(e.target.value)}
                   aria-label="Éditeur de requête KQL"
-                  className="w-full p-4 bg-transparent font-mono text-xs text-sky-100 focus:outline-none leading-relaxed"
+                  className="w-full p-4 bg-transparent font-mono text-xs text-teal-100 focus:outline-none leading-relaxed"
                 />
 
                 <div className="px-4 py-2.5 border-t border-white/10 bg-[#0A1324] flex flex-wrap gap-1.5">
@@ -796,7 +796,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                       key={tpl.label}
                       type="button"
                       onClick={() => handleRunKql(tpl.query)}
-                      className="px-2.5 py-1 rounded bg-white/[0.07] hover:bg-sky-500/20 text-[11px] font-sans text-slate-200 transition-colors"
+                      className="px-2.5 py-1 rounded bg-white/[0.07] hover:bg-teal-500/20 text-xs font-sans text-slate-200 transition-colors"
                     >
                       {tpl.label}
                     </button>
@@ -814,16 +814,16 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                 </div>
 
                 {kqlResult.error ? (
-                  <div className="p-4 text-xs font-mono text-rose-600 dark:text-rose-400">
+                  <div className="p-4 text-xs font-mono text-rose-700 dark:text-rose-400">
                     {kqlResult.error}
                   </div>
                 ) : kqlResult.rows.length === 0 ? (
-                  <div className="p-6 text-center text-xs text-slate-500">
+                  <div className="p-6 text-center text-xs text-slate-600 dark:text-slate-400">
                     Aucune ligne retournée pour ce filtre KQL.
                   </div>
                 ) : (
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left text-[11px] font-mono">
+                  <div tabIndex={0} className="overflow-x-auto">
+                    <table className="w-full text-left text-xs font-mono">
                       <thead className="bg-slate-50 dark:bg-white/[0.03] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                         <tr>
                           {kqlResult.columns.map((col) => (
@@ -848,7 +848,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                                   key={col}
                                   className={`py-2 px-3 max-w-[260px] truncate ${
                                     isIoc
-                                      ? 'text-rose-600 dark:text-rose-400 font-bold'
+                                      ? 'text-rose-700 dark:text-rose-400 font-bold'
                                       : 'text-slate-700 dark:text-slate-200'
                                   }`}
                                   title={val}
@@ -872,14 +872,14 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
             <div className="rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-5 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80 dark:border-white/[0.08]">
                 <div>
-                  <div className="text-xs font-mono text-rose-600 dark:text-rose-400 font-semibold">
+                  <div className="text-xs font-mono text-rose-700 dark:text-rose-400 font-semibold">
                     INC-4082 · Sévérité Haute · Multi-Stage Attack (Defender XDR + Sentinel)
                   </div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
                     Chaîne d’attaque corrélée &amp; Confinement Defender XDR
                   </h3>
                 </div>
-                <span className="font-mono text-xs text-slate-500">
+                <span className="font-mono text-xs text-slate-600 dark:text-slate-400">
                   {incidentClosed ? 'Statut : Clôturé (TruePositive)' : 'Statut : Actif'}
                 </span>
               </div>
@@ -920,20 +920,20 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                         : 'border-rose-200 dark:border-rose-500/30 bg-rose-50/40 dark:bg-rose-500/[0.06]'
                     }`}
                   >
-                    <div className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                    <div className="font-mono text-xs text-slate-500 dark:text-slate-400">
                       {node.step}
                     </div>
                     <div className="font-mono font-bold text-slate-900 dark:text-white break-words">
                       {node.entity}
                     </div>
-                    <div className="text-[11px] text-slate-600 dark:text-slate-300">
+                    <div className="text-xs text-slate-600 dark:text-slate-300">
                       {node.source}
                     </div>
                     <div
-                      className={`font-mono text-[11px] font-semibold pt-1 ${
+                      className={`font-mono text-xs font-semibold pt-1 ${
                         node.mitigated
                           ? 'text-emerald-700 dark:text-emerald-400'
-                          : 'text-rose-600 dark:text-rose-400'
+                          : 'text-rose-700 dark:text-rose-400'
                       }`}
                     >
                       {node.mitigated ? 'CONFINÉ ✓' : 'EXPOSÉ'}
@@ -954,7 +954,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                   className={`p-3.5 rounded-lg border text-left text-xs transition-colors ${
                     deviceIsolated
                       ? 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
-                      : 'border-slate-200 dark:border-white/10 hover:border-[#0284C7]'
+                      : 'border-slate-200 dark:border-white/10 hover:border-action-deep'
                   }`}
                 >
                   <div className="font-bold">
@@ -975,7 +975,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                   className={`p-3.5 rounded-lg border text-left text-xs transition-colors ${
                     sessionRevoked
                       ? 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
-                      : 'border-slate-200 dark:border-white/10 hover:border-[#0284C7]'
+                      : 'border-slate-200 dark:border-white/10 hover:border-action-deep'
                   }`}
                 >
                   <div className="font-bold">
@@ -996,7 +996,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                   className={`p-3.5 rounded-lg border text-left text-xs transition-colors ${
                     iocBlocked
                       ? 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
-                      : 'border-slate-200 dark:border-white/10 hover:border-[#0284C7]'
+                      : 'border-slate-200 dark:border-white/10 hover:border-action-deep'
                   }`}
                 >
                   <div className="font-bold">
@@ -1016,7 +1016,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                   className={`p-3.5 rounded-lg border text-left text-xs transition-colors ${
                     emailPurged
                       ? 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
-                      : 'border-slate-200 dark:border-white/10 hover:border-[#0284C7]'
+                      : 'border-slate-200 dark:border-white/10 hover:border-action-deep'
                   }`}
                 >
                   <div className="font-bold">
@@ -1050,6 +1050,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                   <input
                     type="text"
                     value={ruleName}
+                    aria-label="Nom de la règle analytique"
                     onChange={(e) => setRuleName(e.target.value)}
                     className="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
                   />
@@ -1062,6 +1063,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                     </label>
                     <select
                       value={mapAccount}
+                      aria-label="Entity · Account"
                       onChange={(e) => setMapAccount(e.target.value)}
                       className="w-full px-3 py-2 text-xs font-mono rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
                     >
@@ -1076,6 +1078,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                     </label>
                     <select
                       value={mapHost}
+                      aria-label="Entity · Host"
                       onChange={(e) => setMapHost(e.target.value)}
                       className="w-full px-3 py-2 text-xs font-mono rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
                     >
@@ -1089,6 +1092,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                     </label>
                     <select
                       value={mapIp}
+                      aria-label="Entity · IP"
                       onChange={(e) => setMapIp(e.target.value)}
                       className="w-full px-3 py-2 text-xs font-mono rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
                     >
@@ -1105,6 +1109,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                   </label>
                   <select
                     value={mitreTactic}
+                    aria-label="Tactique et technique MITRE"
                     onChange={(e) => setMitreTactic(e.target.value)}
                     className="w-full px-3 py-2 text-xs font-mono rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
                   >
@@ -1117,7 +1122,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                 <button
                   type="button"
                   onClick={handleDeployAnalytic}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985]"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-action-deep hover:bg-teal-800"
                 >
                   <Zap className="w-3.5 h-3.5" />
                   Simuler sur 24h &amp; Déployer la règle Sentinel
@@ -1178,6 +1183,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
                 </label>
                 <select
                   value={classification}
+                  aria-label="Classification de clôture Sentinel (INC-4082)"
                   onChange={(e) =>
                     setClassification(
                       e.target.value as 'TruePositive' | 'BenignPositive' | 'FalsePositive'
@@ -1194,14 +1200,14 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
               <button
                 type="button"
                 onClick={handleRunSoarAndClose}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-action-deep hover:bg-teal-800"
               >
                 <Play className="w-3.5 h-3.5" />
                 Exécuter le Playbook Logic App &amp; Clôturer INC-4082
               </button>
 
               {soarLogs.length > 0 && (
-                <div className="p-4 rounded-lg bg-[#070D19] font-mono text-[11px] space-y-1 text-emerald-300">
+                <div className="p-4 rounded-lg bg-[#070D19] font-mono text-xs space-y-1 text-emerald-300">
                   {soarLogs.map((l, i) => (
                     <div
                       key={i}
@@ -1223,7 +1229,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Objectifs SC-200 (Sentinel + XDR)
               </h3>
-              <span className="font-mono text-xs font-semibold text-[#0369A1] dark:text-sky-400 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-action-deep dark:text-action tabular-nums">
                 {completedCount}/{objectives.length}
               </span>
             </div>
@@ -1232,14 +1238,14 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
               {objectives.map((obj) => (
                 <div key={obj.id} className="pt-3 first:pt-0 flex items-start gap-2.5 text-xs">
                   {obj.done ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-700 dark:text-reward shrink-0 mt-0.5" />
                   ) : (
                     <Circle className="w-4 h-4 text-slate-300 dark:text-slate-600 shrink-0 mt-0.5" />
                   )}
                   <span
                     className={
                       obj.done
-                        ? 'text-emerald-700 dark:text-emerald-400 font-medium'
+                        ? 'text-amber-700 dark:text-reward font-medium'
                         : 'text-slate-700 dark:text-slate-300'
                     }
                   >
@@ -1250,7 +1256,7 @@ export const SentinelDefenderXdrSim: React.FC<SentinelDefenderXdrSimProps> = ({
             </div>
 
             {completedCount === objectives.length && (
-              <div className="p-3.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2">
+              <div className="p-3.5 rounded-lg bg-amber-50 dark:bg-reward/10 border border-amber-300 dark:border-reward/40 text-xs text-amber-900 dark:text-reward flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
                 <div>
                   <strong>Incident INC-4082 maîtrisé de A à Z !</strong> +160 XP attribués (KQL, Defender XDR, Scheduled Rule &amp; SOAR).

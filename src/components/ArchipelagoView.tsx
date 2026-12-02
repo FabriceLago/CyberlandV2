@@ -683,7 +683,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                 {lang === 'fr' ? (
                   <>
                     {encouragementLine} Progressez étape par étape sur 6 jalons guidés,{' '}
-                    {ISLANDS.length} cours interactifs et 59 laboratoires pratiques avec exemples
+                    {ISLANDS.length} cours interactifs et 69 laboratoires pratiques avec exemples
                     animés.
                   </>
                 ) : (
