@@ -181,7 +181,7 @@ export const LabAnimationGuide: React.FC<LabAnimationGuideProps> = ({
       <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-0.5 min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-mono font-semibold text-sky-700 dark:text-cyan-400">
+            <span className="font-mono font-semibold text-action-deep dark:text-action">
               Exemple animé · Comment faire &amp; résoudre
             </span>
             <span aria-hidden="true">·</span>
@@ -205,7 +205,7 @@ export const LabAnimationGuide: React.FC<LabAnimationGuideProps> = ({
                   playClick();
                   setIsPlaying((p) => !p);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-sky-600 hover:bg-sky-700 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-200 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0"
               >
                 {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
                 <span>{isPlaying ? 'Pause' : 'Lecture'}</span>
@@ -257,7 +257,7 @@ export const LabAnimationGuide: React.FC<LabAnimationGuideProps> = ({
                 aria-label={loopEnabled ? 'Désactiver la boucle' : 'Activer la boucle'}
                 className={`p-1.5 rounded-lg border transition-colors ${
                   loopEnabled
-                    ? 'border-sky-400 dark:border-cyan-500/60 bg-sky-50 dark:bg-cyan-950/40 text-sky-700 dark:text-cyan-300'
+                    ? 'border-teal-400 dark:border-teal-500/60 bg-teal-50 dark:bg-teal-950/40 text-action-deep dark:text-teal-300'
                     : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                 }`}
               >
@@ -273,7 +273,7 @@ export const LabAnimationGuide: React.FC<LabAnimationGuideProps> = ({
                 aria-label={voiceEnabled ? 'Couper la voix off' : 'Activer la voix off'}
                 className={`p-1.5 rounded-lg border transition-colors ${
                   voiceEnabled
-                    ? 'border-sky-400 dark:border-cyan-500/60 bg-sky-50 dark:bg-cyan-950/40 text-sky-700 dark:text-cyan-300'
+                    ? 'border-teal-400 dark:border-teal-500/60 bg-teal-50 dark:bg-teal-950/40 text-action-deep dark:text-teal-300'
                     : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                 }`}
               >
@@ -332,7 +332,7 @@ export const LabAnimationGuide: React.FC<LabAnimationGuideProps> = ({
                   transition={{ duration: 0.18, ease: EASE_SWISS }}
                   className="space-y-2"
                 >
-                  <div className="text-xs font-mono font-semibold text-sky-700 dark:text-cyan-400 tabular-nums">
+                  <div className="text-xs font-mono font-semibold text-action-deep dark:text-action tabular-nums">
                     Pas à pas · 0{step + 1} / 0{stages.length}
                   </div>
                   <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
@@ -341,7 +341,7 @@ export const LabAnimationGuide: React.FC<LabAnimationGuideProps> = ({
                   <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                     {currentStage.caption}
                   </p>
-                  <p className="text-xs text-sky-800 dark:text-cyan-300 font-medium">
+                  <p className="text-xs text-teal-800 dark:text-teal-300 font-medium">
                     Point clé : {currentStage.conceptNote}
                   </p>
                 </motion.div>
@@ -352,19 +352,19 @@ export const LabAnimationGuide: React.FC<LabAnimationGuideProps> = ({
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400">
-                      <Terminal className="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400 shrink-0" />
+                      <Terminal className="w-3.5 h-3.5 text-action-deep dark:text-action shrink-0" />
                       <span>Exemple concret à reproduire</span>
                     </span>
                     <button
                       type="button"
                       onClick={() => void handleCopyExample()}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sky-400 whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-teal-400 whitespace-nowrap shrink-0"
                     >
                       <Copy className="w-3 h-3 shrink-0" />
                       <span>{copiedExample ? 'Copié' : 'Copier'}</span>
                     </button>
                   </div>
-                  <div className="rounded-lg bg-slate-950 text-cyan-200 px-3 py-2 font-mono text-[11.5px] leading-relaxed break-words">
+                  <div className="rounded-lg bg-slate-950 text-teal-200 px-3 py-2 font-mono text-[11.5px] leading-relaxed break-words">
                     {guide.exampleAction}
                   </div>
                 </div>
@@ -397,20 +397,20 @@ export const LabAnimationGuide: React.FC<LabAnimationGuideProps> = ({
                   onClick={() => handleSelectStage(idx)}
                   className={`text-left px-3 py-2 rounded-xl border transition-colors ${
                     isCurrent
-                      ? 'bg-white dark:bg-slate-900 border-sky-500 dark:border-cyan-400 text-slate-900 dark:text-slate-100 shadow-sm'
+                      ? 'bg-white dark:bg-slate-900 border-teal-500 dark:border-teal-400 text-slate-900 dark:text-slate-100 shadow-sm'
                       : isRevealed
                         ? 'bg-white/70 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
                         : 'bg-slate-100/70 dark:bg-slate-900/30 border-slate-200/70 dark:border-slate-800/70 text-slate-500 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 text-[11px] font-mono font-semibold tabular-nums">
-                    <span className={isCurrent ? 'text-sky-700 dark:text-cyan-400' : ''}>
+                    <span className={isCurrent ? 'text-action-deep dark:text-action' : ''}>
                       0{idx + 1}
                     </span>
                     <span className="h-1 flex-1 mx-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                       <span
                         className={`block h-full transition-all duration-300 ${
-                          isRevealed ? 'w-full bg-sky-600 dark:bg-cyan-400' : 'w-0'
+                          isRevealed ? 'w-full bg-action-deep dark:bg-action' : 'w-0'
                         }`}
                       />
                     </span>

@@ -436,9 +436,9 @@ export default function App() {
   const [route, setRoute] = useState<AppRoute>('archipel');
   const [quizInitialSection, setQuizInitialSection] = useState<'quiz' | 'cases' | 'exam' | 'duel'>('quiz');
   const [labsInitialTarget, setLabsInitialTarget] = useState<{
-    category: LabCategory;
-    lab: LabTab;
-  } | null>(null);
+    category?: LabCategory;
+    lab?: LabTab;
+  }>({});
   const [activeIslandId, setActiveIslandId] = useState<number>(1);
   const [activeMissionId, setActiveMissionId] = useState<string | null>(null);
   const [proSuiteTab, setProSuiteTab] = useState<ProSuiteTab>('ctf');
@@ -936,7 +936,8 @@ export default function App() {
       setQuizInitialSection('quiz');
     }
     if (nextRoute === 'simulateur') {
-      setLabsInitialTarget(null);
+      // A new object each time: the menu returns to the catalogue even from an open lab
+      setLabsInitialTarget({});
     }
     setRoute(nextRoute);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1479,8 +1480,7 @@ export default function App() {
 
         {route === 'simulateur' && (
           <LabsHubView
-            initialCategory={labsInitialTarget?.category}
-            initialLab={labsInitialTarget?.lab}
+            initialTarget={labsInitialTarget}
             onOpenCheatsheet={() => setCheatsheetOpen(true)}
             onWinDdosXp={() => {
               setProgress((p) => ({

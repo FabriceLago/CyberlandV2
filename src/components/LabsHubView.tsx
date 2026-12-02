@@ -1,12 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   Activity,
+  ArrowLeft,
+  ArrowRight,
   Binary,
   BookOpen,
   Brain,
   Bug,
-  CheckCircle2,
+  Check,
+  Cloud,
   CloudCog,
   CloudOff,
   Code2,
@@ -36,6 +39,7 @@ import {
   Router,
   Scale,
   ScanSearch,
+  Search,
   Server,
   ShieldAlert,
   ShieldCheck,
@@ -43,8 +47,8 @@ import {
   Terminal,
   TerminalSquare,
   Timer,
+  Trophy,
   WifiOff,
-  Wrench,
 } from 'lucide-react';
 import { PacketSimulatorView } from './PacketSimulatorView';
 import { CloudArchitectLab } from './labs/CloudArchitectLab';
@@ -94,14 +98,15 @@ import type { LabWalkthroughId } from '../data/labWalkthroughAnimationsData';
 import { AdvancedLabId } from '../data/advancedCoursesData';
 import { NEXT_GEN_LAB_IDS } from '../data/nextGenCoursesData';
 import { CyberAttackId } from '../data/cyberAttackSimulations';
-import { EASE_SWISS, SPRING_SNAPPY } from './MotionPrimitives';
+import { EASE_SWISS } from './MotionPrimitives';
+import { ISLAND } from './ArchipelagoMap';
+import { useLanguage } from '../i18n/LanguageContext';
 import { playClick } from '../utils/sound';
 
 export type LabCategory = 'simulators' | 'monitoring' | 'speedrun' | 'attacks' | 'tools';
 
 interface LabsHubViewProps {
-  initialCategory?: LabCategory;
-  initialLab?: LabTab;
+  initialTarget: { category?: LabCategory; lab?: LabTab };
   onWinDdosXp: () => void;
   onCompleteTerminalMissions?: () => void;
   onContainCrisis?: () => void;
@@ -178,7 +183,7 @@ const ADVANCED_LAB_IDS: AdvancedLabId[] = [
   ...NEXT_GEN_LAB_IDS,
 ];
 
-function isAdvancedLabId(id: LabTab): id is AdvancedLabId {
+function isAdvancedLabId(id: LabEntryId): id is AdvancedLabId {
   return (ADVANCED_LAB_IDS as string[]).includes(id);
 }
 
@@ -193,13 +198,111 @@ const CYBER_ATTACK_IDS: CyberAttackId[] = [
   'csrf',
 ];
 
-function isCyberAttackId(id: LabTab): id is CyberAttackId {
+function isCyberAttackId(id: LabEntryId): id is CyberAttackId {
   return (CYBER_ATTACK_IDS as string[]).includes(id);
 }
 
+type LabEntryId = LabTab | 'monitoring' | 'speedrun';
+type LabTheme = 'soc' | 'attacks' | 'network' | 'systems' | 'cloud' | 'challenges';
+type LabIcon = React.ComponentType<{ className?: string }>;
+
+const THEMES: { id: LabTheme; icon: LabIcon }[] = [
+  { id: 'soc', icon: Radar },
+  { id: 'attacks', icon: Bug },
+  { id: 'network', icon: Network },
+  { id: 'systems', icon: Server },
+  { id: 'cloud', icon: Cloud },
+  { id: 'challenges', icon: Trophy },
+];
+
+const LABS: { id: LabEntryId; theme: LabTheme; label: string; icon: LabIcon }[] = [
+  { id: 'sentinelxdr', theme: 'soc', label: 'Microsoft Sentinel, Defender XDR & KQL', icon: ShieldCheck },
+  { id: 'wazuhsim', theme: 'soc', label: 'Wazuh SIEM & XDR', icon: Radar },
+  { id: 'socqueue', theme: 'soc', label: 'File d’alertes SOC (LetsDefend)', icon: Siren },
+  { id: 'monitoring', theme: 'soc', label: 'SOC Live Monitoring', icon: Radar },
+  { id: 'pcapanalyzer', theme: 'soc', label: 'Inspecteur PCAP / Wireshark', icon: Network },
+  { id: 'incidentchain', theme: 'soc', label: 'Incident Complet A → Z (SOC)', icon: Siren },
+  { id: 'sniffer', theme: 'soc', label: 'Network Sniffer (Mini-Wireshark)', icon: Radar },
+  { id: 'suricata', theme: 'soc', label: 'Suricata Live (IDS/IPS & EVE JSON)', icon: Radar },
+  { id: 'edrsysmon', theme: 'soc', label: 'P1 · EDR & Sysmon Endpoint', icon: ShieldCheck },
+  { id: 'sigmayara', theme: 'soc', label: 'Sigma, YARA & Hunting', icon: Crosshair },
+  { id: 'dfir', theme: 'soc', label: 'Forensics & DFIR', icon: FileSearch },
+  { id: 'wireshark', theme: 'soc', label: 'Wireshark & tcpdump', icon: Radar },
+  { id: 'azure', theme: 'soc', label: 'Azure Monitor', icon: MonitorCheck },
+  { id: 'observability', theme: 'soc', label: 'P2 · Prometheus, Grafana & Loki', icon: Activity },
+  { id: 'nis2grc', theme: 'soc', label: 'P3 · NIS 2, ISO 27001 & EBIOS RM', icon: Scale },
+  { id: 'xss', theme: 'attacks', label: 'XSS & Cookie', icon: Bug },
+  { id: 'mitm', theme: 'attacks', label: 'MitM / ARP', icon: WifiOff },
+  { id: 'ransomware', theme: 'attacks', label: 'Ransomware', icon: Lock },
+  { id: 'bruteforce', theme: 'attacks', label: 'Force Brute', icon: KeyRound },
+  { id: 'phishing', theme: 'attacks', label: 'Phishing / AiTM', icon: MailWarning },
+  { id: 'dns', theme: 'attacks', label: 'DNS Spoofing', icon: Globe },
+  { id: 'ssrf', theme: 'attacks', label: 'SSRF Cloud', icon: CloudOff },
+  { id: 'csrf', theme: 'attacks', label: 'Attaque CSRF', icon: Repeat2 },
+  { id: 'ddos', theme: 'attacks', label: 'DDoS (Live)', icon: ShieldAlert },
+  { id: 'sqli', theme: 'attacks', label: 'Injection SQL', icon: Database },
+  { id: 'pentestweb', theme: 'attacks', label: 'P1 · Pentest Web OWASP Top 10', icon: Bug },
+  { id: 'adpentest', theme: 'attacks', label: 'P2 · Pentest AD & Purple Team', icon: FolderTree },
+  { id: 'adbloodhound', theme: 'attacks', label: 'Active Directory & BloodHound', icon: FolderTree },
+  { id: 'nmap', theme: 'attacks', label: 'Nmap & Audit Ports', icon: ScanSearch },
+  { id: 'aisec', theme: 'attacks', label: 'P1 · Sécurité IA & LLM (RAG)', icon: Brain },
+  { id: 'password', theme: 'attacks', label: 'Mots de passe', icon: KeyRound },
+  { id: 'ciscoios', theme: 'network', label: 'Switch & Routeur Cisco IOS', icon: Router },
+  { id: 'firewallsim', theme: 'network', label: 'Pare-feu Stateful & ACL', icon: ShieldCheck },
+  { id: 'tlshandshake', theme: 'network', label: 'Handshake TLS 1.3 & PKI', icon: Lock },
+  { id: 'topology', theme: 'network', label: 'Topologie Interactive (Routeurs · Pare-feu · Paquets)', icon: Network },
+  { id: 'vpnconfig', theme: 'network', label: 'VPN Live (Création & Config)', icon: Lock },
+  { id: 'bgprouting', theme: 'network', label: 'OSPF, BGP, RPKI & SD-WAN', icon: Globe2 },
+  { id: 'sandbox', theme: 'network', label: 'Bac à sable Réseau', icon: Network },
+  { id: 'packet', theme: 'network', label: 'Simulateur paquets', icon: Activity },
+  { id: 'dhcp', theme: 'network', label: 'DHCP & NAT', icon: Router },
+  { id: 'http', theme: 'network', label: 'API / HTTP', icon: Globe },
+  { id: 'bandwidth', theme: 'network', label: 'Débits (Bits/Octets)', icon: Gauge },
+  { id: 'routing', theme: 'network', label: 'Routage Dynamique', icon: GitBranch },
+  { id: 'ip', theme: 'network', label: 'Calculateur IP', icon: Binary },
+  { id: 'extsims', theme: 'network', label: 'Simulateurs Externes (Packet Tracer, GNS3, Docker)', icon: Globe2 },
+  { id: 'realtestbed', theme: 'systems', label: 'Environnement Réel de Test (Serveur Live)', icon: Server },
+  { id: 'linuxadmin', theme: 'systems', label: 'Linux Live (Admin, Systemd & LVM)', icon: TerminalSquare },
+  { id: 'winserver', theme: 'systems', label: 'Windows Server Live (DNS/DHCP/SMB)', icon: Server },
+  { id: 'admastery', theme: 'systems', label: 'Active Directory Live (AD DS/GPO)', icon: FolderTree },
+  { id: 'serverconfig', theme: 'systems', label: 'Serveur Live (Création & Config)', icon: Server },
+  { id: 'authz', theme: 'systems', label: 'Contrôle d’Accès Serveur & BDD (AuthZ)', icon: ShieldAlert },
+  { id: 'proxmox', theme: 'systems', label: 'P2 · Proxmox VE & Hyperviseurs', icon: Cpu },
+  { id: 'immutbackup', theme: 'systems', label: 'P2 · Backups Immuables 3-2-1-1-0', icon: HardDrive },
+  { id: 'backup', theme: 'systems', label: 'Sauvegarde & PRA (3-2-1)', icon: HardDrive },
+  { id: 'linux', theme: 'systems', label: 'Admin Linux (chmod/cron)', icon: TerminalSquare },
+  { id: 'terminal', theme: 'systems', label: 'CyberShell (Linux/PS)', icon: Terminal },
+  { id: 'otscada', theme: 'systems', label: 'P3 · OT / SCADA & Modèle Purdue', icon: Factory },
+  { id: 'emailsec', theme: 'systems', label: 'Messagerie SPF/DKIM/DMARC', icon: MailCheck },
+  { id: 'k8scluster', theme: 'cloud', label: 'Cluster Kubernetes & NetPol', icon: Container },
+  { id: 'entraid', theme: 'cloud', label: 'P1 · Entra ID & Sécurité M365', icon: KeyRound },
+  { id: 'iac', theme: 'cloud', label: 'Terraform & Ansible (IaC)', icon: Code2 },
+  { id: 'iamcloud', theme: 'cloud', label: 'IAM Cloud & Secrets', icon: KeyRound },
+  { id: 'architect', theme: 'cloud', label: 'Architecte Cloud', icon: CloudCog },
+  { id: 'dockersec', theme: 'cloud', label: 'Docker DevSecOps', icon: Container },
+  { id: 'jwttls', theme: 'cloud', label: 'JWT & TLS X.509', icon: FileKey2 },
+  { id: 'ctf', theme: 'challenges', label: 'CTF Guidé (5 Flags)', icon: Flag },
+  { id: 'survival', theme: 'challenges', label: 'Survie SOC (Vagues)', icon: Flame },
+  { id: 'crisis', theme: 'challenges', label: 'Crise Cyber Live', icon: Siren },
+  { id: 'speedrun', theme: 'challenges', label: 'Mode Speedrun (×XP)', icon: Timer },
+];
+
+// These two old ids open the same labs
+const canonicalLab = (id: LabEntryId): LabEntryId =>
+  id === 'sentinel' ? 'sentinelxdr' : id === 'wazuh' ? 'wazuhsim' : id;
+
+const initialEntry = (category?: LabCategory, lab?: LabTab): LabEntryId | null =>
+  lab
+    ? canonicalLab(lab)
+    : category === 'monitoring' || category === 'speedrun'
+      ? category
+      : null;
+
+const normalize = (text: string) =>
+  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
 export const LabsHubView: React.FC<LabsHubViewProps> = ({
-  initialCategory,
-  initialLab,
+  initialTarget,
   onWinDdosXp,
   onCompleteTerminalMissions,
   onContainCrisis,
@@ -216,108 +319,44 @@ export const LabsHubView: React.FC<LabsHubViewProps> = ({
   onCompleteSpeedrun,
   onOpenCheatsheet,
 }) => {
-  const [category, setCategory] = useState<LabCategory>(initialCategory ?? 'simulators');
-  const [activeLab, setActiveLab] = useState<LabTab>(initialLab ?? 'sentinelxdr');
+  const { t } = useLanguage();
+  const [activeLab, setActiveLab] = useState<LabEntryId | null>(() =>
+    initialEntry(initialTarget.category, initialTarget.lab)
+  );
+  const [query, setQuery] = useState('');
+  const [theme, setTheme] = useState<LabTheme | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const lastLab = useRef(activeLab);
   const [neutralizedAttacks, setNeutralizedAttacks] = useState<CyberAttackId[]>([]);
 
   useEffect(() => {
-    if (initialCategory) {
-      setCategory(initialCategory);
+    setActiveLab(initialEntry(initialTarget.category, initialTarget.lab));
+  }, [initialTarget]);
+
+  // Opening a lab moves the focus to its title; going back returns it to the lab in the list
+  useEffect(() => {
+    const previous = lastLab.current;
+    lastLab.current = activeLab;
+    if (previous === activeLab) return;
+    if (activeLab) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      headingRef.current?.focus({ preventScroll: true });
+    } else {
+      document.getElementById(`lab-${previous}`)?.focus();
     }
-    if (initialLab) {
-      setActiveLab(initialLab);
-    }
-  }, [initialCategory, initialLab]);
+  }, [activeLab]);
 
-  const simulatorTabs: { id: LabTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'sentinelxdr', label: 'Microsoft Sentinel, Defender XDR & KQL', icon: ShieldCheck },
-    { id: 'wazuhsim', label: 'Wazuh SIEM & XDR', icon: Radar },
-    { id: 'socqueue', label: 'File d’alertes SOC (LetsDefend)', icon: Siren },
-    { id: 'adbloodhound', label: 'Active Directory & BloodHound', icon: FolderTree },
-    { id: 'pcapanalyzer', label: 'Inspecteur PCAP / Wireshark', icon: Network },
-    { id: 'ciscoios', label: 'Switch & Routeur Cisco IOS', icon: Router },
-    { id: 'firewallsim', label: 'Pare-feu Stateful & ACL', icon: ShieldCheck },
-    { id: 'tlshandshake', label: 'Handshake TLS 1.3 & PKI', icon: Lock },
-    { id: 'k8scluster', label: 'Cluster Kubernetes & NetPol', icon: Container },
-    { id: 'extsims', label: 'Simulateurs Externes (Packet Tracer, GNS3, Docker)', icon: Globe2 },
-  ];
-
-  const attackTabs: { id: LabTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'xss', label: 'XSS & Cookie', icon: Bug },
-    { id: 'mitm', label: 'MitM / ARP', icon: WifiOff },
-    { id: 'ransomware', label: 'Ransomware', icon: Lock },
-    { id: 'bruteforce', label: 'Force Brute', icon: KeyRound },
-    { id: 'phishing', label: 'Phishing / AiTM', icon: MailWarning },
-    { id: 'dns', label: 'DNS Spoofing', icon: Globe },
-    { id: 'ssrf', label: 'SSRF Cloud', icon: CloudOff },
-    { id: 'csrf', label: 'Attaque CSRF', icon: Repeat2 },
-    { id: 'ddos', label: 'DDoS (Live)', icon: ShieldAlert },
-    { id: 'sqli', label: 'Injection SQL', icon: Database },
-  ];
-
-  const toolTabs: { id: LabTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'incidentchain', label: 'Incident Complet A → Z (SOC)', icon: Siren },
-    { id: 'realtestbed', label: 'Environnement Réel de Test (Serveur Live)', icon: Server },
-    { id: 'sniffer', label: 'Network Sniffer (Mini-Wireshark)', icon: Radar },
-    { id: 'authz', label: 'Contrôle d’Accès Serveur & BDD (AuthZ)', icon: ShieldAlert },
-    { id: 'topology', label: 'Topologie Interactive (Routeurs · Pare-feu · Paquets)', icon: Network },
-    { id: 'linuxadmin', label: 'Linux Live (Admin, Systemd & LVM)', icon: TerminalSquare },
-    { id: 'winserver', label: 'Windows Server Live (DNS/DHCP/SMB)', icon: Server },
-    { id: 'admastery', label: 'Active Directory Live (AD DS/GPO)', icon: FolderTree },
-    { id: 'sentinel', label: 'Sentinel, Defender XDR & KQL (Simulateur Live)', icon: ShieldCheck },
-    { id: 'wazuh', label: 'Wazuh SIEM & XDR (Simulateur Live)', icon: Radar },
-    { id: 'suricata', label: 'Suricata Live (IDS/IPS & EVE JSON)', icon: Radar },
-    { id: 'serverconfig', label: 'Serveur Live (Création & Config)', icon: Server },
-    { id: 'vpnconfig', label: 'VPN Live (Création & Config)', icon: Lock },
-    { id: 'edrsysmon', label: 'P1 · EDR & Sysmon Endpoint', icon: ShieldCheck },
-    { id: 'entraid', label: 'P1 · Entra ID & Sécurité M365', icon: KeyRound },
-    { id: 'pentestweb', label: 'P1 · Pentest Web OWASP Top 10', icon: Bug },
-    { id: 'aisec', label: 'P1 · Sécurité IA & LLM (RAG)', icon: Brain },
-    { id: 'adpentest', label: 'P2 · Pentest AD & Purple Team', icon: FolderTree },
-    { id: 'proxmox', label: 'P2 · Proxmox VE & Hyperviseurs', icon: Cpu },
-    { id: 'immutbackup', label: 'P2 · Backups Immuables 3-2-1-1-0', icon: HardDrive },
-    { id: 'observability', label: 'P2 · Prometheus, Grafana & Loki', icon: Activity },
-    { id: 'nis2grc', label: 'P3 · NIS 2, ISO 27001 & EBIOS RM', icon: Scale },
-    { id: 'otscada', label: 'P3 · OT / SCADA & Modèle Purdue', icon: Factory },
-    { id: 'emailsec', label: 'Messagerie SPF/DKIM/DMARC', icon: MailCheck },
-    { id: 'sigmayara', label: 'Sigma, YARA & Hunting', icon: Crosshair },
-    { id: 'dfir', label: 'Forensics & DFIR', icon: FileSearch },
-    { id: 'iac', label: 'Terraform & Ansible (IaC)', icon: Code2 },
-    { id: 'iamcloud', label: 'IAM Cloud & Secrets', icon: KeyRound },
-    { id: 'bgprouting', label: 'OSPF, BGP, RPKI & SD-WAN', icon: Globe2 },
-    { id: 'ctf', label: 'CTF Guidé (5 Flags)', icon: Flag },
-    { id: 'survival', label: 'Survie SOC (Vagues)', icon: Flame },
-    { id: 'jwttls', label: 'JWT & TLS X.509', icon: FileKey2 },
-    { id: 'dockersec', label: 'Docker DevSecOps', icon: Container },
-    { id: 'nmap', label: 'Nmap & Audit Ports', icon: ScanSearch },
-    { id: 'linux', label: 'Admin Linux (chmod/cron)', icon: TerminalSquare },
-    { id: 'backup', label: 'Sauvegarde & PRA (3-2-1)', icon: HardDrive },
-    { id: 'crisis', label: 'Crise Cyber Live', icon: Siren },
-    { id: 'sandbox', label: 'Bac à sable Réseau', icon: Network },
-    { id: 'terminal', label: 'CyberShell (Linux/PS)', icon: Terminal },
-    { id: 'wireshark', label: 'Wireshark & tcpdump', icon: Radar },
-    { id: 'azure', label: 'Azure Monitor', icon: MonitorCheck },
-    { id: 'packet', label: 'Simulateur paquets', icon: Activity },
-    { id: 'dhcp', label: 'DHCP & NAT', icon: Router },
-    { id: 'http', label: 'API / HTTP', icon: Globe },
-    { id: 'password', label: 'Mots de passe', icon: KeyRound },
-    { id: 'bandwidth', label: 'Débits (Bits/Octets)', icon: Gauge },
-    { id: 'routing', label: 'Routage Dynamique', icon: GitBranch },
-    { id: 'architect', label: 'Architecte Cloud', icon: CloudCog },
-    { id: 'ip', label: 'Calculateur IP', icon: Binary },
-  ];
-
-  const visibleTabs =
-    category === 'simulators' ? simulatorTabs : category === 'attacks' ? attackTabs : toolTabs;
-
-  const handleSwitchCategory = (nextCat: LabCategory) => {
-    if (nextCat === category) return;
+  const openLab = (id: LabEntryId | null) => {
     playClick();
-    setCategory(nextCat);
-    if (nextCat === 'simulators') setActiveLab('sentinelxdr');
-    if (nextCat === 'attacks') setActiveLab('xss');
-    if (nextCat === 'tools') setActiveLab('realtestbed');
+    setActiveLab(id);
   };
+
+  const words = normalize(query).split(/\s+/).filter(Boolean);
+  const shown = LABS.filter((lab) => {
+    const text = normalize(`${lab.label} ${lab.id} ${t(`labs.${lab.theme}`)}`);
+    return (!theme || lab.theme === theme) && words.every((word) => text.includes(word));
+  });
+  const active = LABS.find((lab) => lab.id === activeLab);
 
   const handleNeutralize = (attackId: CyberAttackId) => {
     setNeutralizedAttacks((prev) => {
@@ -327,318 +366,353 @@ export const LabsHubView: React.FC<LabsHubViewProps> = ({
     });
   };
 
-  return (
-    <div className="space-y-8 pb-16">
-      <div className="flex flex-col gap-4 border-b border-slate-200 dark:border-cyan-500/20 pb-5">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-1.5">
-            <p className="text-xs font-mono font-medium text-sky-700 dark:text-cyan-400">
-              SOC Live Monitoring · 59 ateliers tactiques · Incident A → Z · EDR/Sysmon · Entra ID · OWASP & IA · Microsoft Sentinel · Suricata IDS/IPS · {neutralizedAttacks.length} / {CYBER_ATTACK_IDS.length} attaques live neutralisées cette session
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100">
-                Laboratoires Réseaux, Cloud &amp; Cyber
-              </h1>
-              {onOpenCheatsheet && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    playClick();
-                    onOpenCheatsheet();
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-sky-500 transition-colors whitespace-nowrap shrink-0"
-                >
-                  <BookOpen className="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400 shrink-0" />
-                  <span>Anti-sèches terrain</span>
-                </button>
-              )}
-            </div>
+  if (!activeLab) {
+    return (
+      <div className="space-y-8 pb-16">
+        <section
+          data-no-translate="true"
+          className="rounded-2xl border border-night dark:border-white/[0.10] bg-night text-sea-text p-5 sm:p-8 space-y-8"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              {t('labs.title')}
+            </h1>
+            {onOpenCheatsheet && (
+              <button
+                type="button"
+                onClick={() => {
+                  playClick();
+                  onOpenCheatsheet();
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg border border-sea-muted/40 text-sea-text hover:border-sea-text transition-colors focus-visible:outline-action"
+              >
+                <BookOpen className="w-4 h-4 shrink-0 text-action" />
+                {t('header.cheatsheets')}
+              </button>
+            )}
           </div>
 
-          {/* 4-Category Switcher with Tactical SOC sliding pill */}
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-200/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-fit">
-            {(
-              [
-                {
-                  id: 'simulators',
-                  label: 'Simulateurs Live (10)',
-                  icon: Cpu,
-                  activeBg: 'bg-[#0369A1] dark:bg-sky-500',
-                  activeText: 'text-white dark:text-slate-950',
-                },
-                {
-                  id: 'monitoring',
-                  label: 'SOC Live Monitoring',
-                  icon: Radar,
-                  activeBg: 'bg-sky-700 dark:bg-cyan-400',
-                  activeText: 'text-white dark:text-slate-950',
-                },
-                {
-                  id: 'speedrun',
-                  label: 'Mode Speedrun (×XP)',
-                  icon: Timer,
-                  activeBg: 'bg-amber-500',
-                  activeText: 'text-slate-950',
-                },
-                {
-                  id: 'attacks',
-                  label: 'Attaques Live (10)',
-                  icon: ShieldAlert,
-                  activeBg: 'bg-rose-600',
-                  activeText: 'text-white',
-                },
-                {
-                  id: 'tools',
-                  label: 'CTF & Outils (48)',
-                  icon: Wrench,
-                  activeBg: 'bg-sky-600 dark:bg-cyan-500',
-                  activeText: 'text-white dark:text-slate-950',
-                },
-              ] as const
-            ).map((cat) => {
-              const Icon = cat.icon;
-              const active = category === cat.id;
+          <div className="relative max-w-xl">
+            <Search
+              aria-hidden="true"
+              className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-sea-muted"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label={t('labs.search')}
+              placeholder={t('labs.search')}
+              className="w-full ps-10 pe-4 py-3 text-base rounded-lg border border-sea-muted/60 bg-island text-white placeholder:text-sea-muted focus-visible:outline-2 focus-visible:outline-action"
+            />
+          </div>
+
+          <div
+            role="group"
+            aria-label={t('labs.themes')}
+            className="isolate grid items-start grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-5"
+          >
+            {THEMES.map(({ id, icon: Icon }, i) => {
+              const selected = theme === id;
               return (
                 <button
-                  key={cat.id}
+                  key={id}
                   type="button"
-                  onClick={() => handleSwitchCategory(cat.id)}
-                  className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
-                    active
-                      ? cat.activeText
-                      : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-                  }`}
+                  aria-pressed={selected}
+                  onClick={() => {
+                    playClick();
+                    setTheme(selected ? null : id);
+                  }}
+                  className="group relative rounded-xl p-1 text-center focus-visible:outline-action"
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="labs-category-pill"
-                      transition={SPRING_SNAPPY}
-                      className={`absolute inset-0 rounded-lg shadow-sm ${cat.activeBg}`}
+                  {i > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="hidden lg:block absolute end-1/2 w-full top-9 border-t-2 border-dashed border-sea-muted/50"
                     />
                   )}
-                  <span className="relative z-10 inline-flex items-center gap-2">
-                    <Icon className="w-3.5 h-3.5" />
-                    {cat.label}
+                  <span className="relative z-10 mx-auto block w-[98px] h-16">
+                    <svg
+                      viewBox="0 0 98 64"
+                      className="absolute inset-0 w-full h-full overflow-visible"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d={ISLAND}
+                        strokeWidth={selected ? 3 : 2}
+                        className={`transition-colors ${
+                          selected
+                            ? 'fill-action stroke-action'
+                            : 'fill-island stroke-sea-muted group-hover:stroke-action'
+                        }`}
+                      />
+                    </svg>
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 flex items-center justify-center"
+                    >
+                      <Icon className={`w-6 h-6 ${selected ? 'text-night' : 'text-sea-text'}`} />
+                    </span>
+                  </span>
+                  <span
+                    className={`relative z-10 mt-1.5 block text-sm font-semibold ${
+                      selected ? 'text-action' : 'text-sea-text'
+                    }`}
+                  >
+                    {t(`labs.${id}`)}{' '}
+                    <span className="font-normal text-sea-muted tabular-nums">
+                      {LABS.filter((lab) => lab.theme === id).length}
+                    </span>
                   </span>
                 </button>
               );
             })}
           </div>
+        </section>
+
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2" data-no-translate="true">
+          <p role="status" className="text-sm text-slate-600 dark:text-slate-300 tabular-nums">
+            {shown.length > 0 ? t('labs.results', { n: shown.length }) : t('labs.none')}
+          </p>
+          {(theme || query) && (
+            <button
+              type="button"
+              onClick={() => {
+                playClick();
+                setTheme(null);
+                setQuery('');
+              }}
+              className="py-1 text-sm font-semibold text-action-deep dark:text-action hover:underline"
+            >
+              {t('labs.clear')}
+            </button>
+          )}
         </div>
 
-        {category !== 'speedrun' && category !== 'monitoring' && (
-          <div
-            role="tablist"
-            aria-label="Choisir un laboratoire"
-            className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/80 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-xl w-fit"
+        {THEMES.map(({ id }) => {
+          const labs = shown.filter((lab) => lab.theme === id);
+          if (labs.length === 0) return null;
+          return (
+            <section key={id} className="space-y-3">
+              <div
+                data-no-translate="true"
+                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
+              >
+                <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                  {t(`labs.${id}`)}
+                </h2>
+                {id === 'attacks' && neutralizedAttacks.length > 0 && (
+                  <p className="text-sm text-amber-700 dark:text-reward tabular-nums">
+                    {t('labs.neutralizedCount', {
+                      n: neutralizedAttacks.length,
+                      total: CYBER_ATTACK_IDS.length,
+                    })}
+                  </p>
+                )}
+              </div>
+              <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-slate-200 dark:border-white/[0.08]">
+                {labs.map((lab) => {
+                  const Icon = lab.icon;
+                  const neutralized =
+                    isCyberAttackId(lab.id) && neutralizedAttacks.includes(lab.id);
+                  return (
+                    <li key={lab.id} className="border-b border-slate-200 dark:border-white/[0.08]">
+                      <button
+                        id={`lab-${lab.id}`}
+                        type="button"
+                        onClick={() => openLab(lab.id)}
+                        className="group flex w-full items-center gap-3 py-3 text-start"
+                      >
+                        <Icon className="w-5 h-5 shrink-0 text-action-deep dark:text-action" />
+                        <span className="grow min-w-0 text-sm font-semibold text-slate-900 dark:text-white group-hover:underline">
+                          {lab.label}
+                        </span>
+                        {neutralized && (
+                          <span
+                            data-no-translate="true"
+                            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-amber-700 dark:text-reward"
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                            {t('labs.neutralized')}
+                          </span>
+                        )}
+                        <ArrowRight className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rtl:-scale-x-100" />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6 pb-16">
+      <div className="space-y-2 border-b border-slate-200 dark:border-white/[0.08] pb-4">
+        <button
+          type="button"
+          data-no-translate="true"
+          onClick={() => openLab(null)}
+          className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-action-deep dark:text-action hover:underline"
+        >
+          <ArrowLeft className="w-4 h-4 shrink-0 rtl:-scale-x-100" />
+          {t('labs.all')}
+        </button>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white focus:outline-none"
           >
-            {visibleTabs.map((tab) => {
-              const Icon = tab.icon;
-              const active = activeLab === tab.id;
-              const isResolved = isCyberAttackId(tab.id) && neutralizedAttacks.includes(tab.id);
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => {
-                    playClick();
-                    setActiveLab(tab.id);
-                  }}
-                  className={`relative inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg text-left transition-colors ${
-                    active
-                      ? 'text-slate-900 dark:text-cyan-200'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="labs-subtab-pill"
-                      transition={SPRING_SNAPPY}
-                      className="absolute inset-0 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-cyan-500/35 shadow-sm"
-                    />
-                  )}
-                  <span className="relative z-10 inline-flex items-center gap-1.5">
-                    <Icon className="w-3.5 h-3.5 shrink-0" />
-                    {tab.label}
-                    {isResolved && (
-                      <CheckCircle2
-                        className="w-3.5 h-3.5 text-emerald-500 shrink-0"
-                        aria-label="Résolu"
-                      />
-                    )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+            {active?.label}
+          </h1>
+          {active && (
+            <p data-no-translate="true" className="text-sm text-slate-600 dark:text-slate-300">
+              {t(`labs.${active.theme}`)}
+            </p>
+          )}
+        </div>
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={
-            category === 'speedrun' || category === 'monitoring'
-              ? category
-              : `${category}-${activeLab}`
-          }
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.18, ease: EASE_SWISS }}
-          className="space-y-6"
-        >
-          <LabAnimationGuide
-            labId={
-              (category === 'monitoring'
-                ? 'monitoring'
-                : category === 'speedrun'
-                  ? 'speedrun'
-                  : activeLab === 'sentinel'
-                    ? 'sentinelxdr'
-                    : activeLab === 'wazuh'
-                      ? 'wazuhsim'
-                      : activeLab) as LabWalkthroughId
-            }
+      <motion.div
+        key={activeLab}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.18, ease: EASE_SWISS }}
+        className="space-y-6"
+      >
+        <LabAnimationGuide labId={activeLab as LabWalkthroughId} />
+
+        {activeLab === 'monitoring' && (
+          <SocLiveMonitoringLab
+            onCompleteInvestigation={(xp) => onAwardLabXp?.(xp)}
           />
+        )}
 
-          {category === 'monitoring' && (
-            <SocLiveMonitoringLab
-              onCompleteInvestigation={(xp) => onAwardLabXp?.(xp)}
-            />
+        {activeLab === 'speedrun' && (
+          <SpeedrunModeLab
+            bestSpeedrunByCircuit={bestSpeedrunByCircuit}
+            xpBoostMultiplier={xpBoostMultiplier}
+            xpBoostRemainingSec={xpBoostRemainingSec}
+            onCompleteSpeedrun={(res) => onCompleteSpeedrun?.(res)}
+          />
+        )}
+
+        {isCyberAttackId(activeLab) && (
+          <LiveAttackLab
+            key={activeLab}
+            attackId={activeLab}
+            neutralizedIds={neutralizedAttacks}
+            onNeutralizeAttack={handleNeutralize}
+            onSelectAttack={(nextId) => setActiveLab(nextId)}
+          />
+        )}
+
+        {activeLab === 'sentinelxdr' && (
+            <SentinelDefenderXdrSim onCompleteLab={() => onAwardLabXp?.(160)} />
           )}
-
-          {category === 'speedrun' && (
-            <SpeedrunModeLab
-              bestSpeedrunByCircuit={bestSpeedrunByCircuit}
-              xpBoostMultiplier={xpBoostMultiplier}
-              xpBoostRemainingSec={xpBoostRemainingSec}
-              onCompleteSpeedrun={(res) => onCompleteSpeedrun?.(res)}
-            />
+        {activeLab === 'wazuhsim' && (
+            <WazuhSiemXdrSim onCompleteLab={() => onAwardLabXp?.(150)} />
           )}
+        {activeLab === 'socqueue' && (
+          <SocAlertQueueSim onCompleteLab={() => onAwardLabXp?.(160)} />
+        )}
+        {activeLab === 'adbloodhound' && (
+          <ActiveDirectoryBloodHoundSim onCompleteLab={() => onAwardLabXp?.(150)} />
+        )}
+        {activeLab === 'pcapanalyzer' && (
+          <PcapWiresharkSim onCompleteLab={() => onAwardLabXp?.(140)} />
+        )}
+        {activeLab === 'ciscoios' && (
+          <CiscoIosRouterSim onCompleteLab={() => onAwardLabXp?.(150)} />
+        )}
+        {activeLab === 'firewallsim' && (
+          <FirewallRuleEngineSim onCompleteLab={() => onAwardLabXp?.(140)} />
+        )}
+        {activeLab === 'tlshandshake' && (
+          <TlsPkiHandshakeSim onCompleteLab={() => onAwardLabXp?.(130)} />
+        )}
+        {activeLab === 'k8scluster' && (
+          <K8sClusterSim onCompleteLab={() => onAwardLabXp?.(150)} />
+        )}
+        {activeLab === 'extsims' && (
+          <ExternalSimulatorsHub onCompleteLab={() => onAwardLabXp?.(140)} />
+        )}
 
-          {category !== 'speedrun' && category !== 'monitoring' && isCyberAttackId(activeLab) && (
-            <LiveAttackLab
+        {activeLab === 'incidentchain' && (
+          <FullIncidentChainLab onCompleteIncident={(xp) => onAwardLabXp?.(xp)} />
+        )}
+        {activeLab === 'realtestbed' && (
+          <RealTestEnvironmentLab onCompleteProbe={() => onAwardLabXp?.(120)} />
+        )}
+        {activeLab === 'sniffer' && (
+          <NetworkSnifferLab onCompleteChallenges={() => onAwardLabXp?.(100)} />
+        )}
+        {activeLab === 'authz' && (
+          <ServerDbAuthLab onCompleteHardening={() => onAwardLabXp?.(120)} />
+        )}
+        {activeLab === 'topology' && (
+          <InteractiveTopologyLab
+            onCompleteChallenges={() => {
+              onCompleteTopology?.();
+              onAwardLabXp?.(120);
+            }}
+          />
+        )}
+        {activeLab === 'serverconfig' && (
+          <ServerConfigLiveLab onCompleteLab={() => onAwardLabXp?.(100)} />
+        )}
+        {activeLab === 'vpnconfig' && (
+          <VpnConfigLiveLab onCompleteLab={() => onAwardLabXp?.(95)} />
+        )}
+        {isAdvancedLabId(activeLab) && (
+            <ExpertAdvancedLiveLab
               key={activeLab}
-              attackId={activeLab}
-              neutralizedIds={neutralizedAttacks}
-              onNeutralizeAttack={handleNeutralize}
-              onSelectAttack={(nextId) => setActiveLab(nextId)}
+              labId={activeLab}
+              onCompleteLab={() => onAwardLabXp?.(110)}
             />
           )}
-
-          {category !== 'speedrun' &&
-            category !== 'monitoring' &&
-            (activeLab === 'sentinelxdr' || activeLab === 'sentinel') && (
-              <SentinelDefenderXdrSim onCompleteLab={() => onAwardLabXp?.(160)} />
-            )}
-          {category !== 'speedrun' &&
-            category !== 'monitoring' &&
-            (activeLab === 'wazuhsim' || activeLab === 'wazuh') && (
-              <WazuhSiemXdrSim onCompleteLab={() => onAwardLabXp?.(150)} />
-            )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'socqueue' && (
-            <SocAlertQueueSim onCompleteLab={() => onAwardLabXp?.(160)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'adbloodhound' && (
-            <ActiveDirectoryBloodHoundSim onCompleteLab={() => onAwardLabXp?.(150)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'pcapanalyzer' && (
-            <PcapWiresharkSim onCompleteLab={() => onAwardLabXp?.(140)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'ciscoios' && (
-            <CiscoIosRouterSim onCompleteLab={() => onAwardLabXp?.(150)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'firewallsim' && (
-            <FirewallRuleEngineSim onCompleteLab={() => onAwardLabXp?.(140)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'tlshandshake' && (
-            <TlsPkiHandshakeSim onCompleteLab={() => onAwardLabXp?.(130)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'k8scluster' && (
-            <K8sClusterSim onCompleteLab={() => onAwardLabXp?.(150)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'extsims' && (
-            <ExternalSimulatorsHub onCompleteLab={() => onAwardLabXp?.(140)} />
-          )}
-
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'incidentchain' && (
-            <FullIncidentChainLab onCompleteIncident={(xp) => onAwardLabXp?.(xp)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'realtestbed' && (
-            <RealTestEnvironmentLab onCompleteProbe={() => onAwardLabXp?.(120)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'sniffer' && (
-            <NetworkSnifferLab onCompleteChallenges={() => onAwardLabXp?.(100)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'authz' && (
-            <ServerDbAuthLab onCompleteHardening={() => onAwardLabXp?.(120)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'topology' && (
-            <InteractiveTopologyLab
-              onCompleteChallenges={() => {
-                onCompleteTopology?.();
-                onAwardLabXp?.(120);
-              }}
-            />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'serverconfig' && (
-            <ServerConfigLiveLab onCompleteLab={() => onAwardLabXp?.(100)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'vpnconfig' && (
-            <VpnConfigLiveLab onCompleteLab={() => onAwardLabXp?.(95)} />
-          )}
-          {category !== 'speedrun' &&
-            category !== 'monitoring' &&
-            isAdvancedLabId(activeLab) &&
-            activeLab !== 'sentinel' &&
-            activeLab !== 'wazuh' && (
-              <ExpertAdvancedLiveLab
-                key={activeLab}
-                labId={activeLab}
-                onCompleteLab={() => onAwardLabXp?.(110)}
-              />
-            )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'ctf' && (
-            <CtfGuidedLab onCaptureFlag={onCaptureCtfFlag} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'survival' && (
-            <SocSurvivalLab
-              bestScore={bestSocSurvivalScore}
-              onFinishRun={onFinishSocSurvival}
-            />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'jwttls' && (
-            <JwtTlsAuditorLab onCompleteAudit={() => onAwardLabXp?.(80)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'dockersec' && (
-            <DockerHardeningLab onHardened={() => onAwardLabXp?.(85)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'nmap' && (
-            <NmapAuditLab onAuditComplete={() => onAwardLabXp?.(75)} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'linux' && <LinuxAdminLab />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'backup' && <BackupPraLab />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'ddos' && <AntiDdosGame onWinBonusXp={onWinDdosXp} />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'sqli' && <SqlInjectionLab onMasterSqli={onMasterSqli} />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'crisis' && <CrisisResponseLab onContainCrisis={onContainCrisis} />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'sandbox' && <NetworkArchitectSandboxLab />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'packet' && <PacketSimulatorView />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'wireshark' && <WiresharkTcpdumpLab />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'azure' && <AzureMonitorLab />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'terminal' && (
-            <NetworkTerminalLab onCompleteMissions={onCompleteTerminalMissions} />
-          )}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'dhcp' && <DhcpNatLab />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'http' && <HttpApiInspectorLab />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'password' && <PasswordEntropyLab />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'bandwidth' && <BandwidthCalculatorLab />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'routing' && <DynamicRoutingLab />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'architect' && <CloudArchitectLab />}
-          {category !== 'speedrun' && category !== 'monitoring' && activeLab === 'ip' && <IpSubnetLab />}
-        </motion.div>
-      </AnimatePresence>
+        {activeLab === 'ctf' && (
+          <CtfGuidedLab onCaptureFlag={onCaptureCtfFlag} />
+        )}
+        {activeLab === 'survival' && (
+          <SocSurvivalLab
+            bestScore={bestSocSurvivalScore}
+            onFinishRun={onFinishSocSurvival}
+          />
+        )}
+        {activeLab === 'jwttls' && (
+          <JwtTlsAuditorLab onCompleteAudit={() => onAwardLabXp?.(80)} />
+        )}
+        {activeLab === 'dockersec' && (
+          <DockerHardeningLab onHardened={() => onAwardLabXp?.(85)} />
+        )}
+        {activeLab === 'nmap' && (
+          <NmapAuditLab onAuditComplete={() => onAwardLabXp?.(75)} />
+        )}
+        {activeLab === 'linux' && <LinuxAdminLab />}
+        {activeLab === 'backup' && <BackupPraLab />}
+        {activeLab === 'ddos' && <AntiDdosGame onWinBonusXp={onWinDdosXp} />}
+        {activeLab === 'sqli' && <SqlInjectionLab onMasterSqli={onMasterSqli} />}
+        {activeLab === 'crisis' && <CrisisResponseLab onContainCrisis={onContainCrisis} />}
+        {activeLab === 'sandbox' && <NetworkArchitectSandboxLab />}
+        {activeLab === 'packet' && <PacketSimulatorView />}
+        {activeLab === 'wireshark' && <WiresharkTcpdumpLab />}
+        {activeLab === 'azure' && <AzureMonitorLab />}
+        {activeLab === 'terminal' && (
+          <NetworkTerminalLab onCompleteMissions={onCompleteTerminalMissions} />
+        )}
+        {activeLab === 'dhcp' && <DhcpNatLab />}
+        {activeLab === 'http' && <HttpApiInspectorLab />}
+        {activeLab === 'password' && <PasswordEntropyLab />}
+        {activeLab === 'bandwidth' && <BandwidthCalculatorLab />}
+        {activeLab === 'routing' && <DynamicRoutingLab />}
+        {activeLab === 'architect' && <CloudArchitectLab />}
+        {activeLab === 'ip' && <IpSubnetLab />}
+      </motion.div>
     </div>
   );
 };

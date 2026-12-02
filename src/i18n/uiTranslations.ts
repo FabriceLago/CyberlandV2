@@ -92,6 +92,21 @@ export type TranslationKey =
   | 'dash.labAdMeta'
   | 'dash.labPcapMeta'
   | 'dash.labKqlMeta'
+  | 'labs.title'
+  | 'labs.search'
+  | 'labs.themes'
+  | 'labs.soc'
+  | 'labs.attacks'
+  | 'labs.network'
+  | 'labs.systems'
+  | 'labs.cloud'
+  | 'labs.challenges'
+  | 'labs.results'
+  | 'labs.none'
+  | 'labs.clear'
+  | 'labs.all'
+  | 'labs.neutralized'
+  | 'labs.neutralizedCount'
   | 'home.mapLabel'
   | 'home.stepNetwork'
   | 'home.stepTopology'
@@ -277,6 +292,21 @@ const FR: Dict = {
   'dash.labAdMeta': 'Graphe d’attaque · Kerberoast · DCSync · GPO',
   'dash.labPcapMeta': 'Filtres en direct · Follow TCP Stream · Exfil DNS',
   'dash.labKqlMeta': 'Moteur KQL 4 tables · INC-4082 · SOAR',
+  'labs.title': 'Laboratoires Réseaux, Cloud & Cyber',
+  'labs.search': 'Rechercher un laboratoire',
+  'labs.themes': 'Filtrer par thème',
+  'labs.soc': 'SOC et détection',
+  'labs.attacks': 'Attaques',
+  'labs.network': 'Réseau',
+  'labs.systems': 'Systèmes',
+  'labs.cloud': 'Cloud et identité',
+  'labs.challenges': 'Défis',
+  'labs.results': 'Laboratoires affichés : {n}',
+  'labs.none': 'Aucun laboratoire ne correspond à votre recherche.',
+  'labs.clear': 'Effacer les filtres',
+  'labs.all': 'Tous les laboratoires',
+  'labs.neutralized': 'Neutralisée',
+  'labs.neutralizedCount': '{n}/{total} attaques en direct neutralisées cette session',
   'home.mapLabel': 'Carte de votre parcours',
   'home.stepNetwork': 'Fondations Réseau',
   'home.stepTopology': 'Topologie 2D',
@@ -461,6 +491,21 @@ const EN: Dict = {
   'dash.labAdMeta': 'Attack graph · Kerberoast · DCSync · GPO',
   'dash.labPcapMeta': 'Live filters · Follow TCP Stream · DNS exfil',
   'dash.labKqlMeta': 'KQL engine, 4 tables · INC-4082 · SOAR',
+  'labs.title': 'Network, Cloud & Cyber labs',
+  'labs.search': 'Search for a lab',
+  'labs.themes': 'Filter by theme',
+  'labs.soc': 'SOC & detection',
+  'labs.attacks': 'Attacks',
+  'labs.network': 'Network',
+  'labs.systems': 'Systems',
+  'labs.cloud': 'Cloud & identity',
+  'labs.challenges': 'Challenges',
+  'labs.results': 'Labs shown: {n}',
+  'labs.none': 'No lab matches your search.',
+  'labs.clear': 'Clear filters',
+  'labs.all': 'All labs',
+  'labs.neutralized': 'Neutralized',
+  'labs.neutralizedCount': '{n}/{total} live attacks neutralized this session',
   'home.mapLabel': 'Map of your learning path',
   'home.stepNetwork': 'Network Basics',
   'home.stepTopology': '2D Topology',
@@ -645,6 +690,21 @@ const ES: Dict = {
   'dash.labAdMeta': 'Grafo de ataque · Kerberoast · DCSync · GPO',
   'dash.labPcapMeta': 'Filtros en vivo · Follow TCP Stream · Exfil DNS',
   'dash.labKqlMeta': 'Motor KQL, 4 tablas · INC-4082 · SOAR',
+  'labs.title': 'Laboratorios de redes, nube y ciberseguridad',
+  'labs.search': 'Buscar un laboratorio',
+  'labs.themes': 'Filtrar por tema',
+  'labs.soc': 'SOC y detección',
+  'labs.attacks': 'Ataques',
+  'labs.network': 'Redes',
+  'labs.systems': 'Sistemas',
+  'labs.cloud': 'Nube e identidad',
+  'labs.challenges': 'Desafíos',
+  'labs.results': 'Laboratorios mostrados: {n}',
+  'labs.none': 'Ningún laboratorio coincide con tu búsqueda.',
+  'labs.clear': 'Borrar los filtros',
+  'labs.all': 'Todos los laboratorios',
+  'labs.neutralized': 'Neutralizado',
+  'labs.neutralizedCount': '{n}/{total} ataques en vivo neutralizados en esta sesión',
   'home.mapLabel': 'Mapa de tu ruta',
   'home.stepNetwork': 'Fundamentos de red',
   'home.stepTopology': 'Topología 2D',
@@ -829,6 +889,21 @@ const DE: Dict = {
   'dash.labAdMeta': 'Angriffsgraph · Kerberoast · DCSync · GPO',
   'dash.labPcapMeta': 'Live-Filter · Follow TCP Stream · DNS-Exfil',
   'dash.labKqlMeta': 'KQL-Engine, 4 Tabellen · INC-4082 · SOAR',
+  'labs.title': 'Labore für Netzwerk, Cloud & Cyber',
+  'labs.search': 'Labor suchen',
+  'labs.themes': 'Nach Thema filtern',
+  'labs.soc': 'SOC & Erkennung',
+  'labs.attacks': 'Angriffe',
+  'labs.network': 'Netzwerk',
+  'labs.systems': 'Systeme',
+  'labs.cloud': 'Cloud & Identität',
+  'labs.challenges': 'Challenges',
+  'labs.results': 'Angezeigte Labore: {n}',
+  'labs.none': 'Kein Labor entspricht deiner Suche.',
+  'labs.clear': 'Filter löschen',
+  'labs.all': 'Alle Labore',
+  'labs.neutralized': 'Abgewehrt',
+  'labs.neutralizedCount': '{n}/{total} Live-Angriffe in dieser Sitzung abgewehrt',
   'home.mapLabel': 'Karte deines Lernpfads',
   'home.stepNetwork': 'Netzwerk-Grundlagen',
   'home.stepTopology': '2D-Topologie',
@@ -1013,6 +1088,21 @@ const AR: Dict = {
   'dash.labAdMeta': 'مخطط الهجوم · Kerberoast · DCSync · GPO',
   'dash.labPcapMeta': 'مرشحات مباشرة · Follow TCP Stream · Exfil DNS',
   'dash.labKqlMeta': 'محرك KQL (4 جداول) · INC-4082 · SOAR',
+  'labs.title': 'مختبرات الشبكات والسحابة والأمن السيبراني',
+  'labs.search': 'ابحث عن مختبر',
+  'labs.themes': 'التصفية حسب الموضوع',
+  'labs.soc': 'SOC والكشف',
+  'labs.attacks': 'الهجمات',
+  'labs.network': 'الشبكات',
+  'labs.systems': 'الأنظمة',
+  'labs.cloud': 'السحابة والهوية',
+  'labs.challenges': 'التحديات',
+  'labs.results': 'المختبرات المعروضة: {n}',
+  'labs.none': 'لا يوجد مختبر يطابق بحثك.',
+  'labs.clear': 'مسح عوامل التصفية',
+  'labs.all': 'جميع المختبرات',
+  'labs.neutralized': 'تم التصدي',
+  'labs.neutralizedCount': 'تم التصدي لـ {n}/{total} من الهجمات المباشرة في هذه الجلسة',
   'home.mapLabel': 'خريطة مسارك',
   'home.stepNetwork': 'أساسيات الشبكات',
   'home.stepTopology': 'طوبولوجيا 2D',
