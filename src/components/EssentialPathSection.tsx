@@ -183,7 +183,7 @@ export const EssentialPathSection: React.FC<EssentialPathSectionProps> = ({
     if (index === currentStepIdx) {
       return {
         label: 'En cours',
-        textClass: 'text-[#0369A1] dark:text-sky-400',
+        textClass: 'text-action-deep dark:text-teal-400',
       };
     }
     return {
@@ -347,7 +347,7 @@ export const EssentialPathSection: React.FC<EssentialPathSectionProps> = ({
       {/* Header & overall completion gauge */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-5 border-b border-slate-200/80 dark:border-white/[0.08]">
         <div className="space-y-1.5 max-w-2xl">
-          <p className="text-xs font-semibold text-[#0369A1] dark:text-sky-400">
+          <p className="text-xs font-semibold text-action-deep dark:text-teal-400">
             Parcours Socle · 6 étapes vérifiables · De zéro à opérationnel
           </p>
           <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
@@ -364,13 +364,13 @@ export const EssentialPathSection: React.FC<EssentialPathSectionProps> = ({
             <span className="font-semibold text-slate-700 dark:text-slate-300">
               Progression du socle
             </span>
-            <span className="font-mono font-bold text-[#0369A1] dark:text-sky-400 tabular-nums">
+            <span className="font-mono font-bold text-action-deep dark:text-teal-400 tabular-nums">
               {metrics.completedStepsCount} / {metrics.totalSteps} étapes · {metrics.progressPct} %
             </span>
           </div>
           <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-white/[0.08] overflow-hidden">
             <div
-              className="h-full bg-[#0284C7] dark:bg-sky-400 transition-all duration-300"
+              className="h-full bg-action-deep dark:bg-teal-400 transition-all duration-300"
               style={{ width: `${metrics.progressPct}%` }}
             />
           </div>
@@ -388,7 +388,7 @@ export const EssentialPathSection: React.FC<EssentialPathSectionProps> = ({
             <li
               key={step.number}
               className={`py-5 first:pt-1 last:pb-1 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors ${
-                isCurrent ? 'bg-sky-50/60 dark:bg-sky-500/[0.08] -mx-4 px-4 rounded-xl' : ''
+                isCurrent ? 'bg-teal-50/60 dark:bg-teal-500/[0.08] -mx-4 px-4 rounded-xl' : ''
               }`}
             >
               <div className="flex items-start gap-4 min-w-0 flex-1">
@@ -397,7 +397,7 @@ export const EssentialPathSection: React.FC<EssentialPathSectionProps> = ({
                     step.done
                       ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
                       : isCurrent
-                      ? 'bg-[#0369A1] border-[#0284C7] text-white'
+                      ? 'bg-action-deep border-action-deep text-white'
                       : 'bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300'
                   }`}
                 >
@@ -418,7 +418,7 @@ export const EssentialPathSection: React.FC<EssentialPathSectionProps> = ({
                   </div>
 
                   <h3 className="font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-snug flex items-center gap-2">
-                    <StepIcon className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0" />
+                    <StepIcon className="w-4 h-4 text-action-deep dark:text-teal-400 shrink-0" />
                     <span>
                       {step.number}. {step.title}
                     </span>
@@ -448,7 +448,7 @@ export const EssentialPathSection: React.FC<EssentialPathSectionProps> = ({
                           className={`inline-flex items-center gap-1 font-medium hover:underline transition-colors ${
                             sub.done
                               ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-[#0369A1] dark:text-sky-400'
+                              : 'text-action-deep dark:text-teal-400'
                           }`}
                         >
                           <span className="font-mono">{sub.done ? '✓' : '→'}</span>
@@ -481,7 +481,7 @@ export const EssentialPathSection: React.FC<EssentialPathSectionProps> = ({
                   }}
                   className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                     isCurrent
-                      ? 'bg-[#0369A1] hover:bg-[#075985] text-white'
+                      ? 'bg-action-deep hover:bg-teal-800 text-white'
                       : 'bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.08] dark:hover:bg-white/[0.14] text-slate-900 dark:text-slate-100'
                   }`}
                 >
@@ -497,7 +497,7 @@ export const EssentialPathSection: React.FC<EssentialPathSectionProps> = ({
       {/* Clean bridge to the optional Full Catalog without clutter */}
       <div className="pt-6 border-t border-slate-200/80 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400 max-w-2xl">
-          <Layers className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0 mt-0.5" />
+          <Layers className="w-4 h-4 text-action-deep dark:text-teal-400 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             <span className="font-semibold text-slate-900 dark:text-slate-200">
               Prêt à élargir votre périmètre ?
@@ -513,9 +513,9 @@ export const EssentialPathSection: React.FC<EssentialPathSectionProps> = ({
             playClick();
             onOpenFullCatalog();
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-white/15 bg-white dark:bg-white/[0.04] text-slate-900 dark:text-slate-100 hover:border-[#0284C7] dark:hover:border-sky-400 transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-white/15 bg-white dark:bg-white/[0.04] text-slate-900 dark:text-slate-100 hover:border-action-deep dark:hover:border-teal-400 transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
-          <FileSearch className="w-3.5 h-3.5 text-[#0369A1] dark:text-sky-400 shrink-0" />
+          <FileSearch className="w-3.5 h-3.5 text-action-deep dark:text-teal-400 shrink-0" />
           Ouvrir le Catalogue Complet (44 cours)
         </button>
       </div>

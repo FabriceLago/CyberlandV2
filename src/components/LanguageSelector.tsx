@@ -55,14 +55,14 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         title={`${t('header.languageLabel')} — ${meta.nativeName}`}
         className={
           variant === 'toolbar'
-            ? 'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.08] hover:border-[#0284C7] rounded-lg transition-colors whitespace-nowrap'
+            ? 'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.08] hover:border-action-deep rounded-lg transition-colors whitespace-nowrap'
             : 'inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.06] rounded-lg transition-colors whitespace-nowrap shrink-0'
         }
       >
         {isTranslating ? (
-          <Loader2 className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0 animate-spin" />
+          <Loader2 className="w-4 h-4 text-action-deep dark:text-teal-400 shrink-0 animate-spin" />
         ) : (
-          <Globe className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0" />
+          <Globe className="w-4 h-4 text-action-deep dark:text-teal-400 shrink-0" />
         )}
         <span className="font-mono text-xs font-semibold tracking-wide">
           {variant === 'toolbar' ? meta.nativeName : meta.shortCode}
@@ -96,7 +96,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                   onClick={() => handleSelect(item.code)}
                   className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-start text-sm transition-colors ${
                     active
-                      ? 'bg-sky-50 dark:bg-sky-500/15 text-[#0369A1] dark:text-sky-300 font-semibold'
+                      ? 'bg-teal-50 dark:bg-teal-500/15 text-action-deep dark:text-teal-300 font-semibold'
                       : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.05]'
                   }`}
                 >
@@ -106,7 +106,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                     </span>
                     <span className="truncate">{item.nativeName}</span>
                   </span>
-                  {active && <Check className="w-4 h-4 text-[#0369A1] dark:text-sky-400 shrink-0" />}
+                  {active && <Check className="w-4 h-4 text-action-deep dark:text-teal-400 shrink-0" />}
                 </button>
               );
             })}
@@ -121,7 +121,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                   playClick();
                   setBilingualTerms(e.target.checked);
                 }}
-                className="mt-0.5 rounded border-slate-300 dark:border-slate-600 text-[#0284C7] focus:ring-[#0284C7]"
+                className="mt-0.5 rounded border-slate-300 dark:border-slate-600 text-action-deep focus:ring-action-deep"
               />
               <span className="space-y-0.5 text-start">
                 <span className="block text-xs font-semibold text-slate-800 dark:text-slate-200">

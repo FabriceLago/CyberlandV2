@@ -35,7 +35,7 @@ const LEARNING_TOUR_STEPS: LearningTourStep[] = [
     sectionLabel: 'Navigation principale',
     title: 'Explorez tous les espaces de Cyberland',
     description:
-      'Cette barre vous permet de passer à tout moment de l’Archipel au Mode Défense temps réel, à l’Immersion Pro, aux Missions SOC, aux Laboratoires, au Debug, aux Quiz et au Classement.',
+      'Cette barre regroupe tout en 4 entrées : Parcours, Pratiquer (laboratoires, missions, immersion, défense…), S’évaluer et Profil. Sur ordinateur, les pages du groupe ouvert s’affichent juste en dessous.',
     interactiveTip:
       'Vous pouvez relancer ou quitter ce Mode Apprentissage quand vous le souhaitez grâce au bouton en haut à droite.',
     preferredPlacement: 'bottom',
@@ -61,7 +61,7 @@ const LEARNING_TOUR_STEPS: LearningTourStep[] = [
     sectionLabel: 'Carte de l’Archipel',
     title: 'Naviguez visuellement d’île en île',
     description:
-      'Chaque balise numérotée représente un cours relié par des câbles sous-marins : vert pour les îles validées, bleu pour la prochaine étape recommandée.',
+      'Chaque balise numérotée représente un cours relié par des câbles sous-marins : ambre pour les îles validées, turquoise pour la prochaine étape recommandée.',
     interactiveTip:
       'Essayez maintenant : survolez une île sur la carte pour voir son résumé apparaître à gauche, puis cliquez dessus pour ouvrir son animation et son mini-jeu.',
     preferredPlacement: 'bottom',
@@ -154,9 +154,9 @@ const ESSENTIAL_TOUR_STEPS: LearningTourStep[] = [
     id: 'header',
     targetSelector: '[data-tour="tour-header"]',
     sectionLabel: 'Navigation ciblée',
-    title: '5 espaces essentiels, sans surcharge',
+    title: '4 entrées, sans surcharge',
     description:
-      'En mode Parcours Essentiel, la barre du haut se concentre sur vos 5 outils clés : Parcours, Immersion Pro, Missions SOC, Mode Défense et Quiz/Examen.',
+      'Cette barre regroupe tout en 4 entrées : Parcours, Pratiquer (laboratoires, missions, immersion, défense…), S’évaluer et Profil. Sur ordinateur, les pages du groupe ouvert s’affichent juste en dessous.',
     interactiveTip:
       'Vous pouvez relancer ou quitter ce Mode Apprentissage à tout moment depuis le bouton en haut à droite.',
     preferredPlacement: 'bottom',

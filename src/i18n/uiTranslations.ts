@@ -8,6 +8,11 @@ export type TranslationKey =
   | 'nav.labs'
   | 'nav.prosuite'
   | 'nav.exam'
+  | 'nav.practice'
+  | 'nav.assess'
+  | 'nav.profileGroup'
+  | 'nav.quizExam'
+  | 'nav.mainLabel'
   | 'nav.profile'
   | 'nav.leaderboard'
   | 'nav.defense'
@@ -147,6 +152,11 @@ const FR: Dict = {
   'nav.labs': 'Laboratoires',
   'nav.prosuite': 'Arène Pro',
   'nav.exam': 'Examen',
+  'nav.practice': 'Pratiquer',
+  'nav.assess': 'S’évaluer',
+  'nav.profileGroup': 'Profil',
+  'nav.quizExam': 'Quiz et examen',
+  'nav.mainLabel': 'Navigation principale',
   'nav.profile': 'Mon profil',
   'nav.leaderboard': 'Classement',
   'nav.defense': 'Défense Live',
@@ -285,6 +295,11 @@ const EN: Dict = {
   'nav.labs': 'Labs',
   'nav.prosuite': 'Pro Arena',
   'nav.exam': 'Exam',
+  'nav.practice': 'Practice',
+  'nav.assess': 'Assess',
+  'nav.profileGroup': 'Profile',
+  'nav.quizExam': 'Quizzes & exam',
+  'nav.mainLabel': 'Main navigation',
   'nav.profile': 'My Profile',
   'nav.leaderboard': 'Leaderboard',
   'nav.defense': 'Live Defense',
@@ -423,6 +438,11 @@ const ES: Dict = {
   'nav.labs': 'Laboratorios',
   'nav.prosuite': 'Arena Pro',
   'nav.exam': 'Examen',
+  'nav.practice': 'Practicar',
+  'nav.assess': 'Evaluarse',
+  'nav.profileGroup': 'Perfil',
+  'nav.quizExam': 'Quiz y examen',
+  'nav.mainLabel': 'Navegación principal',
   'nav.profile': 'Mi perfil',
   'nav.leaderboard': 'Clasificación',
   'nav.defense': 'Defensa en vivo',
@@ -561,6 +581,11 @@ const DE: Dict = {
   'nav.labs': 'Labore',
   'nav.prosuite': 'Pro-Arena',
   'nav.exam': 'Prüfung',
+  'nav.practice': 'Üben',
+  'nav.assess': 'Prüfen',
+  'nav.profileGroup': 'Profil',
+  'nav.quizExam': 'Quiz & Prüfung',
+  'nav.mainLabel': 'Hauptnavigation',
   'nav.profile': 'Mein Profil',
   'nav.leaderboard': 'Rangliste',
   'nav.defense': 'Live-Abwehr',
@@ -699,6 +724,11 @@ const AR: Dict = {
   'nav.labs': 'المختبرات',
   'nav.prosuite': 'الساحة الاحترافية',
   'nav.exam': 'الامتحان',
+  'nav.practice': 'تدرّب',
+  'nav.assess': 'قيّم نفسك',
+  'nav.profileGroup': 'الملف الشخصي',
+  'nav.quizExam': 'الاختبارات والامتحان',
+  'nav.mainLabel': 'التنقل الرئيسي',
   'nav.profile': 'ملفي',
   'nav.leaderboard': 'التصنيف',
   'nav.defense': 'الدفاع المباشر',

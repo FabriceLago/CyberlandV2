@@ -1337,7 +1337,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                   />
                 ) : (
                   <div className="absolute inset-0 bg-gradient-to-br from-slate-900 to-[#0B1220] flex items-center justify-center">
-                    <Compass className="w-16 h-16 text-sky-300/35" />
+                    <Compass className="w-16 h-16 text-teal-300/35" />
                   </div>
                 )}
 
@@ -1369,9 +1369,9 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                           !inTrack
                             ? 'rgba(255,255,255,0.12)'
                             : isConnected
-                            ? '#34d399'
+                            ? '#fbbf6b'
                             : isPartial
-                            ? '#60a5fa'
+                            ? '#2dd4bf'
                             : 'rgba(255,255,255,0.6)'
                         }
                         strokeWidth={inTrack && isConnected ? '0.65' : '0.45'}
@@ -1408,9 +1408,9 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                         !inTrack
                           ? 'opacity-25 bg-slate-950/75 border-white/20 text-white/80 hover:opacity-95'
                           : done
-                          ? 'bg-emerald-600 border-emerald-300 text-white z-10'
+                          ? 'bg-reward border-reward text-night z-10'
                           : isNext
-                          ? 'bg-[#0369A1] border-white text-white z-10'
+                          ? 'bg-action-deep border-white text-white z-10'
                           : 'bg-[#0B1220]/90 border-white/35 text-white hover:bg-[#0B1220] z-10'
                       }`}
                     >
@@ -1426,7 +1426,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
 
                 <div className="relative mt-auto px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-white/90">
                   <span>Survolez une île pour prévisualiser, cliquez pour lancer le cours.</span>
-                  <span className="font-mono tabular-nums text-blue-200">
+                  <span className="font-mono tabular-nums text-action">
                     {completedIslands.length}/{ISLANDS.length}
                   </span>
                 </div>
@@ -1443,7 +1443,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                   ).padStart(2, '0');
                   return (
                 <div className="space-y-4">
-                  <p className="text-xs font-semibold text-[#0369A1] dark:text-sky-400">
+                  <p className="text-xs font-semibold text-action-deep dark:text-teal-400">
                     {t('header.openCourse')}
                   </p>
 
@@ -1467,7 +1467,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                             ? activePhaseLoc.title.replace(/^(Palier|Phase|Nivel|Stufe|المرحلة)\s*\d+\s*·\s*/i, '')
                             : activeLoc.category}
                         </span>
-                        <span className="font-mono tabular-nums text-[#0369A1] dark:text-sky-400 font-semibold shrink-0">
+                        <span className="font-mono tabular-nums text-action-deep dark:text-teal-400 font-semibold shrink-0">
                           +{activeIslandInfo.xpReward} XP
                         </span>
                       </div>
@@ -1503,7 +1503,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                           playClick();
                           onSelectIsland(activeIslandInfo.id);
                         }}
-                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors whitespace-nowrap"
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
                       >
                         {t('header.openCourse')}
                         <ArrowRight className="w-4 h-4 shrink-0" />
@@ -1532,7 +1532,7 @@ export const ArchipelagoView: React.FC<ArchipelagoViewProps> = ({
                           }}
                           className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors ${
                             active
-                              ? 'bg-sky-50 dark:bg-sky-500/15 border-[#0284C7] text-[#0369A1] dark:text-sky-300 font-semibold'
+                              ? 'bg-teal-50 dark:bg-teal-500/15 border-action-deep text-action-deep dark:text-teal-300 font-semibold'
                               : 'bg-slate-50 dark:bg-white/[0.03] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:border-slate-300'
                           }`}
                         >
