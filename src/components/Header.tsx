@@ -205,8 +205,8 @@ export const Header: React.FC<HeaderProps> = ({
             <LanguageSelector variant="compact" align="end" />
           </div>
 
-          {/* The home has its own main button */}
-          {activeRoute !== 'archipel' && (
+          {/* The home and the dashboard have their own main button */}
+          {activeRoute !== 'archipel' && activeRoute !== 'dashboard' && (
           <motion.button
             type="button"
             whileTap={{ scale: 0.98 }}

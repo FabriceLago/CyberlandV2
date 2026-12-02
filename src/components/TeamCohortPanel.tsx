@@ -476,11 +476,11 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
       {/* Header */}
       <div className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-mono font-semibold text-[#0369A1] dark:text-sky-400">
+          <p className="text-xs font-mono font-semibold text-action-deep dark:text-action">
             Collaboration Temps Réel · Cloud Firestore
           </p>
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#0369A1] dark:text-sky-400" />
+            <Users className="w-5 h-5 text-action-deep dark:text-action" />
             Espace Formateur, Classe &amp; Équipe SOC
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -495,7 +495,7 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
               playClick();
               void signInWithGoogle();
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors sm:whitespace-nowrap shrink-0"
           >
             <LogIn className="w-4 h-4" />
             Connexion Google pour activer Firestore
@@ -505,7 +505,7 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
 
       {!isVerified ? (
         <section className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-8 text-center space-y-4">
-          <Users className="w-10 h-10 text-[#0369A1] dark:text-sky-400 mx-auto" />
+          <Users className="w-10 h-10 text-action-deep dark:text-action mx-auto" />
           <div className="max-w-lg mx-auto space-y-2">
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
               Connectez votre compte Google pour créer ou rejoindre une équipe
@@ -520,7 +520,7 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
               playClick();
               void signInWithGoogle();
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors"
           >
             <LogIn className="w-4 h-4" />
             Se connecter avec Google
@@ -548,7 +548,7 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
               className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-4"
             >
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Plus className="w-4 h-4 text-[#0369A1] dark:text-sky-400" />
+                <Plus className="w-4 h-4 text-action-deep dark:text-action" />
                 Créer une classe ou équipe SOC
               </h3>
 
@@ -559,14 +559,14 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
                   value={cohortName}
                   onChange={(e) => setCohortName(e.target.value)}
                   placeholder="Nom (ex. Promo Cyber 2026 ou Équipe SOC L1)"
-                  className="px-3.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="px-3.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
                 <input
                   type="date"
                   value={deadlineDate}
                   onChange={(e) => setDeadlineDate(e.target.value)}
                   aria-label="Date limite optionnelle"
-                  className="px-3.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="px-3.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
 
@@ -576,7 +576,7 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
                 value={cohortDesc}
                 onChange={(e) => setCohortDesc(e.target.value)}
                 placeholder="Objectif pédagogique du groupe..."
-                className="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
               />
 
               <div className="space-y-2">
@@ -593,8 +593,8 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
                         onClick={() => toggleAssignedIsland(cid)}
                         className={`px-2.5 py-1 text-[11px] font-semibold rounded-md border transition-colors ${
                           selected
-                            ? 'bg-[#0369A1] border-[#0284C7] text-white'
-                            : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-sky-400'
+                            ? 'bg-action-deep border-action-deep text-white'
+                            : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-400'
                         }`}
                       >
                         #{cid} {getShortCourseName(cid)}
@@ -607,7 +607,7 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
               <button
                 type="submit"
                 disabled={busy}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985] disabled:opacity-50 rounded-lg transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-action-deep hover:bg-teal-800 disabled:opacity-50 rounded-lg transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 Générer l’équipe &amp; le code d’invitation
@@ -621,7 +621,7 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
             >
               <div className="space-y-3">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <UserPlus className="w-4 h-4 text-[#0369A1] dark:text-sky-400" />
+                  <UserPlus className="w-4 h-4 text-action-deep dark:text-action" />
                   Rejoindre une équipe avec un code
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -633,14 +633,14 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
                   value={joinCodeInput}
                   onChange={(e) => setJoinCodeInput(e.target.value.toUpperCase())}
                   placeholder="Code d’invitation (ex. SOC-7K9M2P)"
-                  className="w-full px-3.5 py-2.5 text-sm font-mono uppercase rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3.5 py-2.5 text-sm font-mono uppercase rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy || joinCodeInput.trim().length < 6}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-slate-900 dark:bg-[#0369A1] hover:bg-slate-800 dark:hover:bg-[#075985] disabled:opacity-40 rounded-lg transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-slate-900 dark:bg-action-deep hover:bg-slate-800 dark:hover:bg-teal-800 disabled:opacity-40 rounded-lg transition-colors"
               >
                 <UserPlus className="w-4 h-4" />
                 Rejoindre l’équipe
@@ -663,7 +663,7 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
                       }}
                       className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
                         activeCohort.cohortId === c.cohortId
-                          ? 'bg-[#0369A1] border-[#0284C7] text-white'
+                          ? 'bg-action-deep border-action-deep text-white'
                           : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                       }`}
                     >
@@ -676,7 +676,7 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => handleCopyCode(activeCohort.cohortId)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold rounded-lg border border-sky-300 dark:border-sky-500/40 bg-sky-50 dark:bg-sky-500/10 text-[#0369A1] dark:text-sky-300"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold rounded-lg border border-teal-300 dark:border-teal-500/40 bg-teal-50 dark:bg-teal-500/10 text-action-deep dark:text-teal-300"
                   >
                     {copiedCode === activeCohort.cohortId ? (
                       <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -734,8 +734,8 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
                           title={title}
                           className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg border transition-colors ${
                             done
-                              ? 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50/70 dark:bg-emerald-950/25 text-emerald-800 dark:text-emerald-300'
-                              : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0284C7]'
+                              ? 'border-amber-300 dark:border-reward/40 bg-amber-50/70 dark:bg-reward/[0.08] text-amber-800 dark:text-reward'
+                              : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-action-deep'
                           }`}
                         >
                           #{cid} {getShortCourseName(cid)} {done ? '✓' : ''}
@@ -769,7 +769,7 @@ export const TeamCohortPanel: React.FC<TeamCohortPanelProps> = ({
                         <td className="py-3 px-3 font-mono text-slate-500">
                           {m.role === 'owner' ? 'Formateur' : 'Apprenant'}
                         </td>
-                        <td className="py-3 px-3 font-mono font-bold tabular-nums text-[#0369A1] dark:text-sky-400">
+                        <td className="py-3 px-3 font-mono font-bold tabular-nums text-action-deep dark:text-action">
                           {m.assignedCompletedCount} / {activeCohort.assignedIslandIds.length}
                         </td>
                         <td className="py-3 px-3 font-mono tabular-nums text-slate-700 dark:text-slate-300">

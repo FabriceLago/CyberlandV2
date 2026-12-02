@@ -41,7 +41,7 @@ const cableStops = (idx: number) => {
   return { cx: at('x'), cy: at('y') };
 };
 
-const ISLAND =
+export const ISLAND =
   'M8 34C4 20 18 8 34 9 48 3 70 5 80 15 93 18 96 35 86 44 80 56 60 58 46 55 30 61 12 52 8 34Z';
 
 // Steps already shown as done the last time the map was on screen (this tab only).

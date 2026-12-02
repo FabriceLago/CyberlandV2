@@ -218,7 +218,7 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
           <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
             Couverture MITRE ATT&amp;CK
           </p>
-          <p className="mt-1 font-display text-2xl font-bold text-[#0369A1] dark:text-sky-400 tabular-nums">
+          <p className="mt-1 font-display text-2xl font-bold text-action-deep dark:text-action tabular-nums">
             {mitreCoveredCount} / {MITRE_TACTICS.length}
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -230,7 +230,7 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
           <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
             Tâches &amp; Flags Rooms
           </p>
-          <p className="mt-1 font-display text-2xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
+          <p className="mt-1 font-display text-2xl font-bold text-amber-700 dark:text-reward tabular-nums">
             {totalTasksCompleted + ctfCapturedFlagIds.length}
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -255,11 +255,11 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
+            <p className="text-xs font-mono text-action-deep dark:text-action">
               Skills Matrix · 8 domaines opérationnels
             </p>
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Layers className="w-5 h-5 text-[#0369A1] dark:text-sky-400" />
+              <Layers className="w-5 h-5 text-action-deep dark:text-action" />
               Matrice de Compétences par Métier
             </h2>
           </div>
@@ -282,7 +282,7 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
                       {dom.inProgressCount > 0 ? ` · ${dom.inProgressCount} en cours` : ''}
                     </p>
                   </div>
-                  <span className="font-mono text-sm font-bold text-[#0369A1] dark:text-sky-400 tabular-nums shrink-0">
+                  <span className="font-mono text-sm font-bold text-action-deep dark:text-action tabular-nums shrink-0">
                     {dom.pct}%
                   </span>
                 </div>
@@ -291,9 +291,9 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
                   <div
                     className={`h-full rounded-full transition-all duration-300 ${
                       dom.pct >= 80
-                        ? 'bg-emerald-500'
+                        ? 'bg-amber-400 dark:bg-reward'
                         : dom.pct >= 35
-                          ? 'bg-[#0284C7] dark:bg-sky-400'
+                          ? 'bg-action-deep dark:bg-action'
                           : 'bg-slate-400 dark:bg-slate-600'
                     }`}
                     style={{ width: `${Math.max(dom.pct, 2)}%` }}
@@ -314,7 +314,7 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
                     playClick();
                     onOpenIsland(dom.nextIslandId);
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0369A1] dark:text-sky-400 hover:underline whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-action-deep dark:text-action hover:underline whitespace-nowrap shrink-0"
                 >
                   Pratiquer
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -329,11 +329,11 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
+            <p className="text-xs font-mono text-action-deep dark:text-action">
               Cartographie Défensive · MITRE ATT&amp;CK Enterprise
             </p>
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Crosshair className="w-5 h-5 text-[#0369A1] dark:text-sky-400" />
+              <Crosshair className="w-5 h-5 text-action-deep dark:text-action" />
               Carte Thermique des 10 Tactiques ATT&amp;CK
             </h2>
           </div>
@@ -343,11 +343,11 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
               0%
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-sky-500/40 inline-block" />
+              <span className="w-2.5 h-2.5 rounded-sm bg-teal-500/40 inline-block" />
               En cours
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block" />
+              <span className="w-2.5 h-2.5 rounded-sm bg-amber-400 dark:bg-reward inline-block" />
               Maîtrisé (≥75%)
             </span>
           </div>
@@ -357,9 +357,9 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
           {mitreMetrics.map((tactic) => {
             const heatBorder =
               tactic.pct >= 75
-                ? 'border-emerald-500/50 bg-emerald-500/[0.06] dark:bg-emerald-500/[0.08]'
+                ? 'border-amber-500/60 bg-amber-400/[0.08] dark:border-reward/50 dark:bg-reward/[0.08]'
                 : tactic.pct > 0
-                  ? 'border-sky-500/40 bg-sky-500/[0.05] dark:bg-sky-500/[0.08]'
+                  ? 'border-teal-500/40 bg-teal-500/[0.05] dark:bg-teal-500/[0.08]'
                   : 'border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0D1424]';
 
             return (
@@ -370,11 +370,11 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
                   playClick();
                   onOpenIsland(tactic.nextIslandId);
                 }}
-                className={`text-left rounded-xl border p-4 transition-colors hover:border-[#0284C7] dark:hover:border-sky-400 flex flex-col justify-between gap-3 ${heatBorder}`}
+                className={`text-left rounded-xl border p-4 transition-colors hover:border-action-deep dark:hover:border-teal-400 flex flex-col justify-between gap-3 ${heatBorder}`}
               >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2 text-xs font-mono tabular-nums">
-                    <span className="font-bold text-[#0369A1] dark:text-sky-400">
+                    <span className="font-bold text-action-deep dark:text-action">
                       {tactic.tacticId}
                     </span>
                     <span className="font-bold text-slate-700 dark:text-slate-200">
@@ -384,7 +384,7 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
                   <p className="font-display text-sm font-bold text-slate-900 dark:text-white leading-snug">
                     {tactic.name}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
                     {tactic.frenchLabel}
                   </p>
                 </div>
@@ -397,9 +397,9 @@ export const SkillsMatrixPanel: React.FC<SkillsMatrixPanelProps> = ({
                     <span className="tabular-nums">
                       {tactic.covered}/{tactic.islandIds.length} modules
                     </span>
-                    <span className="inline-flex items-center gap-0.5 text-[#0369A1] dark:text-sky-400">
+                    <span className="inline-flex items-center gap-0.5 text-action-deep dark:text-action">
                       {tactic.pct >= 75 ? (
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                        <ShieldCheck className="w-3.5 h-3.5 text-amber-600 dark:text-reward" />
                       ) : (
                         <>
                           Ouvrir <ArrowRight className="w-3 h-3" />
