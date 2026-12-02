@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1324" />
+      <stop offset="100%" stop-color="#0F203C" />
+    </linearGradient>
+    <linearGradient id="hex" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="6" />
+  <polygon
+    points="256,88 396,168 396,344 256,424 116,344 116,168"
+    fill="#0284C7"
+    fill-opacity="0.16"
+    stroke="url(#hex)"
+    stroke-width="22"
+    stroke-linejoin="round"
+  />
+  <polygon
+    points="256,144 348,196 348,316 256,368 164,316 164,196"
+    fill="none"
+    stroke="#38BDF8"
+    stroke-opacity="0.55"
+    stroke-width="10"
+    stroke-linejoin="round"
+  />
+  <circle cx="256" cy="256" r="34" fill="#10B981" />
+  <path
+    d="M242 256 L252 266 L272 246"
+    fill="none"
+    stroke="#0A1324"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

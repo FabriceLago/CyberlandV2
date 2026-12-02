@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessibility: increased letter/word spacing and line-height for easier reading */
+.readable-mode {
+  letter-spacing: 0.03em;
+  word-spacing: 0.12em;
+  line-height: 1.75;
+}
+
+.readable-mode p,
+.readable-mode li,
+.readable-mode button {
+  line-height: 1.7;
+}
+
+/* Classroom projector mode: larger type scale and generous spacing for back-row visibility */
+.projection-mode {
+  font-size: 112%;
+}
+
+.projection-mode main {
+  max-width: 90rem;
+}
+
+.projection-mode p,
+.projection-mode li,
+.projection-mode td,
+.projection-mode th {
+  line-height: 1.65;
+}
+
+/* Studio Motion Design utilities (compositor-only & reduced-motion safe) */
+@keyframes medalSheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+.medal-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.medal-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.dark .medal-sheen::after {
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 100%
+  );
+}
+
+.medal-sheen:hover::after {
+  opacity: 1;
+  animation: medalSheenSweep 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes networkCableFlow {
+  from {
+    stroke-dashoffset: 18;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-dash {
+  animation: networkCableFlow 1.6s linear infinite;
+}
+
+/* Hybride Cyber-Pro Surfaces (Clean Light Reading + Cyber Navy Hero & Dark Mode) */
+.soc-grid-bg,
+.docket-canvas,
+.workspace-canvas {
+  background-color: #f8fafc;
+}
+
+.dark .soc-grid-bg,
+.dark .docket-canvas,
+.dark .workspace-canvas {
+  background-color: #070d19;
+}
+
+.edtech-hero-surface {
+  background-color: #0a1324;
+  background-image:
+    radial-gradient(ellipse 58% 82% at 84% 22%, rgba(14, 165, 233, 0.22), transparent 66%),
+    radial-gradient(ellipse 46% 68% at 14% 88%, rgba(16, 185, 129, 0.14), transparent 64%),
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.dark .edtech-hero-surface {
+  background-color: #070d19;
+  background-image:
+    radial-gradient(ellipse 58% 82% at 84% 22%, rgba(56, 189, 248, 0.2), transparent 66%),
+    radial-gradient(ellipse 46% 68% at 14% 88%, rgba(16, 185, 129, 0.13), transparent 64%),
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.docket-stage-halo {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.dark .docket-stage-halo {
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.08);
+}
+
+.docket-obsidian-glow,
+.soc-banner-surface {
+  background-color: #0a1324;
+  background-image:
+    radial-gradient(ellipse 65% 80% at 88% 15%, rgba(14, 165, 233, 0.24), transparent 65%),
+    radial-gradient(ellipse 45% 60% at 15% 100%, rgba(16, 185, 129, 0.14), transparent 62%);
+}
+
+@keyframes socScanSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+.soc-scan-beam {
+  animation: socScanSweep 4.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .medal-sheen::after,
+  .soc-scan-beam {
+    display: none;
+  }
+}
