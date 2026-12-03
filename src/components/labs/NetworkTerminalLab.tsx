@@ -428,18 +428,19 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Left 8 cols: Animated Network Path + Interactive Dual-OS Console */}
-      <div className="lg:col-span-8 space-y-4">
+      <div className="lg:col-span-12 space-y-4">
         {/* Live Synchronized Network Path Visualizer */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-slate-900 dark:text-slate-100">
               Trajet réseau animé en temps réel
             </span>
-            <span className="font-mono text-sky-700 dark:text-sky-400">{visual.label}</span>
+            <span className="font-mono text-action-deep dark:text-action">{visual.label}</span>
           </div>
+          <div className="overflow-x-auto" tabIndex={0}>
           <svg
             viewBox="0 0 720 96"
-            className="w-full h-auto rounded-lg bg-[#F4F8FC] dark:bg-slate-950"
+            className="w-full min-w-[864px] h-auto rounded-lg bg-[#F4F8FC] dark:bg-slate-950"
             role="img"
             aria-label="Animation réseau synchronisée avec les commandes du terminal"
           >
@@ -450,7 +451,7 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
                 y1="54"
                 x2={activeNodeX}
                 y2="54"
-                stroke="#0284C7"
+                stroke="#0d9488"
                 strokeWidth="4"
                 style={{ transition: 'all 240ms ease-out' }}
               />
@@ -466,7 +467,7 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
                     height="52"
                     rx="8"
                     fill={reached ? '#E0F2FE' : '#FFFFFF'}
-                    stroke={reached ? '#0284C7' : '#94A3B8'}
+                    stroke={reached ? '#0d9488' : '#94A3B8'}
                     strokeWidth={reached ? '2.2' : '1.5'}
                   />
                   <text
@@ -481,7 +482,7 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
                     x={n.x + 56}
                     y="67"
                     textAnchor="middle"
-                    className="fill-slate-600 text-[9px] font-mono"
+                    className="fill-slate-600 text-[10px] font-mono"
                   >
                     {n.sub}
                   </text>
@@ -498,13 +499,14 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
               />
             )}
           </svg>
+          </div>
         </div>
 
         {/* Interactive CLI Console */}
         <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden flex flex-col">
           <div className="px-4 py-3 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
-              <Terminal className="w-4 h-4 text-sky-400" />
+              <Terminal className="w-4 h-4 text-action" />
               <span>
                 {shellMode === 'linux'
                   ? 'CyberShell · Linux bash'
@@ -520,9 +522,9 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
                     playClick();
                     setShellMode('linux');
                   }}
-                  className={`px-2.5 py-1 text-[11px] font-semibold rounded transition-colors ${
+                  className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors ${
                     shellMode === 'linux'
-                      ? 'bg-sky-700 text-white'
+                      ? 'bg-action-deep text-white'
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -534,9 +536,9 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
                     playClick();
                     setShellMode('powershell');
                   }}
-                  className={`px-2.5 py-1 text-[11px] font-semibold rounded transition-colors ${
+                  className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors ${
                     shellMode === 'powershell'
-                      ? 'bg-sky-700 text-white'
+                      ? 'bg-action-deep text-white'
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -556,6 +558,7 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
 
           <div
             ref={outputRef}
+            tabIndex={0}
             className="p-4 h-[310px] overflow-y-auto font-mono text-xs sm:text-[13px] space-y-1.5 leading-relaxed"
             aria-live="polite"
           >
@@ -564,7 +567,7 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
                 key={line.id}
                 className={
                   line.kind === 'cmd'
-                    ? 'text-sky-300 font-semibold pt-1.5'
+                    ? 'text-teal-300 font-semibold pt-1.5'
                     : line.kind === 'ok'
                     ? 'text-emerald-400'
                     : line.kind === 'err'
@@ -601,7 +604,7 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-600 rounded-md transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-action-deep hover:bg-action-deep rounded-md transition-colors shrink-0"
             >
               <Send className="w-3.5 h-3.5" />
               Exécuter
@@ -609,13 +612,13 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
           </form>
 
           <div className="px-4 py-3 bg-slate-950 border-t border-slate-800 flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] text-slate-400 mr-1">Raccourcis :</span>
+            <span className="text-xs text-slate-400 mr-1">Raccourcis :</span>
             {quickCommands.map((cmd) => (
               <button
                 key={cmd}
                 type="button"
                 onClick={() => executeCommand(cmd)}
-                className="px-2.5 py-1 text-[11px] font-mono text-sky-300 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-md transition-colors"
+                className="px-2.5 py-1 text-xs font-mono text-teal-300 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-md transition-colors"
               >
                 {cmd}
               </button>
@@ -625,10 +628,10 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
       </div>
 
       {/* Right 4 cols: 4 Guided Diagnostic Missions */}
-      <aside className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-5">
+      <aside className="lg:col-span-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-5">
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
           <div>
-            <p className="text-xs font-medium text-sky-700 dark:text-sky-400">
+            <p className="text-xs font-medium text-action-deep dark:text-action">
               Missions de terrain CyberShell
             </p>
             <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
@@ -649,24 +652,24 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
                 key={m.id}
                 className={`p-3.5 rounded-lg border space-y-1.5 transition-colors ${
                   done
-                    ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800'
+                    ? 'bg-amber-50 dark:bg-reward/10 border-amber-300 dark:border-reward/40'
                     : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <p className="text-xs font-bold text-slate-900 dark:text-slate-100">{m.title}</p>
                   {done ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-700 dark:text-reward shrink-0" />
                   ) : (
                     <Compass className="w-4 h-4 text-slate-400 shrink-0" />
                   )}
                 </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400">{m.hint}</p>
+                <p className="text-xs text-slate-600 dark:text-slate-400">{m.hint}</p>
                 {!done && (
                   <button
                     type="button"
                     onClick={() => executeCommand(sample)}
-                    className="font-mono text-[11px] font-semibold text-sky-700 dark:text-sky-400 hover:underline text-left"
+                    className="font-mono text-xs font-semibold text-action-deep dark:text-action hover:underline text-left"
                   >
                     Tester : {sample} →
                   </button>
@@ -677,7 +680,7 @@ export const NetworkTerminalLab: React.FC<NetworkTerminalLabProps> = ({
         </div>
 
         {completedMissions.length === MISSIONS.length && (
-          <div className="p-3.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200">
+          <div className="p-3.5 rounded-lg bg-amber-50 dark:bg-reward/10 border border-amber-300 dark:border-reward/40 text-xs text-amber-900 dark:text-reward">
             <strong>Bravo !</strong> Les commandes Linux &amp; PowerShell sont maîtrisées (+50 XP et
             succès « Hacker Éthique » débloqué).
           </div>

@@ -196,7 +196,7 @@ export const LabAnimationGuide: React.FC<LabAnimationGuideProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
           {expanded && (
             <>
               <button

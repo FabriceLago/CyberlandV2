@@ -178,7 +178,7 @@ export const CloudArchitectLab: React.FC = () => {
           </span>
           <div className="flex items-center gap-4 font-mono text-xs tabular-nums">
             <span>
-              Coût : <strong className="text-sky-200">{monthlyCost} or/mois</strong>
+              Coût : <strong className="text-teal-200">{monthlyCost} or/mois</strong>
             </span>
             <span>
               Résilience :{' '}
@@ -194,13 +194,13 @@ export const CloudArchitectLab: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-stretch">
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 flex flex-col justify-between space-y-2">
               <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-slate-100">
-                <Globe className="w-4 h-4 text-sky-700 dark:text-sky-400" />
+                <Globe className="w-4 h-4 text-action-deep dark:text-action" />
                 Entrée &amp; DNS
               </div>
-              <p className="text-[11px] font-mono text-slate-600 dark:text-slate-400">
+              <p className="text-xs font-mono text-slate-600 dark:text-slate-400">
                 {enabled.dnsRedundant ? 'DNS Redondant ✓' : 'DNS unique (SPOF)'}
               </p>
-              <p className="text-[11px] font-mono text-sky-700 dark:text-sky-400">
+              <p className="text-xs font-mono text-action-deep dark:text-action">
                 {enabled.cdn ? 'Cache CDN actif ✓' : 'Sans CDN'}
               </p>
             </div>
@@ -210,24 +210,24 @@ export const CloudArchitectLab: React.FC = () => {
                 <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                 Sécurité &amp; Tri
               </div>
-              <p className="text-[11px] font-mono text-slate-600 dark:text-slate-400">
+              <p className="text-xs font-mono text-slate-600 dark:text-slate-400">
                 {enabled.waf ? 'Pare-feu WAF actif ✓' : 'WAF désactivé'}
               </p>
-              <p className="text-[11px] font-mono text-sky-700 dark:text-sky-400">
+              <p className="text-xs font-mono text-action-deep dark:text-action">
                 {enabled.loadBalancer ? 'Load Balancer ✓' : 'Routage direct Zone A'}
               </p>
             </div>
 
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 flex flex-col justify-between space-y-2">
               <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-slate-100">
-                <Server className="w-4 h-4 text-sky-700 dark:text-sky-400" />
+                <Server className="w-4 h-4 text-action-deep dark:text-action" />
                 Zones de calcul
               </div>
-              <p className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">
+              <p className="text-xs font-mono text-emerald-700 dark:text-emerald-400">
                 Zone A (Est) : Active
               </p>
               <p
-                className={`text-[11px] font-mono ${
+                className={`text-xs font-mono ${
                   enabled.zoneB
                     ? 'text-emerald-700 dark:text-emerald-400'
                     : 'text-amber-700 dark:text-amber-400'
@@ -243,7 +243,7 @@ export const CloudArchitectLab: React.FC = () => {
                 Données
               </div>
               <p
-                className={`text-[11px] font-mono ${
+                className={`text-xs font-mono ${
                   enabled.dbReplicated
                     ? 'text-emerald-700 dark:text-emerald-400'
                     : 'text-red-700 dark:text-red-400'
@@ -270,9 +270,9 @@ export const CloudArchitectLab: React.FC = () => {
                   }`}
                 >
                   {d.passed ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                   ) : (
-                    <XCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                    <XCircle className="w-4 h-4 text-red-700 dark:text-red-400 shrink-0 mt-0.5" />
                   )}
                   <div>
                     <p className="font-bold">{d.name}</p>
@@ -283,7 +283,7 @@ export const CloudArchitectLab: React.FC = () => {
             </div>
           ) : (
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 text-center space-y-2">
-              <Cloud className="w-8 h-8 text-sky-700 dark:text-sky-400 mx-auto" />
+              <Cloud className="w-8 h-8 text-action-deep dark:text-action mx-auto" />
               <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Assemblez vos briques à droite puis lancez le Test de Tempête
               </p>
@@ -318,7 +318,7 @@ export const CloudArchitectLab: React.FC = () => {
                 onClick={() => toggleBlock(b)}
                 className={`w-full text-left p-3 rounded-lg border transition-colors flex items-start justify-between gap-3 ${
                   active
-                    ? 'bg-sky-50 dark:bg-sky-950/50 border-sky-600 text-sky-950 dark:text-sky-100'
+                    ? 'bg-teal-50 dark:bg-teal-950/50 border-action-deep text-teal-950 dark:text-teal-100'
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                 } ${b.required ? 'opacity-80 cursor-default' : ''}`}
               >
@@ -327,7 +327,7 @@ export const CloudArchitectLab: React.FC = () => {
                     {active ? '✓ ' : '+ '}
                     {b.label}
                   </p>
-                  <p className="text-[11px] opacity-80">{b.role}</p>
+                  <p className="text-xs opacity-80">{b.role}</p>
                 </div>
                 <span className="font-mono text-xs font-semibold shrink-0 tabular-nums">
                   {b.cost} or
@@ -341,7 +341,7 @@ export const CloudArchitectLab: React.FC = () => {
           <button
             type="button"
             onClick={runChaosTest}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors"
           >
             <Zap className="w-4 h-4" />
             Lancer le Test de Tempête

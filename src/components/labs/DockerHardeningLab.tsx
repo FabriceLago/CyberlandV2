@@ -119,7 +119,7 @@ export const DockerHardeningLab: React.FC<DockerHardeningLabProps> = ({ onHarden
     <div className="space-y-6">
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-semibold text-sky-700 dark:text-sky-400">
+          <div className="flex items-center gap-2 text-xs font-semibold text-action-deep dark:text-action">
             <Container className="w-4 h-4" />
             <span>DevSecOps · Scan CVE (Trivy) · CIS Docker Benchmark</span>
           </div>
@@ -131,17 +131,17 @@ export const DockerHardeningLab: React.FC<DockerHardeningLabProps> = ({ onHarden
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-4 text-xs">
             <div>
-              <div className="text-slate-500">Score Sécurité</div>
+              <div className="text-slate-600 dark:text-slate-400">Score Sécurité</div>
               <div
                 className={`font-mono font-black tabular-nums ${
                   score === 100
-                    ? 'text-emerald-600 dark:text-emerald-400'
+                    ? 'text-emerald-700 dark:text-emerald-400'
                     : score >= 60
-                      ? 'text-amber-600 dark:text-amber-400'
-                      : 'text-rose-600 dark:text-rose-400'
+                      ? 'text-amber-700 dark:text-amber-400'
+                      : 'text-rose-700 dark:text-rose-400'
                 }`}
               >
                 {score} / 100
@@ -149,7 +149,7 @@ export const DockerHardeningLab: React.FC<DockerHardeningLabProps> = ({ onHarden
             </div>
             <div className="h-6 w-px bg-slate-200 dark:bg-slate-800" />
             <div>
-              <div className="text-slate-500">Critiques</div>
+              <div className="text-slate-600 dark:text-slate-400">Critiques</div>
               <div className="font-mono font-bold text-slate-900 dark:text-white tabular-nums">
                 {remainingCritical}
               </div>
@@ -180,7 +180,7 @@ export const DockerHardeningLab: React.FC<DockerHardeningLabProps> = ({ onHarden
             </span>
           </div>
           <div className="p-4 font-mono text-xs space-y-2">
-            <div className="text-slate-500">WORKDIR /app</div>
+            <div className="text-slate-400">WORKDIR /app</div>
             {DOCKER_RULES.map((rule) => {
               const isFixed = fixedIds.includes(rule.id);
               return (
@@ -192,7 +192,7 @@ export const DockerHardeningLab: React.FC<DockerHardeningLabProps> = ({ onHarden
                       : 'bg-rose-950/40 border-rose-800/70 text-rose-200'
                   }`}
                 >
-                  <div className="text-[10px] opacity-75 mb-0.5">
+                  <div className="text-xs opacity-75 mb-0.5">
                     {isFixed ? 'CORRIGÉ' : `${rule.severity} · ${rule.cveOrCheck}`}
                   </div>
                   <code className="break-all">{isFixed ? rule.fixedLine : rule.vulnLine}</code>
@@ -219,11 +219,11 @@ export const DockerHardeningLab: React.FC<DockerHardeningLabProps> = ({ onHarden
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2 text-[11px] font-mono">
+                    <div className="flex items-center gap-2 text-xs font-mono">
                       {isFixed ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
                       ) : (
-                        <AlertTriangle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+                        <AlertTriangle className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400" />
                       )}
                       <span className="font-bold text-slate-700 dark:text-slate-300">
                         {rule.severity} · {rule.cveOrCheck}
@@ -242,8 +242,8 @@ export const DockerHardeningLab: React.FC<DockerHardeningLabProps> = ({ onHarden
                     onClick={() => toggleFix(rule.id)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-colors ${
                       isFixed
-                        ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                        : 'bg-sky-700 text-white hover:bg-sky-800'
+                        ? 'bg-emerald-700 text-white hover:bg-emerald-800'
+                        : 'bg-action-deep text-white hover:bg-teal-800'
                     }`}
                   >
                     {isFixed ? (

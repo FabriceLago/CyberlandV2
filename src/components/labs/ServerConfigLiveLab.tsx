@@ -638,8 +638,8 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
-              <span className="font-semibold text-sky-700 dark:text-cyan-400">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
+              <span className="font-semibold text-action-deep dark:text-action">
                 Lab Temps Réel · Création &amp; Configuration Serveur Linux
               </span>
               <span aria-hidden="true">·</span>
@@ -652,10 +652,10 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 <strong
                   className={
                     !serverCreated
-                      ? 'text-slate-500 dark:text-slate-400'
+                      ? 'text-slate-600 dark:text-slate-400'
                       : allComplete
-                        ? 'text-emerald-600 dark:text-emerald-400'
-                        : 'text-amber-600 dark:text-amber-400'
+                        ? 'text-emerald-700 dark:text-emerald-400'
+                        : 'text-amber-700 dark:text-amber-400'
                   }
                 >
                   {!serverCreated
@@ -691,7 +691,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
               <button
                 type="button"
                 onClick={handleProvisionServer}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-action-deep hover:bg-teal-800 dark:bg-teal-500 dark:hover:bg-teal-300 text-white dark:text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
               >
                 <Power className="w-4 h-4" />
                 Provisionner le serveur
@@ -712,41 +712,41 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
         {/* Live Telemetry Strip (tabular numerals) */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
           <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5">
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">Instance &amp; IP Publique</div>
+            <div className="text-xs font-mono text-slate-600 dark:text-slate-400">Instance &amp; IP Publique</div>
             <div className="text-sm font-mono font-bold text-slate-900 dark:text-slate-100 tabular-nums mt-0.5 truncate">
               {serverCreated ? `${publicIp}` : 'Non provisionnée'}
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+            <div className="text-xs text-slate-600 dark:text-slate-400 truncate">
               {serverCreated ? `${hostname} · ${osDistro === 'ubuntu-24.04' ? 'Ubuntu 24.04' : 'Debian 12'}` : 'Cliquez sur Provisionner'}
             </div>
           </div>
 
           <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5">
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">Uptime &amp; Patchs OS</div>
+            <div className="text-xs font-mono text-slate-600 dark:text-slate-400">Uptime &amp; Patchs OS</div>
             <div className="text-sm font-mono font-bold text-slate-900 dark:text-slate-100 tabular-nums mt-0.5">
               {serverCreated ? formatUptime(uptimeSec) : '00m 00s'}
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="text-xs text-slate-600 dark:text-slate-400">
               {packagesUpdated ? 'Système à jour (apt)' : 'Mises à jour en attente'}
             </div>
           </div>
 
           <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5">
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">Trafic HTTPS servi</div>
-            <div className="text-sm font-mono font-bold text-sky-700 dark:text-cyan-400 tabular-nums mt-0.5">
+            <div className="text-xs font-mono text-slate-600 dark:text-slate-400">Trafic HTTPS servi</div>
+            <div className="text-sm font-mono font-bold text-action-deep dark:text-action tabular-nums mt-0.5">
               {requestsServed.toLocaleString('fr-FR')} req
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="text-xs text-slate-600 dark:text-slate-400">
               {httpsReady ? 'TLS 1.3 · HTTP/2 actif' : 'Nginx / TLS incomplet'}
             </div>
           </div>
 
           <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5">
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">Scans bloqués (UFW)</div>
+            <div className="text-xs font-mono text-slate-600 dark:text-slate-400">Scans bloqués (UFW)</div>
             <div className="text-sm font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums mt-0.5">
               {blockedProbes.toLocaleString('fr-FR')} sondes
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="text-xs text-slate-600 dark:text-slate-400">
               {firewallHardened ? 'Deny by default · DB isolée' : 'Surface encore exposée'}
             </div>
           </div>
@@ -756,7 +756,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
       {/* Live Interactive Architecture Topology Diagram */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100 p-5 space-y-3 overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-mono text-cyan-400">
+          <div className="flex items-center gap-2 text-xs font-mono text-action">
             <Activity className="w-4 h-4 shrink-0" />
             <span>Topologie Serveur en Temps Réel · Flux WAN → UFW → Nginx DMZ → App → Base Privée</span>
           </div>
@@ -773,10 +773,10 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
           </div>
         </div>
 
-        <div className="w-full overflow-x-auto">
+        <div className="w-full overflow-x-auto" tabIndex={0}>
           <svg
             viewBox="0 0 960 215"
-            className="w-full min-w-[720px] h-auto"
+            className="w-full min-w-[1056px] h-auto"
             role="img"
             aria-label="Architecture serveur temps réel : Internet, Pare-feu UFW, Nginx HTTPS, Application systemd et PostgreSQL privé"
           >
@@ -796,10 +796,10 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
               height="186"
               rx="14"
               fill="rgba(15,23,42,0.75)"
-              stroke={serverCreated ? 'rgba(56,189,248,0.35)' : 'rgba(100,116,139,0.25)'}
+              stroke={serverCreated ? 'rgba(45,212,191,0.35)' : 'rgba(100,116,139,0.25)'}
               strokeDasharray="6 4"
             />
-            <text x="236" y="34" fill="#7dd3fc" fontSize="11" fontFamily="monospace" fontWeight="700">
+            <text x="236" y="34" fill="#99f6e4" fontSize="11" fontFamily="monospace" fontWeight="700">
               SERVEUR LINUX ({hostname} · {publicIp})
             </text>
 
@@ -831,7 +831,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
               y1="112"
               x2="244"
               y2="112"
-              stroke={serverCreated ? '#38bdf8' : '#475569'}
+              stroke={serverCreated ? '#2dd4bf' : '#475569'}
               strokeWidth="2.5"
               strokeDasharray={serverCreated ? 'none' : '5 5'}
             />
@@ -856,7 +856,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
               y1="112"
               x2="594"
               y2="112"
-              stroke={serverCreated && nginxConfigured && appRunning ? '#38bdf8' : '#475569'}
+              stroke={serverCreated && nginxConfigured && appRunning ? '#2dd4bf' : '#475569'}
               strokeWidth="2.5"
             />
             {/* App -> PostgreSQL */}
@@ -883,7 +883,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 <motion.circle
                   r="3.5"
                   cy="112"
-                  fill="#38bdf8"
+                  fill="#2dd4bf"
                   initial={{ cx: 760 }}
                   animate={{ cx: 172 }}
                   transition={{ duration: 2.6, repeat: Infinity, ease: 'linear', delay: 1.3 }}
@@ -901,16 +901,16 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 stroke="#334155"
                 strokeWidth="1.5"
               />
-              <text x="14" y="26" fill="#94a3b8" fontSize="10" fontFamily="monospace" fontWeight="700">
+              <text x="14" y="26" fill="#94a3b8" fontSize="11" fontFamily="monospace" fontWeight="700">
                 WAN / INTERNET
               </text>
               <text x="14" y="48" fill="#f8fafc" fontSize="12" fontWeight="700">
                 Clients &amp; Bots
               </text>
-              <text x="14" y="68" fill="#38bdf8" fontSize="10" fontFamily="monospace">
-                HTTPS :443 → {domainName.slice(0, 14)}
+              <text x="14" y="68" fill="#2dd4bf" fontSize="11" fontFamily="monospace">
+                HTTPS → {domainName.slice(0, 11)}
               </text>
-              <text x="14" y="84" fill="#fca5a5" fontSize="10" fontFamily="monospace">
+              <text x="14" y="84" fill="#fca5a5" fontSize="11" fontFamily="monospace">
                 Scan SSH / :5432
               </text>
             </g>
@@ -933,7 +933,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 }
                 strokeWidth="2"
               />
-              <text x="12" y="26" fill="#94a3b8" fontSize="10" fontFamily="monospace" fontWeight="700">
+              <text x="12" y="26" fill="#94a3b8" fontSize="11" fontFamily="monospace" fontWeight="700">
                 PARE-FEU UFW
               </text>
               <text x="12" y="48" fill="#f8fafc" fontSize="12" fontWeight="700">
@@ -943,12 +943,12 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 x="12"
                 y="68"
                 fill={ufwDefaultDeny ? '#34d399' : '#fca5a5'}
-                fontSize="10"
+                fontSize="11"
                 fontFamily="monospace"
               >
                 {ufwDefaultDeny ? 'default: deny' : 'default: allow'}
               </text>
-              <text x="12" y="84" fill="#cbd5e1" fontSize="10" fontFamily="monospace">
+              <text x="12" y="84" fill="#cbd5e1" fontSize="11" fontFamily="monospace">
                 {[
                   ufwAllowSsh ? '22' : null,
                   ufwAllowHttp ? '80' : null,
@@ -978,7 +978,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 }
                 strokeWidth="2"
               />
-              <text x="12" y="26" fill="#94a3b8" fontSize="10" fontFamily="monospace" fontWeight="700">
+              <text x="12" y="26" fill="#94a3b8" fontSize="11" fontFamily="monospace" fontWeight="700">
                 REVERSE PROXY
               </text>
               <text x="12" y="48" fill="#f8fafc" fontSize="12" fontWeight="700">
@@ -988,12 +988,12 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 x="12"
                 y="68"
                 fill={tlsEnabled ? '#34d399' : '#fbbf24'}
-                fontSize="10"
+                fontSize="11"
                 fontFamily="monospace"
               >
                 {!nginxConfigured ? 'Non configuré' : tlsEnabled ? 'TLS 1.3 · :443' : 'Clair :80 seul'}
               </text>
-              <text x="12" y="84" fill="#94a3b8" fontSize="10" fontFamily="monospace">
+              <text x="12" y="84" fill="#94a3b8" fontSize="11" fontFamily="monospace">
                 SSH: {sshHardened ? 'Ed25519 OK' : 'À durcir'}
               </text>
             </g>
@@ -1009,14 +1009,14 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                   !serverCreated
                     ? '#334155'
                     : appRunning && appBindLocalOnly
-                      ? '#38bdf8'
+                      ? '#2dd4bf'
                       : appRunning
                         ? '#f59e0b'
                         : '#475569'
                 }
                 strokeWidth="2"
               />
-              <text x="12" y="26" fill="#94a3b8" fontSize="10" fontFamily="monospace" fontWeight="700">
+              <text x="12" y="26" fill="#94a3b8" fontSize="11" fontFamily="monospace" fontWeight="700">
                 SYSTEMD
               </text>
               <text x="12" y="48" fill="#f8fafc" fontSize="12" fontWeight="700">
@@ -1025,8 +1025,8 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
               <text
                 x="12"
                 y="68"
-                fill={appRunning ? '#38bdf8' : '#94a3b8'}
-                fontSize="10"
+                fill={appRunning ? '#2dd4bf' : '#94a3b8'}
+                fontSize="11"
                 fontFamily="monospace"
               >
                 {appRunning ? 'active' : 'stopped'}
@@ -1035,7 +1035,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 x="12"
                 y="84"
                 fill={appBindLocalOnly ? '#34d399' : '#fca5a5'}
-                fontSize="10"
+                fontSize="11"
                 fontFamily="monospace"
               >
                 {appBindLocalOnly ? '127.0.0.1' : '0.0.0.0 !'}
@@ -1052,20 +1052,20 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 stroke={ufwExposeDb ? '#ef4444' : '#10b981'}
                 strokeWidth="2"
               />
-              <text x="12" y="26" fill="#94a3b8" fontSize="10" fontFamily="monospace" fontWeight="700">
+              <text x="12" y="26" fill="#94a3b8" fontSize="11" fontFamily="monospace" fontWeight="700">
                 BASE DE DONNÉES
               </text>
               <text x="12" y="48" fill="#f8fafc" fontSize="12" fontWeight="700">
                 PostgreSQL :5432
               </text>
-              <text x="12" y="68" fill="#cbd5e1" fontSize="10" fontFamily="monospace">
+              <text x="12" y="68" fill="#cbd5e1" fontSize="11" fontFamily="monospace">
                 IP: {dbPrivateIp}
               </text>
               <text
                 x="12"
                 y="84"
                 fill={ufwExposeDb ? '#fca5a5' : '#34d399'}
-                fontSize="10"
+                fontSize="11"
                 fontFamily="monospace"
               >
                 {ufwExposeDb ? 'EXPOSÉE WAN !' : 'Isolée du WAN'}
@@ -1083,12 +1083,12 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Server className="w-4 h-4 text-sky-600 dark:text-cyan-400" />
+                <Server className="w-4 h-4 text-action-deep dark:text-action" />
                 <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
                   1. Création &amp; Provisioning du Serveur
                 </h3>
               </div>
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
                 {serverCreated && packagesUpdated
                   ? 'Prêt & patché'
                   : serverCreated
@@ -1118,7 +1118,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                       }}
                       className={`px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors ${
                         osDistro === item.id
-                          ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-cyan-300 shadow-sm'
+                          ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-action shadow-sm'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -1148,7 +1148,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                       }}
                       className={`px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors ${
                         serverTier === item.id
-                          ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-cyan-300 shadow-sm'
+                          ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-action shadow-sm'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -1170,7 +1170,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                   type="text"
                   value={hostname}
                   onChange={(e) => setHostname(e.target.value.replace(/[^a-zA-Z0-9-]/g, '').slice(0, 28))}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
 
@@ -1186,7 +1186,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                   type="text"
                   value={domainName}
                   onChange={(e) => setDomainName(e.target.value.replace(/[^a-zA-Z0-9.-]/g, '').slice(0, 42))}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
             </div>
@@ -1199,7 +1199,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ${
                   serverCreated
                     ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 cursor-default'
-                    : 'bg-sky-600 hover:bg-sky-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950'
+                    : 'bg-action-deep hover:bg-teal-800 dark:bg-teal-500 dark:hover:bg-teal-300 text-white dark:text-slate-950'
                 }`}
               >
                 {serverCreated ? <Check className="w-3.5 h-3.5" /> : <Power className="w-3.5 h-3.5" />}
@@ -1228,12 +1228,12 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <KeyRound className="w-4 h-4 text-sky-600 dark:text-cyan-400" />
+                <KeyRound className="w-4 h-4 text-action-deep dark:text-action" />
                 <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
                   2. Accès Admin &amp; Durcissement SSH
                 </h3>
               </div>
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
                 {sshHardened ? 'SSH durci' : 'Par défaut (root exposé)'}
               </span>
             </div>
@@ -1263,7 +1263,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                   sshPubKey
                     ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300'
                     : serverCreated
-                      ? 'border-sky-300 dark:border-cyan-700 bg-sky-50 dark:bg-cyan-950/40 text-sky-800 dark:text-cyan-300 hover:bg-sky-100 dark:hover:bg-cyan-950/70'
+                      ? 'border-teal-300 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-action hover:bg-teal-100 dark:hover:bg-teal-950/70'
                       : 'border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
                 }`}
               >
@@ -1273,7 +1273,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
             </div>
 
             {sshPubKey && (
-              <div className="p-2.5 rounded-lg bg-slate-900 text-emerald-300 font-mono text-[11px] break-all">
+              <div className="p-2.5 rounded-lg bg-slate-900 text-emerald-300 font-mono text-xs break-all">
                 {sshPubKey}
               </div>
             )}
@@ -1302,7 +1302,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 <div className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100">
                   PermitRootLogin no
                 </div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                   {disableRootLogin ? 'Bloque SSH direct en root' : 'Root autorisé (risqué)'}
                 </div>
               </button>
@@ -1320,7 +1320,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 <div className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100">
                   PasswordAuth no
                 </div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                   {disablePasswordAuth ? 'Clé Ed25519 obligatoire' : 'Mot de passe actif'}
                 </div>
               </button>
@@ -1341,14 +1341,14 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 }}
                 className={`p-3 rounded-xl border text-left transition-colors ${
                   fail2banEnabled
-                    ? 'border-sky-400 dark:border-cyan-700 bg-sky-50/70 dark:bg-cyan-950/30'
+                    ? 'border-teal-400 dark:border-teal-700 bg-teal-50/70 dark:bg-teal-950/30'
                     : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
                 } ${!serverCreated ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
                 <div className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100">
                   Fail2ban (SSH)
                 </div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                   {fail2banEnabled ? 'Jail sshd active' : 'Bonus recommandé'}
                 </div>
               </button>
@@ -1359,12 +1359,12 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Globe className="w-4 h-4 text-sky-600 dark:text-cyan-400" />
+                <Globe className="w-4 h-4 text-action-deep dark:text-action" />
                 <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
                   3. Service Applicatif (systemd) &amp; Reverse Proxy Nginx HTTPS
                 </h3>
               </div>
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
                 {httpsReady ? 'HTTPS TLS 1.3 opérationnel' : 'En attente'}
               </span>
             </div>
@@ -1393,7 +1393,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 <div className="text-xs font-bold text-slate-900 dark:text-slate-100">
                   {appRunning ? 'Service cyberapp.service actif' : 'Démarrer cyberapp.service (systemd)'}
                 </div>
-                <div className="text-[11px] font-mono text-slate-600 dark:text-slate-400 mt-0.5">
+                <div className="text-xs font-mono text-slate-600 dark:text-slate-400 mt-0.5">
                   Backend Node.js sur port 3000
                 </div>
               </button>
@@ -1421,7 +1421,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 <div className="text-xs font-bold text-slate-900 dark:text-slate-100">
                   Bind local : {appBindLocalOnly ? '127.0.0.1:3000' : '0.0.0.0:3000 (Risqué)'}
                 </div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                   {appBindLocalOnly ? 'Invisible depuis Internet' : 'Cliquez pour isoler en local'}
                 </div>
               </button>
@@ -1450,7 +1450,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 <div className="text-xs font-bold text-slate-900 dark:text-slate-100">
                   {nginxConfigured ? 'Reverse Proxy Nginx configuré' : 'Configurer le vhost Nginx'}
                 </div>
-                <div className="text-[11px] font-mono text-slate-600 dark:text-slate-400 mt-0.5">
+                <div className="text-xs font-mono text-slate-600 dark:text-slate-400 mt-0.5">
                   proxy_pass http://127.0.0.1:3000
                 </div>
               </button>
@@ -1479,7 +1479,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                   <Lock className="w-3.5 h-3.5" />
                   {tlsEnabled ? 'Certificat HTTPS Let’s Encrypt actif' : 'Activer HTTPS (certbot --nginx)'}
                 </div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                   TLS 1.3 + redirection HTTP → HTTPS
                 </div>
               </button>
@@ -1490,12 +1490,12 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Flame className="w-4 h-4 text-sky-600 dark:text-cyan-400" />
+                <Flame className="w-4 h-4 text-action-deep dark:text-action" />
                 <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
                   4. Pare-feu UFW &amp; Isolation de la Base de Données
                 </h3>
               </div>
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
                 {firewallHardened ? 'Filtrage strict actif' : 'À verrouiller'}
               </span>
             </div>
@@ -1533,7 +1533,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 }}
                 className={`px-3 py-2 rounded-lg text-xs font-mono font-bold border transition-colors ${
                   ufwAllowSsh
-                    ? 'border-sky-400 dark:border-cyan-700 bg-sky-50 dark:bg-cyan-950/40 text-sky-800 dark:text-cyan-300'
+                    ? 'border-teal-400 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-action'
                     : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                 } ${!serverCreated ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
@@ -1549,7 +1549,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 }}
                 className={`px-3 py-2 rounded-lg text-xs font-mono font-bold border transition-colors ${
                   ufwAllowHttp
-                    ? 'border-sky-400 dark:border-cyan-700 bg-sky-50 dark:bg-cyan-950/40 text-sky-800 dark:text-cyan-300'
+                    ? 'border-teal-400 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-action'
                     : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                 } ${!serverCreated ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
@@ -1608,9 +1608,9 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                 onClick={handleToggleUfwEnable}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-colors whitespace-nowrap ${
                   ufwEnabled
-                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                    ? 'bg-emerald-700 hover:bg-emerald-800 text-white'
                     : serverCreated
-                      ? 'bg-slate-900 dark:bg-cyan-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-cyan-400'
+                      ? 'bg-slate-900 dark:bg-teal-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-teal-300'
                       : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
                 }`}
               >
@@ -1629,7 +1629,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
               <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
                 Checklist de Mise en Production
               </h3>
-              <span className="text-xs font-mono font-bold text-sky-700 dark:text-cyan-400 tabular-nums">
+              <span className="text-xs font-mono font-bold text-amber-700 dark:text-reward tabular-nums">
                 {completedCount}/{objectives.length} · +100 XP
               </span>
             </div>
@@ -1639,14 +1639,14 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                   key={obj.id}
                   className={`flex items-start gap-2.5 text-xs p-2.5 rounded-xl border transition-colors ${
                     obj.done
-                      ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/25 text-emerald-900 dark:text-emerald-200'
+                      ? 'border-amber-300 dark:border-reward/40 bg-amber-50 dark:bg-reward/10 text-amber-900 dark:text-reward'
                       : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 text-slate-700 dark:text-slate-300'
                   }`}
                 >
                   {obj.done ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-700 dark:text-reward shrink-0 mt-0.5" />
                   ) : (
-                    <AlertTriangle className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0 mt-0.5" />
+                    <AlertTriangle className="w-4 h-4 text-slate-600 dark:text-slate-400 shrink-0 mt-0.5" />
                   )}
                   <span className="leading-snug">{obj.label}</span>
                 </li>
@@ -1657,7 +1657,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
           {/* Real-Time Generated Configuration Files */}
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-800">
+              <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-800">
                 {(
                   [
                     { id: 'sshd', label: 'sshd_config' },
@@ -1674,7 +1674,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                     }}
                     className={`px-2.5 py-1 rounded-md text-xs font-mono font-semibold transition-colors whitespace-nowrap ${
                       activeFileTab === t.id
-                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-cyan-300 shadow-sm'
+                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-action shadow-sm'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
@@ -1707,7 +1707,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
               </div>
             </div>
 
-            <pre className="p-3.5 rounded-xl bg-slate-950 text-sky-200 font-mono text-[11px] leading-relaxed overflow-x-auto max-h-64">
+            <pre tabIndex={0} className="p-3.5 rounded-xl bg-slate-950 text-teal-200 font-mono text-xs leading-relaxed overflow-x-auto max-h-64">
               {activeFileContent}
             </pre>
           </section>
@@ -1715,11 +1715,11 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
           {/* Live Diagnostic Terminal */}
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100 p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-cyan-400">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-action">
                 <Terminal className="w-4 h-4" />
                 Console de Diagnostic &amp; Audit Temps Réel
               </div>
-              <span className="text-[11px] font-mono text-slate-400">deploy@{hostname}</span>
+              <span className="text-xs font-mono text-slate-400">deploy@{hostname}</span>
             </div>
 
             <div className="flex flex-wrap gap-1.5">
@@ -1737,7 +1737,7 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
                   key={btn.id}
                   type="button"
                   onClick={() => handleRunDiagnostic(btn.id)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-mono font-semibold text-cyan-300 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono font-semibold text-teal-300 transition-colors whitespace-nowrap"
                 >
                   <Play className="w-3 h-3" />
                   {btn.label}
@@ -1745,10 +1745,10 @@ export const ServerConfigLiveLab: React.FC<ServerConfigLiveLabProps> = ({ onComp
               ))}
             </div>
 
-            <div className="rounded-xl bg-black/70 border border-slate-800 p-3 font-mono text-[11px] space-y-1.5 max-h-56 overflow-y-auto">
+            <div className="rounded-xl bg-black/70 border border-slate-800 p-3 font-mono text-xs space-y-1.5 max-h-56 overflow-y-auto" tabIndex={0}>
               {logs.map((entry) => (
                 <div key={entry.id} className="leading-relaxed">
-                  <span className="text-slate-500 mr-2 tabular-nums">[{entry.time}]</span>
+                  <span className="text-slate-400 mr-2 tabular-nums">[{entry.time}]</span>
                   <span
                     className={
                       entry.level === 'ok'

@@ -140,7 +140,7 @@ export const LinuxAdminLab: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <Terminal className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+            <Terminal className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
             Labo Administration Linux Pratique
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -148,7 +148,7 @@ export const LinuxAdminLab: React.FC = () => {
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 w-fit">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 w-fit">
           {[
             { id: 'chmod', label: 'Permissions chmod', icon: KeyRound },
             { id: 'systemd', label: 'systemd & logs', icon: Server },
@@ -184,7 +184,7 @@ export const LinuxAdminLab: React.FC = () => {
               <div className="text-sm font-extrabold text-slate-900 dark:text-white">
                 Calculateur interactif <code className="font-mono">chmod</code>
               </div>
-              <div className="font-mono text-sm font-black text-emerald-600 dark:text-emerald-400 tabular-nums">
+              <div className="font-mono text-sm font-black text-emerald-700 dark:text-emerald-400 tabular-nums">
                 chmod {octal} ({symbolic})
               </div>
             </div>
@@ -201,7 +201,7 @@ export const LinuxAdminLab: React.FC = () => {
                 >
                   <div className="flex items-center justify-between text-xs font-bold text-slate-900 dark:text-white">
                     <span>{grp.title}</span>
-                    <span className="font-mono text-sky-600 dark:text-sky-400">{grp.val}</span>
+                    <span className="font-mono text-action-deep dark:text-action">{grp.val}</span>
                   </div>
                   {(['Lecture (r=4)', 'Écriture (w=2)', 'Exécution (x=1)'] as const).map((lbl, j) => {
                     const idx = grp.offset + j;
@@ -213,7 +213,7 @@ export const LinuxAdminLab: React.FC = () => {
                         onClick={() => toggleBit(idx)}
                         className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                           active
-                            ? 'bg-emerald-600 text-white border-emerald-600'
+                            ? 'bg-emerald-700 text-white border-emerald-700'
                             : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800'
                         }`}
                       >
@@ -228,10 +228,10 @@ export const LinuxAdminLab: React.FC = () => {
 
           <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold uppercase text-sky-700 dark:text-sky-400">
+              <span className="text-xs font-mono font-bold uppercase text-action-deep dark:text-action">
                 Défi {challengeIdx + 1}/{CHMOD_CHALLENGES.length}
               </span>
-              <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 tabular-nums">
+              <span className="text-xs font-mono text-amber-700 dark:text-reward tabular-nums">
                 {solvedChmod.length}/{CHMOD_CHALLENGES.length} réussis
               </span>
             </div>
@@ -242,7 +242,7 @@ export const LinuxAdminLab: React.FC = () => {
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {currentChallenge.desc}
             </p>
-            <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-mono text-slate-600 dark:text-slate-400">
               Indice : {currentChallenge.hint}
             </p>
 
@@ -250,7 +250,7 @@ export const LinuxAdminLab: React.FC = () => {
               <button
                 type="button"
                 onClick={checkChmod}
-                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+                className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold"
               >
                 Appliquer chmod {octal}
               </button>
@@ -267,7 +267,7 @@ export const LinuxAdminLab: React.FC = () => {
             </div>
 
             {solvedChmod.includes(currentChallenge.id) && (
-              <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-reward">
                 <CheckCircle2 className="w-4 h-4" />
                 Permission exacte validée !
               </div>
@@ -286,8 +286,8 @@ export const LinuxAdminLab: React.FC = () => {
               <span
                 className={`text-xs font-mono font-bold uppercase ${
                   nginxStatus === 'active'
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-rose-600 dark:text-rose-400'
+                    ? 'text-emerald-700 dark:text-emerald-400'
+                    : 'text-rose-700 dark:text-rose-400'
                 }`}
               >
                 {nginxStatus === 'active' ? 'active (running)' : 'failed (exit-code)'}
@@ -302,22 +302,22 @@ export const LinuxAdminLab: React.FC = () => {
               <button
                 type="button"
                 onClick={() => runSystemdCmd('fix')}
-                className="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-sky-500 text-xs font-mono font-bold text-slate-800 dark:text-slate-200"
+                className="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-teal-500 text-xs font-mono font-bold text-slate-800 dark:text-slate-200"
               >
                 1. Corriger nginx.conf:42 &amp; tester (sudo nginx -t)
               </button>
               <button
                 type="button"
                 onClick={() => runSystemdCmd('restart')}
-                className="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-sky-500 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2"
+                className="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-teal-500 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2"
               >
-                <RefreshCw className="w-3.5 h-3.5 text-sky-500" />
+                <RefreshCw className="w-3.5 h-3.5 text-teal-500" />
                 2. sudo systemctl restart nginx
               </button>
               <button
                 type="button"
                 onClick={() => runSystemdCmd('enable')}
-                className="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-sky-500 text-xs font-mono font-bold text-slate-800 dark:text-slate-200"
+                className="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-teal-500 text-xs font-mono font-bold text-slate-800 dark:text-slate-200"
               >
                 3. sudo systemctl enable nginx (auto au boot)
               </button>
@@ -331,8 +331,8 @@ export const LinuxAdminLab: React.FC = () => {
             )}
           </div>
 
-          <div className="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 space-y-2 max-h-72 overflow-y-auto">
-            <div className="text-sky-400 font-bold">$ sudo journalctl -u nginx -n 10 --no-pager</div>
+          <div className="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 space-y-2 max-h-72 overflow-y-auto" tabIndex={0}>
+            <div className="text-action font-bold">$ sudo journalctl -u nginx -n 10 --no-pager</div>
             {sysLogs.map((line, i) => (
               <div
                 key={i}
@@ -362,7 +362,7 @@ export const LinuxAdminLab: React.FC = () => {
               { label: 'Jour sem. (0-6)', val: cronDow, set: setCronDow, opts: ['*', '0', '1-5'] },
             ].map((field) => (
               <div key={field.label} className="space-y-1.5">
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400">
                   {field.label}
                 </label>
                 <select

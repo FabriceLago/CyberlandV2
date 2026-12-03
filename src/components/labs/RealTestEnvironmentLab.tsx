@@ -694,7 +694,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-sky-700 dark:text-cyan-400">
+            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-action-deep dark:text-action">
               <Server className="w-4 h-4 shrink-0" />
               <span>EXÉCUTION SERVEUR RÉELLE · BACKEND EXPRESS (/api/testbed/*)</span>
             </div>
@@ -710,13 +710,13 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
 
           <div className="flex items-center gap-3 shrink-0">
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-4 py-2.5 text-right">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 Tests réels validés
               </div>
-              <div className="font-mono text-lg font-bold tabular-nums text-slate-900 dark:text-cyan-300">
+              <div className="font-mono text-lg font-bold tabular-nums text-slate-900 dark:text-action">
                 {Math.min(completedProbes.length, 3)} / 3
                 {xpAwarded && (
-                  <span className="ml-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="ml-2 text-xs font-semibold text-amber-700 dark:text-reward">
                     +120 XP
                   </span>
                 )}
@@ -747,8 +747,8 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                 }}
                 className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 border ${
                   active
-                    ? 'bg-sky-700 text-white border-sky-700 dark:bg-cyan-400 dark:text-slate-950 dark:border-cyan-400'
-                    : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-cyan-500/60'
+                    ? 'bg-action-deep text-white border-action-deep dark:bg-action dark:text-slate-950 dark:border-action'
+                    : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-500/60'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -777,7 +777,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                   value={domainInput}
                   onChange={(e) => setDomainInput(e.target.value)}
                   placeholder="ex. cloudflare.com"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 font-mono text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 font-mono text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -785,7 +785,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                   type="button"
                   disabled={dnsLoading}
                   onClick={() => void runDnsLookup()}
-                  className="inline-flex items-center gap-2 rounded-xl bg-sky-700 hover:bg-sky-800 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 px-4 py-2.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-300 text-white dark:text-slate-950 px-4 py-2.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
                 >
                   <Globe className="w-4 h-4 shrink-0" />
                   <span>{dnsLoading ? 'Résolution…' : 'Interroger DNS réel'}</span>
@@ -803,7 +803,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-slate-500 dark:text-slate-400">Exemples rapides :</span>
+              <span className="text-slate-600 dark:text-slate-400">Exemples rapides :</span>
               {DOMAIN_PRESETS.map((preset) => (
                 <button
                   key={preset}
@@ -812,7 +812,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                     playClick();
                     setDomainInput(preset);
                   }}
-                  className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-300 hover:border-sky-400 whitespace-nowrap shrink-0"
+                  className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-300 hover:border-teal-400 whitespace-nowrap shrink-0"
                 >
                   {preset}
                 </button>
@@ -835,7 +835,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
             <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                  <Globe className="w-4 h-4 text-sky-600 dark:text-cyan-400 shrink-0" />
+                  <Globe className="w-4 h-4 text-action-deep dark:text-action shrink-0" />
                   <span>Enregistrements DNS (A, AAAA, MX, SPF, DMARC)</span>
                 </h3>
                 {dnsResult && (
@@ -853,7 +853,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
               )}
 
               {!dnsResult && !dnsError && (
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-600 dark:text-slate-400">
                   Lancez une requête pour interroger les enregistrements réels via le résolveur DNS du serveur.
                 </p>
               )}
@@ -862,7 +862,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                 <div className="space-y-3 text-xs font-mono">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
-                      <div className="text-[11px] uppercase text-slate-500 mb-1">IPv4 (A)</div>
+                      <div className="text-xs uppercase text-slate-600 dark:text-slate-400 mb-1">IPv4 (A)</div>
                       {dnsResult.records.a.length > 0 ? (
                         <ul className="space-y-1 text-slate-800 dark:text-slate-200">
                           {dnsResult.records.a.map((ip) => (
@@ -874,7 +874,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                       )}
                     </div>
                     <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
-                      <div className="text-[11px] uppercase text-slate-500 mb-1">IPv6 (AAAA)</div>
+                      <div className="text-xs uppercase text-slate-600 dark:text-slate-400 mb-1">IPv6 (AAAA)</div>
                       {dnsResult.records.aaaa.length > 0 ? (
                         <ul className="space-y-1 text-slate-800 dark:text-slate-200 break-all">
                           {dnsResult.records.aaaa.slice(0, 4).map((ip) => (
@@ -888,7 +888,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                   </div>
 
                   <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
-                    <div className="text-[11px] uppercase text-slate-500 mb-1">Serveurs Mail (MX)</div>
+                    <div className="text-xs uppercase text-slate-600 dark:text-slate-400 mb-1">Serveurs Mail (MX)</div>
                     {dnsResult.records.mx.length > 0 ? (
                       <ul className="space-y-1 text-slate-800 dark:text-slate-200">
                         {dnsResult.records.mx.map((mx) => (
@@ -902,13 +902,13 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
 
                   <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 space-y-2">
                     <div>
-                      <div className="text-[11px] uppercase text-slate-500">SPF</div>
+                      <div className="text-xs uppercase text-slate-600 dark:text-slate-400">SPF</div>
                       <div className="text-slate-800 dark:text-slate-200 break-all">
                         {dnsResult.records.spf[0] || 'Non détecté'}
                       </div>
                     </div>
                     <div className="border-t border-slate-200 dark:border-slate-800 pt-2">
-                      <div className="text-[11px] uppercase text-slate-500">DMARC (_dmarc.{dnsResult.domain})</div>
+                      <div className="text-xs uppercase text-slate-600 dark:text-slate-400">DMARC (_dmarc.{dnsResult.domain})</div>
                       <div className="text-slate-800 dark:text-slate-200 break-all">
                         {dnsResult.records.dmarc[0] || 'Non détecté'}
                       </div>
@@ -922,7 +922,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
             <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                  <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <Lock className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   <span>Poignée de main TLS &amp; Certificat X.509 (Port 443)</span>
                 </h3>
                 {tlsResult && (
@@ -940,7 +940,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
               )}
 
               {!tlsResult && !tlsError && (
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-600 dark:text-slate-400">
                   Cliquez sur « Inspecter TLS X.509 » pour ouvrir une vraie session TLS 1.2/1.3 depuis le serveur et lire
                   le certificat présenté.
                 </p>
@@ -949,13 +949,13 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
               {tlsResult && (
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
                   <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
-                    <dt className="text-[11px] uppercase text-slate-500">Protocole &amp; Suite</dt>
+                    <dt className="text-xs uppercase text-slate-600 dark:text-slate-400">Protocole &amp; Suite</dt>
                     <dd className="mt-1 text-slate-900 dark:text-slate-100 break-all">
                       {tlsResult.tls.protocol} · {tlsResult.tls.cipher}
                     </dd>
                   </div>
                   <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
-                    <dt className="text-[11px] uppercase text-slate-500">Chaîne de confiance</dt>
+                    <dt className="text-xs uppercase text-slate-600 dark:text-slate-400">Chaîne de confiance</dt>
                     <dd
                       className={`mt-1 font-semibold ${
                         tlsResult.tls.authorized
@@ -969,23 +969,23 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                     </dd>
                   </div>
                   <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
-                    <dt className="text-[11px] uppercase text-slate-500">Sujet (CN) &amp; IP</dt>
+                    <dt className="text-xs uppercase text-slate-600 dark:text-slate-400">Sujet (CN) &amp; IP</dt>
                     <dd className="mt-1 text-slate-900 dark:text-slate-100 break-all">
                       {tlsResult.tls.subjectCN} ({tlsResult.tls.resolvedIp})
                     </dd>
                   </div>
                   <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
-                    <dt className="text-[11px] uppercase text-slate-500">Autorité (CA)</dt>
+                    <dt className="text-xs uppercase text-slate-600 dark:text-slate-400">Autorité (CA)</dt>
                     <dd className="mt-1 text-slate-900 dark:text-slate-100 break-all">
                       {tlsResult.tls.issuerO} ({tlsResult.tls.issuerCN})
                     </dd>
                   </div>
                   <div className="sm:col-span-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 space-y-1">
-                    <dt className="text-[11px] uppercase text-slate-500">Validité &amp; Empreinte SHA-256</dt>
+                    <dt className="text-xs uppercase text-slate-600 dark:text-slate-400">Validité &amp; Empreinte SHA-256</dt>
                     <dd className="text-slate-800 dark:text-slate-200">
                       Du {tlsResult.tls.validFrom} au {tlsResult.tls.validTo}
                     </dd>
-                    <dd className="text-[11px] text-slate-500 dark:text-slate-400 break-all">
+                    <dd className="text-xs text-slate-600 dark:text-slate-400 break-all">
                       {tlsResult.tls.fingerprint256}
                     </dd>
                   </div>
@@ -1002,7 +1002,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
           {/* Column 1: Server Crypto & Lab JWT */}
           <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
             <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <KeyRound className="w-4 h-4 text-sky-600 dark:text-cyan-400 shrink-0" />
+              <KeyRound className="w-4 h-4 text-action-deep dark:text-action shrink-0" />
               <span>1. Identité JWT HS256 &amp; Crypto Serveur (Node.js)</span>
             </h3>
 
@@ -1019,7 +1019,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
               <button
                 type="button"
                 onClick={() => void issueLabJwt()}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 px-3.5 py-2 text-xs font-bold whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-300 text-white dark:text-slate-950 px-3.5 py-2 text-xs font-bold whitespace-nowrap shrink-0"
               >
                 <KeyRound className="w-3.5 h-3.5 shrink-0" />
                 <span>Émettre un JWT labo</span>
@@ -1043,8 +1043,8 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
             </div>
 
             {labJwt && (
-              <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 font-mono text-[11px] text-slate-700 dark:text-slate-300 break-all">
-                <div className="text-[10px] uppercase text-slate-500 mb-1">
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 font-mono text-xs text-slate-700 dark:text-slate-300 break-all">
+                <div className="text-xs uppercase text-slate-600 dark:text-slate-400 mb-1">
                   Jeton Bearer actif (en mémoire vive uniquement, clé isolée du compte utilisateur)
                 </div>
                 {labJwt}
@@ -1080,7 +1080,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                 </button>
               </div>
               {shaDigest && (
-                <div className="rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5 font-mono text-[11px] text-slate-700 dark:text-cyan-300 break-all">
+                <div className="rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5 font-mono text-xs text-slate-700 dark:text-action break-all">
                   {shaDigest}
                 </div>
               )}
@@ -1092,7 +1092,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
             <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   <span>2. Test API réel : Contrôle d’appartenance (IDOR / BOLA)</span>
                 </h3>
                 <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-100 dark:bg-slate-950 text-xs">
@@ -1104,7 +1104,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                     }}
                     className={`px-2.5 py-1 rounded-md font-semibold whitespace-nowrap ${
                       defenseMode === 'hardened'
-                        ? 'bg-emerald-600 text-white'
+                        ? 'bg-emerald-700 text-white'
                         : 'text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -1141,7 +1141,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                     type="button"
                     disabled={recordLoading}
                     onClick={() => void fetchLabRecord(id)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-sky-500 px-3 py-2 font-mono text-xs font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-teal-500 px-3 py-2 font-mono text-xs font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap shrink-0"
                   >
                     <Play className="w-3 h-3 shrink-0" />
                     <span>GET /records/{id}</span>
@@ -1160,7 +1160,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                   </div>
                   {recordResult.message && <p className="font-sans text-xs">{recordResult.message}</p>}
                   {recordResult.record && (
-                    <pre className="rounded-lg bg-slate-950/90 text-slate-100 p-2.5 text-[11px] overflow-x-auto">
+                    <pre tabIndex={0} className="rounded-lg bg-slate-950/90 text-slate-100 p-2.5 text-xs overflow-x-auto">
                       {JSON.stringify(recordResult.record, null, 2)}
                     </pre>
                   )}
@@ -1196,7 +1196,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                   {burstHits.map((hit) => (
                     <div
                       key={hit.index}
-                      className={`rounded-lg border px-3 py-2 font-mono text-[11px] flex items-center justify-between gap-2 ${statusTone(
+                      className={`rounded-lg border px-3 py-2 font-mono text-xs flex items-center justify-between gap-2 ${statusTone(
                         hit.httpStatus
                       )}`}
                     >
@@ -1220,7 +1220,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
           <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                <Radar className="w-4 h-4 text-sky-600 dark:text-cyan-400 shrink-0" />
+                <Radar className="w-4 h-4 text-action-deep dark:text-action shrink-0" />
                 <span>Forger une requête HTTP vers la sonde serveur</span>
               </h3>
               <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-100 dark:bg-slate-950 text-xs">
@@ -1257,7 +1257,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                   key={preset.id}
                   type="button"
                   onClick={() => applyWafPreset(preset)}
-                  className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-sky-400 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0"
+                  className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-teal-400 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0"
                 >
                   {preset.label}
                 </button>
@@ -1286,7 +1286,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="block text-[11px] font-mono uppercase text-slate-500">User-Agent</label>
+                <label className="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400">User-Agent</label>
                 <input
                   type="text"
                   value={wafUa}
@@ -1296,7 +1296,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="block text-[11px] font-mono uppercase text-slate-500">Corps / Payload HTTP</label>
+                <label className="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400">Corps / Payload HTTP</label>
                 <textarea
                   rows={3}
                   value={wafPayload}
@@ -1309,7 +1309,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                 type="button"
                 disabled={wafLoading}
                 onClick={() => void runWafProbe()}
-                className="inline-flex items-center gap-2 rounded-xl bg-sky-700 hover:bg-sky-800 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 px-4 py-2.5 text-xs font-bold whitespace-nowrap shrink-0 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-300 text-white dark:text-slate-950 px-4 py-2.5 text-xs font-bold whitespace-nowrap shrink-0 disabled:opacity-60"
               >
                 <Play className="w-3.5 h-3.5 shrink-0" />
                 <span>{wafLoading ? 'Inspection serveur…' : 'Envoyer vers POST /api/testbed/waf-probe'}</span>
@@ -1320,7 +1320,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
           <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <Terminal className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                 <span>Verdict serveur &amp; sortie EVE JSON</span>
               </h3>
               {wafResult && (
@@ -1331,7 +1331,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
             </div>
 
             {!wafResult ? (
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 Envoyez une requête ci-contre pour observer l’inspection des signatures SID 1000042–1000045 en temps réel
                 et récupérer l’événement <code className="font-mono">eve.json</code> généré par le serveur.
               </p>
@@ -1358,7 +1358,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                   </div>
                 )}
 
-                <pre className="rounded-xl bg-slate-950 text-cyan-200 p-3.5 font-mono text-[11px] overflow-x-auto max-h-80">
+                <pre tabIndex={0} className="rounded-xl bg-slate-950 text-teal-200 p-3.5 font-mono text-xs overflow-x-auto max-h-80">
                   {JSON.stringify(wafResult.eveRecord, null, 2)}
                 </pre>
               </div>
@@ -1422,7 +1422,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
           </div>
 
           {filteredEvents.length === 0 ? (
-            <p className="text-xs text-slate-500 dark:text-slate-400 py-6 text-center">
+            <p className="text-xs text-slate-600 dark:text-slate-400 py-6 text-center">
               Aucun événement serveur enregistré pour l’instant. Lancez un test DNS, TLS, API ou WAF dans les onglets
               précédents pour alimenter ce journal en direct.
             </p>
@@ -1430,7 +1430,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase text-slate-500">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-mono uppercase text-slate-600 dark:text-slate-400">
                     <th className="py-2 pr-3">Heure (UTC)</th>
                     <th className="py-2 pr-3">Module</th>
                     <th className="py-2 pr-3">HTTP</th>
@@ -1442,7 +1442,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 font-mono">
                   {filteredEvents.map((ev) => (
                     <tr key={ev.id} className="hover:bg-slate-50 dark:hover:bg-slate-950/60">
-                      <td className="py-2.5 pr-3 whitespace-nowrap text-slate-500 tabular-nums">
+                      <td className="py-2.5 pr-3 whitespace-nowrap text-slate-600 dark:text-slate-400 tabular-nums">
                         {ev.timestamp.slice(11, 19)}
                       </td>
                       <td className="py-2.5 pr-3 whitespace-nowrap font-semibold text-slate-800 dark:text-slate-200">
@@ -1452,7 +1452,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                       <td className={`py-2.5 pr-3 whitespace-nowrap font-bold ${verdictTone(ev.verdict)}`}>
                         {ev.verdict}
                       </td>
-                      <td className="py-2.5 pr-3 whitespace-nowrap tabular-nums text-slate-500">
+                      <td className="py-2.5 pr-3 whitespace-nowrap tabular-nums text-slate-600 dark:text-slate-400">
                         {ev.latencyMs} ms
                       </td>
                       <td className="py-2.5 font-sans text-slate-700 dark:text-slate-300">{ev.summary}</td>
@@ -1470,13 +1470,13 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
         <div className="space-y-5">
           <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
             <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <Container className="w-4 h-4 text-sky-600 dark:text-cyan-400 shrink-0" />
+              <Container className="w-4 h-4 text-action-deep dark:text-action shrink-0" />
               <span>Déployer un banc d’essai conteneurisé réel sur votre poste (100 % isolé)</span>
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400">
               Pour aller plus loin avec de vrais paquets réseau, OWASP Juice Shop, Nginx et une sonde Suricata 7 complète
               en local, téléchargez ces deux fichiers dans un même dossier puis exécutez{' '}
-              <code className="font-mono text-slate-900 dark:text-cyan-300">docker compose up -d</code>. Le proxy est lié
+              <code className="font-mono text-slate-900 dark:text-action">docker compose up -d</code>. Le proxy est lié
               exclusivement à <code className="font-mono">127.0.0.1:8080</code> (non exposé sur le réseau externe).
             </p>
             <div className="flex flex-wrap gap-2">
@@ -1486,7 +1486,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                   playClick();
                   triggerDownload('docker-compose.yml', DOCKER_COMPOSE_YAML, 'text/yaml;charset=utf-8');
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 px-3.5 py-2 text-xs font-bold whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-300 text-white dark:text-slate-950 px-3.5 py-2 text-xs font-bold whitespace-nowrap shrink-0"
               >
                 <Download className="w-3.5 h-3.5 shrink-0" />
                 <span>Télécharger docker-compose.yml</span>
@@ -1520,7 +1520,7 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                   <span>{copiedFile === 'compose' ? 'Copié' : 'Copier'}</span>
                 </button>
               </div>
-              <pre className="rounded-xl bg-slate-950 text-slate-100 p-3.5 font-mono text-[11px] overflow-x-auto max-h-96">
+              <pre tabIndex={0} className="rounded-xl bg-slate-950 text-slate-100 p-3.5 font-mono text-xs overflow-x-auto max-h-96">
                 {DOCKER_COMPOSE_YAML}
               </pre>
             </div>
@@ -1539,11 +1539,11 @@ export const RealTestEnvironmentLab: React.FC<RealTestEnvironmentLabProps> = ({
                   <span>{copiedFile === 'rules' ? 'Copié' : 'Copier'}</span>
                 </button>
               </div>
-              <pre className="rounded-xl bg-slate-950 text-emerald-200 p-3.5 font-mono text-[11px] overflow-x-auto max-h-96">
+              <pre tabIndex={0} className="rounded-xl bg-slate-950 text-emerald-200 p-3.5 font-mono text-xs overflow-x-auto max-h-96">
                 {SURICATA_LOCAL_RULES}
               </pre>
-              <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 font-mono text-[11px] text-slate-700 dark:text-slate-300 space-y-1">
-                <div className="text-slate-500"># Démarrage &amp; lecture en direct de eve.json :</div>
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 font-mono text-xs text-slate-700 dark:text-slate-300 space-y-1">
+                <div className="text-slate-600 dark:text-slate-400"># Démarrage &amp; lecture en direct de eve.json :</div>
                 <div>mkdir -p logs &amp;&amp; docker compose up -d</div>
                 <div>tail -f logs/eve.json | jq &apos;select(.event_type==&quot;alert&quot;)&apos;</div>
               </div>

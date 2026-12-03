@@ -187,7 +187,7 @@ export const JwtTlsAuditorLab: React.FC<JwtTlsAuditorLabProps> = ({ onCompleteAu
     <div className="space-y-6">
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-semibold text-sky-700 dark:text-sky-400">
+          <p className="text-xs font-semibold text-action-deep dark:text-action">
             Cryptographie Appliquée · JWS/JWT · Chaîne X.509 &amp; TLS 1.3
           </p>
           <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
@@ -242,7 +242,7 @@ export const JwtTlsAuditorLab: React.FC<JwtTlsAuditorLabProps> = ({ onCompleteAu
                 }}
                 className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition-colors ${
                   idx === jwtIndex
-                    ? 'bg-sky-700 text-white border-sky-700'
+                    ? 'bg-action-deep text-white border-action-deep'
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
@@ -258,14 +258,14 @@ export const JwtTlsAuditorLab: React.FC<JwtTlsAuditorLabProps> = ({ onCompleteAu
 
               <div className="p-3 rounded-xl bg-rose-950/40 border border-rose-900/60">
                 <div className="text-rose-400 font-bold mb-1">1. HEADER (Algorithme &amp; Type)</div>
-                <pre className="text-rose-200 overflow-x-auto">
+                <pre tabIndex={0} className="text-rose-200 overflow-x-auto">
                   {JSON.stringify(activeJwt.header, null, 2)}
                 </pre>
               </div>
 
               <div className="p-3 rounded-xl bg-indigo-950/40 border border-indigo-900/60">
                 <div className="text-indigo-300 font-bold mb-1">2. PAYLOAD (Claims lisibles en Base64URL)</div>
-                <pre className="text-indigo-100 overflow-x-auto">
+                <pre tabIndex={0} className="text-indigo-100 overflow-x-auto">
                   {JSON.stringify(activeJwt.payload, null, 2)}
                 </pre>
               </div>
@@ -278,7 +278,7 @@ export const JwtTlsAuditorLab: React.FC<JwtTlsAuditorLabProps> = ({ onCompleteAu
 
             {/* Audit Question */}
             <div className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
                 {activeJwt.status === 'vulnerable' ? (
                   <ShieldAlert className="w-4 h-4 text-rose-500" />
                 ) : (
@@ -307,8 +307,8 @@ export const JwtTlsAuditorLab: React.FC<JwtTlsAuditorLabProps> = ({ onCompleteAu
                             ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold'
                             : chosen
                               ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-900 dark:text-rose-200'
-                              : 'bg-slate-50 dark:bg-slate-950/50 border-slate-200 dark:border-slate-800 text-slate-500'
-                          : 'bg-slate-50 dark:bg-slate-950/50 border-slate-200 dark:border-slate-800 hover:border-sky-400 text-slate-800 dark:text-slate-200'
+                              : 'bg-slate-50 dark:bg-slate-950/50 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                          : 'bg-slate-50 dark:bg-slate-950/50 border-slate-200 dark:border-slate-800 hover:border-teal-400 text-slate-800 dark:text-slate-200'
                       }`}
                     >
                       {opt}
@@ -338,30 +338,30 @@ export const JwtTlsAuditorLab: React.FC<JwtTlsAuditorLabProps> = ({ onCompleteAu
                 className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-sky-700 dark:text-sky-400">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-action-deep dark:text-action">
                     <Lock className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">{cert.domainRequested}</span>
                   </div>
 
                   <dl className="space-y-1.5 text-xs bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 font-mono">
                     <div>
-                      <dt className="text-slate-500">Subject CN :</dt>
+                      <dt className="text-slate-600 dark:text-slate-400">Subject CN :</dt>
                       <dd className="text-slate-900 dark:text-slate-100 font-semibold">{cert.subjectCn}</dd>
                     </div>
                     <div>
-                      <dt className="text-slate-500">SAN :</dt>
+                      <dt className="text-slate-600 dark:text-slate-400">SAN :</dt>
                       <dd className="text-slate-800 dark:text-slate-200">{cert.sanList.join(', ')}</dd>
                     </div>
                     <div>
-                      <dt className="text-slate-500">Émetteur (Issuer) :</dt>
+                      <dt className="text-slate-600 dark:text-slate-400">Émetteur (Issuer) :</dt>
                       <dd className="text-slate-800 dark:text-slate-200">{cert.issuer}</dd>
                     </div>
                     <div>
-                      <dt className="text-slate-500">Expire le :</dt>
+                      <dt className="text-slate-600 dark:text-slate-400">Expire le :</dt>
                       <dd className="text-slate-800 dark:text-slate-200 tabular-nums">{cert.validUntil}</dd>
                     </div>
                     <div>
-                      <dt className="text-slate-500">Algorithme :</dt>
+                      <dt className="text-slate-600 dark:text-slate-400">Algorithme :</dt>
                       <dd className="text-slate-800 dark:text-slate-200">{cert.signatureAlg}</dd>
                     </div>
                   </dl>
@@ -374,7 +374,7 @@ export const JwtTlsAuditorLab: React.FC<JwtTlsAuditorLabProps> = ({ onCompleteAu
                       onClick={() => handleJudgeTls(cert, 'valid')}
                       className={`px-3 py-2 rounded-lg border text-xs font-bold transition-colors ${
                         verdictChoice === 'valid'
-                          ? 'bg-emerald-600 border-emerald-600 text-white'
+                          ? 'bg-emerald-700 border-emerald-700 text-white'
                           : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-400'
                       }`}
                     >

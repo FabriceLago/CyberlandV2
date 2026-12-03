@@ -107,7 +107,7 @@ export const BackupPraLab: React.FC = () => {
     <div className="space-y-6">
       <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
         <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-          <DatabaseBackup className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+          <DatabaseBackup className="w-6 h-6 text-teal-700 dark:text-teal-400" />
           Labo Sauvegarde &amp; Plan de Reprise d’Activité (PRA · RPO / RTO)
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -118,37 +118,37 @@ export const BackupPraLab: React.FC = () => {
       {/* Live RPO / RTO KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-4">
-          <div className="text-xs font-semibold text-slate-500">RPO (Perte max de données)</div>
+          <div className="text-xs font-semibold text-slate-600 dark:text-slate-400">RPO (Perte max de données)</div>
           <div className="text-2xl font-black text-slate-900 dark:text-white mt-1 tabular-nums">
             {rpoHours} h
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">
+          <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
             Dépend de la fréquence des snapshots
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-4">
-          <div className="text-xs font-semibold text-slate-500">RTO (Temps de reprise · 500 Go)</div>
-          <div className="text-2xl font-black text-sky-700 dark:text-sky-400 mt-1 tabular-nums">
+          <div className="text-xs font-semibold text-slate-600 dark:text-slate-400">RTO (Temps de reprise · 500 Go)</div>
+          <div className="text-2xl font-black text-action-deep dark:text-action mt-1 tabular-nums">
             {rtoMinutes} min
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">
+          <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
             Débit {bandwidthGbps} Gbit/s + procédure {restoreTested ? 'testée' : 'non testée'}
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-4">
-          <div className="text-xs font-semibold text-slate-500">Conformité 3-2-1-1-0</div>
+          <div className="text-xs font-semibold text-slate-600 dark:text-slate-400">Conformité 3-2-1-1-0</div>
           <div
             className={`text-2xl font-black mt-1 tabular-nums ${
               rule321Score === 4
-                ? 'text-emerald-600 dark:text-emerald-400'
-                : 'text-amber-600 dark:text-amber-400'
+                ? 'text-emerald-700 dark:text-emerald-400'
+                : 'text-amber-700 dark:text-amber-400'
             }`}
           >
             {rule321Score}/4 piliers
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">
+          <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
             {rule321Score === 4 ? 'Architecture résiliente validée' : 'Activez hors-site + immuable + test'}
           </div>
         </div>
@@ -167,6 +167,7 @@ export const BackupPraLab: React.FC = () => {
                 Fréquence des backups (impacte RPO)
               </label>
               <select
+                aria-label="Fréquence des backups (impacte RPO)"
                 value={frequencyHours}
                 onChange={(e) => {
                   playClick();
@@ -185,6 +186,7 @@ export const BackupPraLab: React.FC = () => {
                 Lien réseau de restauration (impacte RTO)
               </label>
               <select
+                aria-label="Lien réseau de restauration (impacte RTO)"
                 value={bandwidthGbps}
                 onChange={(e) => {
                   playClick();
@@ -259,7 +261,7 @@ export const BackupPraLab: React.FC = () => {
             >
               <div>
                 <div className="text-xs font-bold text-white">Crash Disque RAID Serveur</div>
-                <div className="text-[11px] text-slate-400">Panne matérielle sur la machine principale</div>
+                <div className="text-xs text-slate-400">Panne matérielle sur la machine principale</div>
               </div>
               <HardDrive className="w-4 h-4 text-amber-400 shrink-0" />
             </button>
@@ -271,7 +273,7 @@ export const BackupPraLab: React.FC = () => {
             >
               <div>
                 <div className="text-xs font-bold text-white">Attaque Ransomware Destructrice</div>
-                <div className="text-[11px] text-slate-400">Tente de chiffrer serveur + sauvegardes montées</div>
+                <div className="text-xs text-slate-400">Tente de chiffrer serveur + sauvegardes montées</div>
               </div>
               <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
             </button>
@@ -283,7 +285,7 @@ export const BackupPraLab: React.FC = () => {
             >
               <div>
                 <div className="text-xs font-bold text-white">Incendie Datacenter Principal</div>
-                <div className="text-[11px] text-slate-400">Perte totale de la salle serveur locale</div>
+                <div className="text-xs text-slate-400">Perte totale de la salle serveur locale</div>
               </div>
               <Flame className="w-4 h-4 text-orange-400 shrink-0" />
             </button>

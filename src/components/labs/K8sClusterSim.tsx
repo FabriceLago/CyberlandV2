@@ -364,7 +364,7 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-white/[0.08]">
         <div className="space-y-1.5">
-          <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-mono text-slate-600 dark:text-slate-400">
             Cloud-Native &amp; DevSecOps · Kubernetes CKA/CKS · {completedCount}/{objectives.length} objectifs validés
           </div>
           <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
@@ -400,10 +400,10 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
               className="rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 space-y-3"
             >
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-white/[0.06]">
-                <span className="font-mono text-xs font-bold text-[#0369A1] dark:text-sky-400">
+                <span className="font-mono text-xs font-bold text-action-deep dark:text-action">
                   ns/{ns}
                 </span>
-                <span className="font-mono text-[11px] text-slate-500">
+                <span className="font-mono text-xs text-slate-600 dark:text-slate-400">
                   {cluster.defaultDenyIngress ? 'NetPol: Zero Trust' : 'NetPol: Flat (Ouvert)'}
                 </span>
               </div>
@@ -416,14 +416,14 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-slate-900 dark:text-white">
-                        <Container className="w-3.5 h-3.5 text-[#0284C7]" />
+                        <Container className="w-3.5 h-3.5 text-action-deep" />
                         {dep.name}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+                      <span className="font-mono text-xs text-slate-600 dark:text-slate-400 tabular-nums">
                         {dep.replicas} pod{dep.replicas > 1 ? 's' : ''} · :{dep.port}
                       </span>
                     </div>
-                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    <div className="text-xs font-mono text-slate-600 dark:text-slate-400">
                       {dep.runAsNonRoot ? 'non-root ✓' : 'ROOT ⚠'} ·{' '}
                       {dep.readOnlyFs ? 'RO-FS ✓' : 'RW-FS'}
                     </div>
@@ -442,7 +442,7 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
           <div className="rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-[#070D19] text-slate-100 overflow-hidden">
             <div className="px-4 py-2.5 border-b border-white/10 flex items-center justify-between text-xs font-mono text-slate-400">
               <span className="inline-flex items-center gap-2">
-                <Terminal className="w-3.5 h-3.5 text-sky-400" />
+                <Terminal className="w-3.5 h-3.5 text-action" />
                 kubectl · prod-eu-west
               </span>
               <span>YAML &amp; CLI temps réel</span>
@@ -472,7 +472,7 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
               }}
               className="px-4 py-3 border-t border-white/10 flex items-center gap-2 bg-[#0A1324]"
             >
-              <span className="font-mono text-xs text-sky-400 shrink-0">$</span>
+              <span className="font-mono text-xs text-action shrink-0">$</span>
               <input
                 type="text"
                 value={cmdInput}
@@ -483,7 +483,7 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-action-deep hover:bg-teal-800"
               >
                 <Play className="w-3 h-3" />
                 Lancer
@@ -497,7 +497,7 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
                 key={c}
                 type="button"
                 onClick={() => runKubectl(c)}
-                className="px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-500/15 hover:text-[#0369A1] dark:hover:text-sky-300"
+                className="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-teal-500/15 hover:text-action-deep dark:hover:text-action"
               >
                 {c}
               </button>
@@ -526,10 +526,10 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
                       {probe.label}
                     </span>
                     <span
-                      className={`font-mono text-[11px] font-bold shrink-0 inline-flex items-center gap-1 ${
+                      className={`font-mono text-xs font-bold shrink-0 inline-flex items-center gap-1 ${
                         ok
-                          ? 'text-emerald-600 dark:text-emerald-400'
-                          : 'text-rose-600 dark:text-rose-400'
+                          ? 'text-emerald-700 dark:text-emerald-400'
+                          : 'text-rose-700 dark:text-rose-400'
                       }`}
                     >
                       {ok ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
@@ -540,7 +540,7 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
               })}
             </div>
             {lastProbeMsg && (
-              <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-white/[0.05] font-mono text-[11px] text-slate-700 dark:text-slate-200">
+              <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-white/[0.05] font-mono text-xs text-slate-700 dark:text-slate-200">
                 {lastProbeMsg}
               </div>
             )}
@@ -551,7 +551,7 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Objectifs Durcissement CKS
               </h3>
-              <span className="font-mono text-xs font-semibold text-[#0369A1] dark:text-sky-400 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-amber-700 dark:text-reward tabular-nums">
                 {completedCount}/{objectives.length}
               </span>
             </div>
@@ -559,14 +559,14 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
               {objectives.map((obj) => (
                 <div key={obj.id} className="flex items-start gap-2 text-xs">
                   {obj.done ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-700 dark:text-reward shrink-0 mt-0.5" />
                   ) : (
                     <Circle className="w-4 h-4 text-slate-300 dark:text-slate-600 shrink-0 mt-0.5" />
                   )}
                   <span
                     className={
                       obj.done
-                        ? 'text-emerald-700 dark:text-emerald-400 font-medium'
+                        ? 'text-amber-700 dark:text-reward font-medium'
                         : 'text-slate-700 dark:text-slate-300'
                     }
                   >
@@ -577,7 +577,7 @@ export const K8sClusterSim: React.FC<K8sClusterSimProps> = ({ onCompleteLab }) =
             </div>
 
             {completedCount === objectives.length && (
-              <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2">
+              <div className="p-3 rounded-lg bg-amber-50 dark:bg-reward/10 border border-amber-300 dark:border-reward/40 text-xs text-amber-900 dark:text-reward flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>
                   <strong>Cluster Kubernetes durci !</strong> +150 XP attribués.

@@ -828,7 +828,7 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="space-y-1.5 max-w-3xl">
-            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-sky-700 dark:text-cyan-400">
+            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-action-deep dark:text-action">
               <ShieldCheck className="w-4 h-4 shrink-0" />
               DÉFENSE EN PROFONDEUR · SERVEUR EXPRESS (RS256 + HMAC) &amp; RÈGLES FIRESTORE
             </div>
@@ -850,7 +850,7 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
                   playClick();
                   void signInWithGoogle();
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-lg bg-sky-700 hover:bg-sky-800 text-white transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-lg bg-action-deep hover:bg-teal-800 text-white transition-colors text-start"
               >
                 <LogIn className="w-4 h-4 shrink-0" />
                 Connexion Google (tester avec jeton)
@@ -875,8 +875,8 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
         {/* Live Verified Identity Strip */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 text-xs">
           <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-1">
-            <div className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5 font-medium">
-              <UserCheck className="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400 shrink-0" />
+            <div className="text-slate-600 dark:text-slate-400 flex items-center gap-1.5 font-medium">
+              <UserCheck className="w-3.5 h-3.5 text-action-deep dark:text-action shrink-0" />
               Identité vérifiée côté serveur (/api/auth/whoami)
             </div>
             {whoami ? (
@@ -891,8 +891,8 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-1">
-            <div className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5 font-medium">
-              <KeyRound className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <div className="text-slate-600 dark:text-slate-400 flex items-center gap-1.5 font-medium">
+              <KeyRound className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
               Rôle résolu côté serveur (non modifiable par le client)
             </div>
             <div className="font-mono font-bold text-slate-900 dark:text-slate-100 uppercase">
@@ -901,8 +901,8 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-1">
-            <div className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5 font-medium">
-              <Database className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <div className="text-slate-600 dark:text-slate-400 flex items-center gap-1.5 font-medium">
+              <Database className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" />
               Double barrière active
             </div>
             <div className="font-mono text-slate-800 dark:text-slate-200">
@@ -938,9 +938,9 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
                   playClick();
                   setActiveTab(t.id);
                 }}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors text-start ${
                   active
-                    ? 'bg-sky-700 dark:bg-cyan-500 text-white dark:text-slate-950'
+                    ? 'bg-action-deep dark:bg-teal-500 text-white dark:text-slate-950'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
@@ -988,7 +988,7 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[11px] font-mono font-semibold text-sky-700 dark:text-cyan-400">
+                        <span className="text-xs font-mono font-semibold text-action-deep dark:text-action">
                           {p.layer}
                         </span>
                         <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -1002,7 +1002,7 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
                           playClick();
                           void runProbe(p.id);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-sky-500 text-slate-800 dark:text-slate-100 transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-teal-500 text-slate-800 dark:text-slate-100 transition-colors whitespace-nowrap shrink-0"
                       >
                         <Play className="w-3 h-3 shrink-0" />
                         {busy ? 'Test...' : 'Tester'}
@@ -1030,14 +1030,14 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
                           )}
                           {res.statusLabel}
                         </span>
-                        <span className="text-slate-500 dark:text-slate-400">
+                        <span className="text-slate-600 dark:text-slate-400">
                           {res.latencyMs} ms · {res.enforcedBy}
                         </span>
                       </div>
                       <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                         {res.summary}
                       </p>
-                      <pre className="p-2.5 rounded-lg bg-slate-900 text-slate-200 font-mono text-[11px] overflow-x-auto max-h-32 leading-relaxed">
+                      <pre tabIndex={0} className="p-2.5 rounded-lg bg-slate-900 text-slate-200 font-mono text-xs overflow-x-auto max-h-32 leading-relaxed">
                         {res.rawDetail}
                       </pre>
                     </div>
@@ -1062,7 +1062,7 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
                 ET la règle côté base de données Firestore.
               </p>
             </div>
-            <div className="font-mono text-xs font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
+            <div className="font-mono text-xs font-bold tabular-nums text-amber-700 dark:text-reward">
               {solvedCount} / {HARDENING_CHALLENGES.length} validés {xpAwarded ? '· +120 XP attribués' : '· +120 XP'}
             </div>
           </div>
@@ -1080,7 +1080,7 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
                     {ch.title}
                   </h4>
                   {solved && (
-                    <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-amber-700 dark:text-reward">
                       <CheckCircle2 className="w-4 h-4 shrink-0" />
                       Double verrou validé
                     </span>
@@ -1091,14 +1091,14 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
                   {ch.flawSummary}
                 </p>
 
-                <pre className="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed">
+                <pre tabIndex={0} className="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed">
                   {ch.vulnerableSnippet}
                 </pre>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <div className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                      <Server className="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400 shrink-0" />
+                      <Server className="w-3.5 h-3.5 text-action-deep dark:text-action shrink-0" />
                       {ch.serverQuestion}
                     </div>
                     <div className="space-y-2">
@@ -1115,7 +1115,7 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
                             }}
                             className={`w-full text-left p-3 rounded-xl border text-xs leading-relaxed transition-colors ${
                               checked
-                                ? 'bg-sky-50 dark:bg-sky-950/50 border-sky-600 text-slate-900 dark:text-slate-100 font-semibold'
+                                ? 'bg-teal-50 dark:bg-teal-950/50 border-action-deep text-slate-900 dark:text-slate-100 font-semibold'
                                 : 'bg-slate-50 dark:bg-slate-950/50 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
                             }`}
                           >
@@ -1128,7 +1128,7 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
 
                   <div className="space-y-2">
                     <div className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                      <Database className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <Database className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       {ch.dbQuestion}
                     </div>
                     <div className="space-y-2">
@@ -1162,7 +1162,7 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
                     <button
                       type="button"
                       onClick={() => handleValidateChallenge(ch)}
-                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-sky-700 hover:bg-sky-800 text-white transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-action-deep hover:bg-teal-800 text-white transition-colors whitespace-nowrap shrink-0"
                     >
                       <ShieldCheck className="w-4 h-4 shrink-0" />
                       Vérifier le double correctif
@@ -1210,7 +1210,7 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
               type="button"
               disabled={vaultBusy}
               onClick={() => void handleLoadGovernanceData()}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-lg bg-sky-700 hover:bg-sky-800 disabled:opacity-60 text-white transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-lg bg-action-deep hover:bg-teal-800 disabled:opacity-60 text-white transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               <RefreshCw className={`w-3.5 h-3.5 shrink-0 ${vaultBusy ? 'animate-spin' : ''}`} />
               Charger audit serveur &amp; Coffre Firestore
@@ -1236,25 +1236,25 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
             <div className="space-y-5">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
-                  <div className="text-slate-500 dark:text-slate-400">Requêtes auditées</div>
+                  <div className="text-slate-600 dark:text-slate-400">Requêtes auditées</div>
                   <div className="font-mono text-xl font-bold text-slate-900 dark:text-slate-100 tabular-nums mt-1">
                     {auditOverview.stats.totalAuditedRequests}
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
-                  <div className="text-slate-500 dark:text-slate-400">Rejets 401 / 403</div>
+                  <div className="text-slate-600 dark:text-slate-400">Rejets 401 / 403</div>
                   <div className="font-mono text-xl font-bold text-rose-700 dark:text-rose-400 tabular-nums mt-1">
                     {auditOverview.stats.blockedRequests}
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
-                  <div className="text-slate-500 dark:text-slate-400">Usurpations détectées</div>
+                  <div className="text-slate-600 dark:text-slate-400">Usurpations détectées</div>
                   <div className="font-mono text-xl font-bold text-amber-700 dark:text-amber-400 tabular-nums mt-1">
                     {auditOverview.stats.spoofAttemptsBlocked}
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
-                  <div className="text-slate-500 dark:text-slate-400">Admin vérifié</div>
+                  <div className="text-slate-600 dark:text-slate-400">Admin vérifié</div>
                   <div className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 truncate mt-2">
                     {auditOverview.adminEmail}
                   </div>
@@ -1263,12 +1263,12 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
 
               {/* Live Server Decision Log Table */}
               <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <h4 className="text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
                   Journal temps réel des décisions serveur (ALLOW / DENY)
                 </h4>
                 <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 dark:bg-slate-950/80 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                    <thead className="bg-slate-50 dark:bg-slate-950/80 text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
                       <tr>
                         <th className="py-2.5 px-3 font-semibold whitespace-nowrap">Décision</th>
                         <th className="py-2.5 px-3 font-semibold whitespace-nowrap">Route</th>
@@ -1356,7 +1356,7 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
                     Enregistrer dans Firestore
                   </button>
                   {vaultDoc && (
-                    <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-mono text-slate-600 dark:text-slate-400">
                       Actif en BDD : {vaultDoc.policyName} (seuil {vaultDoc.minPassingScore}/20)
                     </p>
                   )}
@@ -1414,13 +1414,13 @@ export const ServerDbAuthLab: React.FC<ServerDbAuthLabProps> = ({ onCompleteHard
                   </div>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-sky-700 hover:bg-sky-800 text-white transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-action-deep hover:bg-teal-800 text-white transition-colors whitespace-nowrap"
                   >
                     <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                     Appliquer le rôle RBAC
                   </button>
                   {roleMsg && (
-                    <p className="text-xs text-sky-800 dark:text-cyan-300 font-medium">{roleMsg}</p>
+                    <p className="text-xs text-teal-800 dark:text-action font-medium">{roleMsg}</p>
                   )}
                 </form>
               </div>
