@@ -180,7 +180,7 @@ export const NmapAuditLab: React.FC<NmapAuditLabProps> = ({ onAuditComplete }) =
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <Radar className="w-6 h-6 text-sky-600 dark:text-sky-400" />
+            <Radar className="w-6 h-6 text-action-deep dark:text-action" />
             Labo Nmap &amp; Audit de Ports en Direct
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -205,7 +205,7 @@ export const NmapAuditLab: React.FC<NmapAuditLabProps> = ({ onAuditComplete }) =
       {/* Target & Scan Flag Picker */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
-          <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
             1. Cible à auditer
           </div>
           <div className="space-y-2">
@@ -220,20 +220,20 @@ export const NmapAuditLab: React.FC<NmapAuditLabProps> = ({ onAuditComplete }) =
                 }}
                 className={`w-full text-left p-3 rounded-xl border text-xs transition-colors ${
                   t.id === targetId
-                    ? 'bg-sky-50 dark:bg-sky-950/40 border-sky-500 text-slate-900 dark:text-white'
+                    ? 'bg-teal-50 dark:bg-teal-950/40 border-teal-500 text-slate-900 dark:text-white'
                     : 'bg-slate-50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                 }`}
               >
                 <div className="flex items-center justify-between font-bold">
                   <span>{t.name}</span>
-                  <span className="font-mono text-sky-700 dark:text-sky-400">{t.ip}</span>
+                  <span className="font-mono text-action-deep dark:text-action">{t.ip}</span>
                 </div>
-                <div className="mt-0.5 text-[11px]">{t.role}</div>
+                <div className="mt-0.5 text-xs">{t.role}</div>
               </button>
             ))}
           </div>
 
-          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 pt-2">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-2">
             2. Type de scan Nmap
           </div>
           <div className="grid grid-cols-3 gap-2">
@@ -253,12 +253,12 @@ export const NmapAuditLab: React.FC<NmapAuditLabProps> = ({ onAuditComplete }) =
                 }}
                 className={`p-2 rounded-lg border text-left text-xs ${
                   scanMode === opt.id
-                    ? 'bg-indigo-600 text-white border-indigo-600'
+                    ? 'bg-action-deep text-white border-action-deep'
                     : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
                 <div className="font-mono font-bold">{opt.label}</div>
-                <div className={scanMode === opt.id ? 'text-indigo-100 text-[10px]' : 'text-slate-500 text-[10px]'}>
+                <div className={scanMode === opt.id ? 'text-teal-100 text-xs' : 'text-slate-600 dark:text-slate-400 text-xs'}>
                   {opt.sub}
                 </div>
               </button>
@@ -269,7 +269,7 @@ export const NmapAuditLab: React.FC<NmapAuditLabProps> = ({ onAuditComplete }) =
             type="button"
             onClick={runScan}
             disabled={scanning}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 disabled:opacity-60 text-white text-sm font-bold transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-action-deep hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-bold transition-colors"
           >
             <Play className="w-4 h-4 fill-current" />
             {scanning ? 'Scan des ports en cours...' : `Lancer : ${commandStr}`}
@@ -297,7 +297,7 @@ export const NmapAuditLab: React.FC<NmapAuditLabProps> = ({ onAuditComplete }) =
           ) : (
             <div className="space-y-3">
               {allHardened && (
-                <div className="rounded-xl bg-emerald-950/70 border border-emerald-600/70 p-3 flex items-center gap-2 text-xs font-bold text-emerald-300">
+                <div className="rounded-xl bg-reward/10 border border-reward/40 p-3 flex items-center gap-2 text-xs font-bold text-reward">
                   <ShieldCheck className="w-4 h-4 shrink-0" />
                   Audit validé ! Tous les ports dangereux de {target.name} sont filtrés ou durcis.
                 </div>
@@ -321,13 +321,13 @@ export const NmapAuditLab: React.FC<NmapAuditLabProps> = ({ onAuditComplete }) =
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="font-mono flex items-center gap-3">
+                        <div className="font-mono flex flex-wrap items-center gap-x-3">
                           <span className="font-bold text-white">
                             {p.port}/{p.proto}
                           </span>
                           <span
                             className={`font-bold uppercase ${
-                              isFixed ? 'text-emerald-400' : p.shouldClose ? 'text-rose-400' : 'text-sky-400'
+                              isFixed ? 'text-emerald-400' : p.shouldClose ? 'text-rose-400' : 'text-action'
                             }`}
                           >
                             {stateLabel}
@@ -342,10 +342,10 @@ export const NmapAuditLab: React.FC<NmapAuditLabProps> = ({ onAuditComplete }) =
                           <button
                             type="button"
                             onClick={() => toggleFixPort(p)}
-                            className={`px-2.5 py-1 rounded-lg font-sans font-bold text-[11px] transition-colors ${
+                            className={`px-2.5 py-1 rounded-lg font-sans font-bold text-xs transition-colors ${
                               isFixed
-                                ? 'bg-emerald-600 text-white'
-                                : 'bg-rose-600 hover:bg-rose-500 text-white'
+                                ? 'bg-emerald-700 text-white'
+                                : 'bg-rose-600 hover:bg-rose-700 text-white'
                             }`}
                           >
                             {isFixed ? 'Corrigé ✓' : 'Fermer / Durcir'}

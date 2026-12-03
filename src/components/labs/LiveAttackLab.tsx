@@ -288,11 +288,11 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">
-            <span className="text-rose-600 dark:text-rose-400 font-bold">{attack.category}</span>
+            <span className="text-rose-700 dark:text-rose-400 font-bold">{attack.category}</span>
             <span>·</span>
             <span>Sévérité : {attack.severity}</span>
             <span>·</span>
-            <span className="tabular-nums text-emerald-700 dark:text-emerald-400">
+            <span className="tabular-nums text-amber-700 dark:text-reward">
               {neutralizedIds.length}/{CYBER_ATTACK_LIST.length} attaques résolues
             </span>
           </div>
@@ -309,7 +309,7 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
               type="button"
               onClick={handleGuidedDemo}
               disabled={isAutoSolving}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-action-deep hover:bg-teal-800 disabled:opacity-60 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
             >
               <Wand2 className="w-4 h-4" />
               {isAutoSolving ? 'Résolution en cours...' : 'Démo : Comment résoudre'}
@@ -346,14 +346,14 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
 
       {/* Victory / Resolution Confirmation Banner */}
       {resolvedNow && (
-        <div className="rounded-2xl border border-emerald-300 dark:border-emerald-700/70 bg-emerald-50 dark:bg-emerald-950/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="rounded-2xl border border-amber-300 dark:border-reward/40 bg-amber-50 dark:bg-reward/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+            <ShieldCheck className="w-6 h-6 text-amber-700 dark:text-reward shrink-0 mt-0.5" />
             <div>
-              <div className="font-extrabold text-sm sm:text-base text-emerald-900 dark:text-emerald-200">
+              <div className="font-extrabold text-sm sm:text-base text-amber-900 dark:text-reward">
                 Attaque neutralisée à 100 % ! (+50 XP Cyberland)
               </div>
-              <p className="text-xs sm:text-sm text-emerald-800 dark:text-emerald-300/90 mt-0.5">
+              <p className="text-xs sm:text-sm text-amber-900 dark:text-reward mt-0.5">
                 {attack.resolvedMessage}
               </p>
             </div>
@@ -361,7 +361,7 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
           <button
             type="button"
             onClick={handleNextAttack}
-            className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
+            className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-action-deep hover:bg-teal-800 text-white text-xs font-bold transition-colors"
           >
             Attaque suivante
             <ArrowRight className="w-3.5 h-3.5" />
@@ -379,7 +379,7 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
           <div className="mt-1.5 text-lg sm:text-xl font-black text-slate-900 dark:text-white tabular-nums">
             {damageCounter.toLocaleString('fr-FR')} {attack.attackMetricUnit}
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             {residualRisk === 0 ? 'Progression stoppée' : attack.damageLabel}
           </div>
         </div>
@@ -387,20 +387,20 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-3.5">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>Taux de protection</span>
-            <Shield className="w-4 h-4 text-indigo-500" />
+            <Shield className="w-4 h-4 text-action-deep dark:text-action" />
           </div>
           <div
             className={`mt-1.5 text-lg sm:text-xl font-black tabular-nums ${
               mitigation.pct >= 90
-                ? 'text-emerald-600 dark:text-emerald-400'
+                ? 'text-emerald-700 dark:text-emerald-400'
                 : mitigation.pct >= 40
-                  ? 'text-amber-600 dark:text-amber-400'
-                  : 'text-rose-600 dark:text-rose-400'
+                  ? 'text-amber-700 dark:text-amber-400'
+                  : 'text-rose-700 dark:text-rose-400'
             }`}
           >
             {mitigation.pct} %
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
             {blockedEvents.toLocaleString('fr-FR')} tentatives bloquées
           </div>
         </div>
@@ -408,15 +408,15 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-3.5">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>Risque résiduel</span>
-            <Gauge className="w-4 h-4 text-sky-500" />
+            <Gauge className="w-4 h-4 text-action-deep dark:text-action" />
           </div>
           <div
             className={`mt-1.5 text-lg sm:text-xl font-black tabular-nums ${
               residualRisk >= 60
-                ? 'text-rose-600 dark:text-rose-400'
+                ? 'text-rose-700 dark:text-rose-400'
                 : residualRisk >= 20
-                  ? 'text-amber-600 dark:text-amber-400'
-                  : 'text-emerald-600 dark:text-emerald-400'
+                  ? 'text-amber-700 dark:text-amber-400'
+                  : 'text-emerald-700 dark:text-emerald-400'
             }`}
           >
             {residualRisk} %
@@ -437,15 +437,15 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
             <Zap className="w-4 h-4 text-emerald-500" />
           </div>
           <div
-            className={`mt-1.5 text-sm sm:text-base font-extrabold leading-tight ${
+            className={`mt-1.5 text-sm sm:text-base font-extrabold leading-tight break-words ${
               mitigation.pct >= 90
-                ? 'text-emerald-600 dark:text-emerald-400'
-                : 'text-rose-600 dark:text-rose-400'
+                ? 'text-emerald-700 dark:text-emerald-400'
+                : 'text-rose-700 dark:text-rose-400'
             }`}
           >
             {mitigation.pct >= 90 ? attack.safeStatusLabel : attack.compromisedStatusLabel}
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             {isAlreadyNeutralized ? 'Atelier validé' : `Validation : ${Math.round((stableTicks / 4) * 100)} %`}
           </div>
         </div>
@@ -454,11 +454,11 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
       {/* Main Split: Live Animated Stage + Controls */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         {/* Left: Live Visual Stage + Risk Graph (7 cols) */}
-        <div className="xl:col-span-7 space-y-4">
+        <div className="xl:col-span-12 space-y-4">
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100 p-4 sm:p-5 overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
-                <Activity className="w-4 h-4 text-cyan-400" />
+                <Activity className="w-4 h-4 text-action" />
                 Simulation temps réel · {attack.shortLabel}
               </div>
               <button
@@ -473,12 +473,13 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
                       : `Relance de l’attaque ${attack.shortLabel} en temps réel.`
                   );
                 }}
-                className="text-[11px] font-mono px-2.5 py-1 rounded border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 transition-colors"
+                className="text-xs font-mono px-2.5 py-1 rounded border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 transition-colors"
               >
                 {attackActive ? 'Stopper attaque' : 'Relancer attaque'}
               </button>
             </div>
 
+            <div className="overflow-x-auto" tabIndex={0}>
             <AttackVisualStage
               attackId={attackId}
               activeDefenses={activeDefenses}
@@ -487,14 +488,15 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
               mitigationPct={mitigation.pct}
               damageCounter={damageCounter}
             />
+            </div>
 
             {/* Live Payload / Wire Monitor */}
             <div className="mt-3 pt-3 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div className="font-mono text-[11px] text-rose-300 truncate">
+              <div className="font-mono text-xs text-rose-300 truncate">
                 <span className="text-slate-400 mr-1.5">Payload :</span>
                 {attack.payloadPreview}
               </div>
-              <div className="flex items-center gap-2 shrink-0 text-[11px] font-mono text-slate-400 tabular-nums">
+              <div className="flex items-center gap-2 shrink-0 text-xs font-mono text-slate-400 tabular-nums">
                 <span>Sécurisation</span>
                 <div className="w-20 h-2 rounded-full bg-slate-800 overflow-hidden">
                   <div
@@ -513,7 +515,7 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Impact temps réel : Menace brute vs Risque résiduel
               </h3>
-              <div className="flex items-center gap-3 text-[11px] text-slate-600 dark:text-slate-400">
+              <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-3 h-0.5 bg-rose-400 inline-block" />
                   Tentatives d’attaque
@@ -548,11 +550,11 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
         </div>
 
         {/* Right: Interactive Defenses & Step-by-step "Comment résoudre" (5 cols) */}
-        <div className="xl:col-span-5 space-y-4">
+        <div className="xl:col-span-12 space-y-4">
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2 mb-3">
               <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                <Shield className="w-4 h-4 text-indigo-500" />
+                <Shield className="w-4 h-4 text-action-deep dark:text-action" />
                 Activer les défenses en direct
               </h3>
               <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
@@ -573,7 +575,7 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
                       isOn
                         ? 'bg-emerald-50 dark:bg-emerald-950/35 border-emerald-400 dark:border-emerald-600/70'
                         : isStepHighlight
-                          ? 'bg-indigo-50 dark:bg-indigo-950/30 border-indigo-400'
+                          ? 'bg-teal-50 dark:bg-teal-950/30 border-teal-400'
                           : 'bg-slate-50 dark:bg-slate-950/50 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
@@ -583,7 +585,7 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
                           <span className="font-bold text-sm text-slate-900 dark:text-white">
                             {idx + 1}. {def.name}
                           </span>
-                          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                          <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
                             {def.layer}
                           </span>
                         </div>
@@ -594,15 +596,15 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
 
                       <div className="shrink-0 flex flex-col items-end gap-1">
                         <span
-                          className={`px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide ${
+                          className={`px-2 py-0.5 rounded-md text-xs font-bold uppercase tracking-wide ${
                             isOn
-                              ? 'bg-emerald-600 text-white'
+                              ? 'bg-emerald-700 text-white'
                               : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                           }`}
                         >
                           {isOn ? 'Actif' : 'Inactif'}
                         </span>
-                        <span className="text-[10.5px] font-mono font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                        <span className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
                           -{Math.round(def.impactWeight * 100)} % risque
                         </span>
                       </div>
@@ -639,7 +641,7 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
                         Étape {idx + 1} · {def.name}
                       </span>
                       {isDone && (
-                        <span className="text-[11px] text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
+                        <span className="text-xs text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           Appliqué
                         </span>
@@ -665,7 +667,7 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
             }}
             className={`px-3.5 py-2 text-xs sm:text-sm font-bold border-b-2 transition-colors inline-flex items-center gap-1.5 ${
               bottomTab === 'logs'
-                ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
+                ? 'border-action-deep dark:border-action text-action-deep dark:text-action'
                 : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
@@ -680,7 +682,7 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
             }}
             className={`px-3.5 py-2 text-xs sm:text-sm font-bold border-b-2 transition-colors inline-flex items-center gap-1.5 ${
               bottomTab === 'code'
-                ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
+                ? 'border-action-deep dark:border-action text-action-deep dark:text-action'
                 : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
@@ -690,23 +692,23 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
         </div>
 
         {bottomTab === 'logs' ? (
-          <div className="p-4 space-y-2 max-h-52 overflow-y-auto font-mono text-xs">
+          <div className="p-4 space-y-2 max-h-52 overflow-y-auto font-mono text-xs" tabIndex={0}>
             {logs.map((entry) => (
               <div
                 key={entry.id}
                 className="flex items-start gap-2.5 py-1.5 border-b border-slate-100 dark:border-slate-800/80 last:border-0"
               >
-                <span className="text-slate-400 dark:text-slate-500 shrink-0 tabular-nums">
+                <span className="text-slate-600 dark:text-slate-400 shrink-0 tabular-nums">
                   [{entry.time}]
                 </span>
                 <span
                   className={`font-bold uppercase shrink-0 ${
                     entry.level === 'alert'
-                      ? 'text-rose-600 dark:text-rose-400'
+                      ? 'text-rose-700 dark:text-rose-400'
                       : entry.level === 'defense'
-                        ? 'text-indigo-600 dark:text-indigo-400'
+                        ? 'text-action-deep dark:text-action'
                         : entry.level === 'success'
-                          ? 'text-emerald-600 dark:text-emerald-400'
+                          ? 'text-emerald-700 dark:text-emerald-400'
                           : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
@@ -733,7 +735,7 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
                   <AlertTriangle className="w-3.5 h-3.5" />
                   Avant (Vulnérable)
                 </div>
-                <pre className="text-[11.5px] font-mono text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">
+                <pre tabIndex={0} className="text-xs font-mono text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">
                   {attack.vulnerableCode}
                 </pre>
               </div>
@@ -742,7 +744,7 @@ export const LiveAttackLab: React.FC<LiveAttackLabProps> = ({
                   <ShieldCheck className="w-3.5 h-3.5" />
                   Après (Corrigé en production)
                 </div>
-                <pre className="text-[11.5px] font-mono text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">
+                <pre tabIndex={0} className="text-xs font-mono text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">
                   {attack.hardenedCode}
                 </pre>
               </div>

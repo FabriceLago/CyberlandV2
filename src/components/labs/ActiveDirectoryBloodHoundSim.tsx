@@ -299,11 +299,11 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
       {/* Header */}
       <div className="rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-mono font-semibold text-[#0369A1] dark:text-sky-400">
+          <p className="text-xs font-mono font-semibold text-action-deep dark:text-action">
             Purple Team AD · BloodHound + Windows Security Event Logs
           </p>
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <FolderTree className="w-5 h-5 text-[#0369A1] dark:text-sky-400" />
+            <FolderTree className="w-5 h-5 text-action-deep dark:text-action" />
             Simulateur Active Directory &amp; Graphe BloodHound
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -313,8 +313,8 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
 
         <div className="flex flex-wrap items-center gap-4 shrink-0">
           <div className="text-left">
-            <div className="text-[11px] font-mono text-slate-500">Chemins bloqués</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs font-mono text-slate-600 dark:text-slate-400">Chemins bloqués</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-amber-700 dark:text-reward">
               {appliedRemediations.length} / {REMEDIATIONS.length}
             </div>
           </div>
@@ -360,11 +360,11 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
 
         <div className="text-xs font-mono text-slate-600 dark:text-slate-300">
           {allPathsSecured ? (
-            <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+            <span className="text-emerald-700 dark:text-emerald-400 font-bold">
               Domaine corp.cyberland.local sécurisé · Tier 0 isolé ✓
             </span>
           ) : (
-            <span className="text-rose-600 dark:text-rose-400 font-semibold">
+            <span className="text-rose-700 dark:text-rose-400 font-semibold">
               {REMEDIATIONS.length - appliedRemediations.length} chemin(s) critique(s) actif(s) vers DC01
             </span>
           )}
@@ -373,8 +373,8 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
 
       {/* Interactive BloodHound Graph + Node Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-slate-950 p-4 overflow-x-auto">
-          <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-3 px-1">
+        <div className="lg:col-span-12 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-slate-950 p-4 overflow-x-auto" tabIndex={0}>
+          <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-3 px-1">
             <span>BloodHound Attack Path · corp.cyberland.local</span>
             <span className="flex items-center gap-3">
               <span className="text-rose-400">━━ Chemin exploitable</span>
@@ -383,8 +383,8 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
           </div>
           <svg
             viewBox="0 0 700 320"
-            className="w-full min-w-[540px] h-auto select-none"
-            role="img"
+            className="w-full min-w-[840px] h-auto select-none"
+            role="group"
             aria-label="Graphe interactif BloodHound des chemins d’escalade Active Directory"
           >
             <defs>
@@ -398,11 +398,11 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
 
             {/* Tier background columns */}
             <rect x="18" y="16" width="145" height="288" rx="10" fill="#0f172a" stroke="#1e293b" />
-            <text x="90" y="34" textAnchor="middle" fill="#64748b" fontSize="10" fontFamily="monospace">
+            <text x="90" y="34" textAnchor="middle" fill="#94a3b8" fontSize="10" fontFamily="monospace">
               TIER 2 · POSTES
             </text>
             <rect x="175" y="16" width="330" height="288" rx="10" fill="#0f172a" stroke="#1e293b" />
-            <text x="340" y="34" textAnchor="middle" fill="#64748b" fontSize="10" fontFamily="monospace">
+            <text x="340" y="34" textAnchor="middle" fill="#94a3b8" fontSize="10" fontFamily="monospace">
               TIER 1 · SERVEURS &amp; GROUPES
             </text>
             <rect x="518" y="16" width="168" height="288" rx="10" fill="#171124" stroke="#3b1d54" />
@@ -431,9 +431,9 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
                     markerEnd={blocked ? 'url(#arrow-green)' : 'url(#arrow-red)'}
                   />
                   <rect
-                    x={mx - 58}
+                    x={mx - 66}
                     y={my - 10}
-                    width="116"
+                    width="132"
                     height="16"
                     rx="4"
                     fill="#020617"
@@ -444,7 +444,7 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
                     y={my + 1}
                     textAnchor="middle"
                     fill={blocked ? '#6ee7b7' : '#fda4af'}
-                    fontSize="9"
+                    fontSize="10"
                     fontFamily="monospace"
                   >
                     {blocked ? 'BLOQUÉ ✓' : edge.label}
@@ -464,10 +464,20 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
                     : node.type === 'Computer'
                       ? '#134e4a'
                       : '#312e81';
-              const stroke = active ? '#38bdf8' : node.type === 'DC' ? '#fb923c' : '#64748b';
+              const stroke = active ? '#2dd4bf' : node.type === 'DC' ? '#fb923c' : '#64748b';
               return (
                 <g
                   key={node.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={node.label}
+                  aria-pressed={active}
+                  onKeyDown={(e) => {
+                    if (e.key !== 'Enter' && e.key !== ' ') return;
+                    e.preventDefault();
+                    playClick();
+                    setSelectedNodeId(node.id);
+                  }}
                   onClick={() => {
                     playClick();
                     setSelectedNodeId(node.id);
@@ -480,7 +490,7 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
                     y={node.y + 3}
                     textAnchor="middle"
                     fill="#f8fafc"
-                    fontSize="9"
+                    fontSize="10"
                     fontWeight="bold"
                     fontFamily="monospace"
                   >
@@ -504,9 +514,9 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
         </div>
 
         {/* Selected Node Details */}
-        <aside className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-4">
+        <aside className="lg:col-span-12 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-4">
           <div className="space-y-1">
-            <div className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
+            <div className="text-xs font-mono text-action-deep dark:text-action">
               Objet AD · {selectedNode.type} · {selectedNode.tier}
             </div>
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
@@ -518,13 +528,13 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
           </div>
 
           <div className="space-y-1.5 pt-3 border-t border-slate-200/70 dark:border-white/[0.06]">
-            <div className="text-[11px] font-mono font-bold text-slate-500 uppercase">
+            <div className="text-xs font-mono font-bold text-slate-600 dark:text-slate-400 uppercase">
               Attributs LDAP / ACL
             </div>
             {selectedNode.attributes.map((attr) => (
               <div
                 key={attr}
-                className="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 font-mono text-[11px] text-slate-700 dark:text-sky-200"
+                className="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 font-mono text-xs text-slate-700 dark:text-teal-200"
               >
                 {attr}
               </div>
@@ -539,7 +549,7 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
         <section className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-[#0369A1] dark:text-sky-400" />
+              <Terminal className="w-4 h-4 text-action-deep dark:text-action" />
               Journaux Windows Security (DC01 &amp; SRV-APP02)
             </h3>
             <div className="flex flex-wrap items-center gap-1">
@@ -551,9 +561,9 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
                     playClick();
                     setEventFilter(eid);
                   }}
-                  className={`px-2 py-1 text-[11px] font-mono font-semibold rounded-md transition-colors ${
+                  className={`px-2 py-1 text-xs font-mono font-semibold rounded-md transition-colors ${
                     eventFilter === eid
-                      ? 'bg-[#0369A1] text-white'
+                      ? 'bg-action-deep text-white'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                   }`}
                 >
@@ -576,17 +586,17 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
                   <span
                     className={`font-semibold ${
                       ev.severity === 'Critique'
-                        ? 'text-rose-600 dark:text-rose-400'
+                        ? 'text-rose-700 dark:text-rose-400'
                         : ev.severity === 'Haute'
-                          ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-slate-500'
+                          ? 'text-amber-700 dark:text-amber-400'
+                          : 'text-slate-600 dark:text-slate-400'
                     }`}
                   >
                     {ev.severity} · {ev.time}
                   </span>
                 </div>
                 <p className="text-xs text-slate-700 dark:text-slate-300">{ev.summary}</p>
-                <pre className="p-2.5 rounded-lg bg-slate-950 text-sky-200 text-[10px] font-mono overflow-x-auto whitespace-pre-wrap">
+                <pre tabIndex={0} className="p-2.5 rounded-lg bg-slate-950 text-teal-200 text-xs font-mono overflow-x-auto whitespace-pre-wrap">
                   {ev.raw}
                 </pre>
               </div>
@@ -598,7 +608,7 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
         <section className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-white/[0.10] bg-white dark:bg-[#0D1424] p-5 space-y-4">
           <div className="space-y-1">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <KeyRound className="w-4 h-4 text-[#0369A1] dark:text-sky-400" />
+              <KeyRound className="w-4 h-4 text-action-deep dark:text-action" />
               Console de durcissement Active Directory (PowerShell / GPO)
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -623,7 +633,7 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
                       {rem.title}
                     </div>
                     {done ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
+                      <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 shrink-0">
                         <CheckCircle2 className="w-4 h-4" />
                         Appliqué
                       </span>
@@ -631,25 +641,25 @@ export const ActiveDirectoryBloodHoundSim: React.FC<ActiveDirectoryBloodHoundSim
                       <button
                         type="button"
                         onClick={() => handleApplyRemediation(rem.id)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
                       >
                         <Lock className="w-3.5 h-3.5" />
                         Durcir AD
                       </button>
                     )}
                   </div>
-                  <pre className="p-2.5 rounded-lg bg-slate-950 text-emerald-300 text-[10px] font-mono overflow-x-auto whitespace-pre-wrap">
+                  <pre tabIndex={0} className="p-2.5 rounded-lg bg-slate-950 text-emerald-300 text-xs font-mono overflow-x-auto whitespace-pre-wrap">
                     PS C:\&gt; {rem.command}
                   </pre>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400">{rem.impact}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{rem.impact}</p>
                 </div>
               );
             })}
           </div>
 
           {allPathsSecured && (
-            <div className="p-4 rounded-xl border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/30 text-xs text-emerald-900 dark:text-emerald-200 flex items-start gap-2.5">
-              <ShieldCheck className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+            <div className="p-4 rounded-xl border border-amber-300 dark:border-reward/40 bg-amber-50 dark:bg-reward/10 text-xs text-amber-900 dark:text-reward flex items-start gap-2.5">
+              <ShieldCheck className="w-5 h-5 text-amber-700 dark:text-reward shrink-0 mt-0.5" />
               <div>
                 <div className="font-bold">Audit Active Directory validé (+140 XP)</div>
                 <p className="mt-0.5">

@@ -412,7 +412,7 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
       {/* Header Banner */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold text-sky-700 dark:text-sky-400">
+          <p className="text-xs font-semibold text-action-deep dark:text-action">
             Simulation temps réel · OWASP Top 10 (A03 Injection)
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
@@ -433,7 +433,7 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
                 securityScore >= 75
                   ? 'text-emerald-700 dark:text-emerald-400'
                   : securityScore >= 55
-                  ? 'text-sky-700 dark:text-sky-400'
+                  ? 'text-action-deep dark:text-action'
                   : 'text-red-700 dark:text-red-400'
               }`}
             >
@@ -455,7 +455,7 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
             className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
               autoRunning
                 ? 'bg-red-700 hover:bg-red-800 text-white'
-                : 'bg-sky-700 hover:bg-sky-800 text-white'
+                : 'bg-action-deep hover:bg-teal-800 text-white'
             }`}
           >
             {autoRunning ? <Square className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -498,9 +498,10 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
           </span>
         </div>
 
+        <div className="overflow-x-auto" tabIndex={0}>
         <svg
           viewBox="0 0 640 165"
-          className="w-full h-auto rounded-lg bg-slate-950"
+          className="w-full min-w-[768px] h-auto rounded-lg bg-slate-950"
           role="img"
           aria-label="Schéma animé du flux d'une requête SQL entre navigateur, API et base de données"
         >
@@ -537,13 +538,13 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
             height="72"
             rx="10"
             fill="#1E293B"
-            stroke={isSqliPayload(emailInput) !== 'none' ? '#F59E0B' : '#38BDF8'}
+            stroke={isSqliPayload(emailInput) !== 'none' ? '#F59E0B' : '#2dd4bf'}
             strokeWidth="2"
           />
           <text x="80" y="70" textAnchor="middle" className="fill-white text-[11px] font-bold">
             Formulaire Web
           </text>
-          <text x="80" y="92" textAnchor="middle" className="fill-slate-300 text-[9px] font-mono">
+          <text x="80" y="92" textAnchor="middle" className="fill-slate-300 text-[10px] font-mono">
             {isSqliPayload(emailInput) !== 'none' ? 'Payload SQLi' : 'Login standard'}
           </text>
 
@@ -565,13 +566,13 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
             x="320"
             y="78"
             textAnchor="middle"
-            className={`text-[9.5px] font-mono font-bold ${
+            className={`text-[10px] font-mono font-bold ${
               usePreparedStatements ? 'fill-emerald-300' : 'fill-red-300'
             }`}
           >
             {usePreparedStatements ? 'Prepared ($1, $2) ✓' : 'Concaténation (+) !'}
           </text>
-          <text x="320" y="98" textAnchor="middle" className="fill-slate-300 text-[9px]">
+          <text x="320" y="98" textAnchor="middle" className="fill-slate-300 text-[10px]">
             {useInputValidation ? 'Regex Allowlist : ON' : 'Validation : OFF'}
           </text>
 
@@ -583,7 +584,7 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
             height="80"
             rx="10"
             fill={outcome?.tableDropped ? '#7F1D1D' : '#1E293B'}
-            stroke={isBreached ? '#EF4444' : isBlocked ? '#34D399' : '#38BDF8'}
+            stroke={isBreached ? '#EF4444' : isBlocked ? '#34D399' : '#2dd4bf'}
             strokeWidth="2.2"
           />
           <text x="558" y="66" textAnchor="middle" className="fill-white text-[11px] font-bold">
@@ -593,7 +594,7 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
             x="558"
             y="88"
             textAnchor="middle"
-            className={`text-[9.5px] font-mono ${
+            className={`text-[10px] font-mono ${
               outcome?.tableDropped
                 ? 'fill-red-300 font-bold'
                 : useLeastPrivilege
@@ -613,18 +614,19 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
             <g transform={`translate(${packetX}, 78)`}>
               <circle
                 r="8"
-                fill={isBreached ? '#EF4444' : isBlocked ? '#10B981' : '#38BDF8'}
+                fill={isBreached ? '#EF4444' : isBlocked ? '#10B981' : '#2dd4bf'}
               />
               <circle
                 r="13"
                 fill="none"
-                stroke={isBreached ? '#FCA5A5' : isBlocked ? '#6EE7B7' : '#7DD3FC'}
+                stroke={isBreached ? '#FCA5A5' : isBlocked ? '#6EE7B7' : '#99f6e4'}
                 strokeWidth="1.5"
                 opacity="0.7"
               />
             </g>
           )}
         </svg>
+        </div>
       </section>
 
       {/* Main Split: Left Attack Console & Live SQL, Right Remediation Controls */}
@@ -635,12 +637,12 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
           <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-sky-700 dark:text-sky-400" />
+                <Terminal className="w-4 h-4 text-action-deep dark:text-action" />
                 <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
                   1. Tester une attaque sur le formulaire de connexion
                 </h3>
               </div>
-              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                 POST /api/login
               </span>
             </div>
@@ -662,7 +664,7 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
                     className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
                       selected
                         ? preset.severity === 'normal'
-                          ? 'bg-sky-50 dark:bg-sky-950/50 border-sky-600 text-sky-900 dark:text-sky-200'
+                          ? 'bg-teal-50 dark:bg-teal-950/50 border-action-deep text-teal-900 dark:text-teal-200'
                           : 'bg-red-50 dark:bg-red-950/50 border-red-500 text-red-900 dark:text-red-200'
                         : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
                     }`}
@@ -713,7 +715,7 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
                 setAutoRunning(false);
                 runSimulation(emailInput, passwordInput);
               }}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-slate-900 dark:bg-sky-700 hover:bg-slate-800 dark:hover:bg-sky-800 rounded-lg transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-slate-900 dark:bg-action-deep hover:bg-slate-800 dark:hover:bg-teal-800 rounded-lg transition-colors"
             >
               <Play className="w-4 h-4" />
               Envoyer la requête vers le serveur SQL
@@ -723,12 +725,12 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
           {/* Live Constructed SQL Query Inspector */}
           <section className="bg-slate-950 text-slate-100 border border-slate-800 rounded-xl p-5 space-y-3">
             <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-sky-300">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-teal-300">
                 <Database className="w-4 h-4" />
                 Requête SQL interprétée en direct par la base
               </span>
               <span
-                className={`font-mono text-[11px] font-semibold ${
+                className={`font-mono text-xs font-semibold ${
                   usePreparedStatements ? 'text-emerald-400' : 'text-red-400'
                 }`}
               >
@@ -762,7 +764,7 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
                   </span>
                   ;
                 </div>
-                <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 font-mono text-[11px] text-emerald-300 break-all">
+                <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 font-mono text-xs text-emerald-300 break-all">
                   Paramètres liés (jamais exécutés comme SQL) : $1 = {JSON.stringify(emailInput)} ·
                   $2 = &quot;argon2_hash(...)&quot;
                 </div>
@@ -786,7 +788,7 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
                   ) : isBlocked ? (
                     <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   ) : (
-                    <AlertTriangle className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                    <AlertTriangle className="w-4 h-4 text-action shrink-0 mt-0.5" />
                   )}
                   <div className="space-y-1">
                     <p className="font-bold text-sm">{outcome.headline}</p>
@@ -795,8 +797,8 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
                 </div>
 
                 {outcome.rows.length > 0 && (
-                  <div className="overflow-x-auto rounded-md border border-slate-700 bg-slate-950/80">
-                    <table className="w-full text-left text-[11px] font-mono">
+                  <div tabIndex={0} className="overflow-x-auto rounded-md border border-slate-700 bg-slate-950/80">
+                    <table className="w-full text-left text-xs font-mono">
                       <thead className="bg-slate-900 text-slate-400 border-b border-slate-800">
                         <tr>
                           <th className="py-1.5 px-2.5">id</th>
@@ -828,11 +830,11 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
               <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Journal des tentatives en direct ({logs.length})
               </p>
-              <div className="space-y-1.5 max-h-40 overflow-y-auto">
+              <div className="space-y-1.5 max-h-40 overflow-y-auto" tabIndex={0}>
                 {logs.map((entry) => (
                   <div
                     key={entry.id}
-                    className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 text-[11px] font-mono"
+                    className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 text-xs font-mono"
                   >
                     <span className="text-slate-500 dark:text-slate-400 tabular-nums">
                       [{entry.time}]
@@ -848,7 +850,7 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
                             entry.status === 'blocked_validation' ||
                             entry.status === 'blocked_privilege'
                           ? 'text-emerald-700 dark:text-emerald-400'
-                          : 'text-sky-700 dark:text-sky-400'
+                          : 'text-action-deep dark:text-action'
                       }`}
                     >
                       {entry.status === 'breached'
@@ -883,7 +885,7 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
                 <button
                   type="button"
                   onClick={handleApplyAllFixes}
-                  className="px-3 py-1.5 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors shrink-0"
+                  className="px-3 py-1.5 text-xs font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors shrink-0"
                 >
                   Tout sécuriser
                 </button>
@@ -938,20 +940,20 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
                       : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold">
                       {fix.active ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       )}
                       {fix.title}
                     </span>
-                    <span className="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 shrink-0">
+                    <span className="font-mono text-xs font-semibold text-action-deep dark:text-action shrink-0">
                       {fix.active ? 'ACTIF' : fix.weight}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed pl-5">
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pl-5">
                     {fix.desc}
                   </p>
                 </button>
@@ -959,11 +961,11 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
             </div>
 
             {masteredAwarded && (
-              <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-400 dark:border-emerald-700 text-xs text-emerald-900 dark:text-emerald-200 flex items-center gap-2.5">
-                <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <div className="p-3.5 rounded-xl border border-amber-300 dark:border-reward/40 bg-amber-50 dark:bg-reward/10 text-xs text-amber-900 dark:text-reward flex items-center gap-2.5">
+                <ShieldCheck className="w-5 h-5 text-amber-700 dark:text-reward shrink-0" />
                 <div>
                   <p className="font-bold">Injection SQL maîtrisée &amp; neutralisée (+80 XP) !</p>
-                  <p className="text-[11px]">
+                  <p className="text-xs">
                     {breachObserved
                       ? 'Vous avez constaté la faille en direct puis appliqué la bonne correction.'
                       : 'Vos requêtes paramétrées bloquent désormais toutes les tentatives SQLi.'}
@@ -976,18 +978,18 @@ export const SqlInjectionLab: React.FC<SqlInjectionLabProps> = ({
           {/* Code Diff: Vulnerable vs Remediated */}
           <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
             <div className="flex items-center gap-2">
-              <Code2 className="w-4 h-4 text-sky-700 dark:text-sky-400" />
+              <Code2 className="w-4 h-4 text-action-deep dark:text-action" />
               <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
                 Code Backend : Avant (Vulnérable) vs Après (Sécurisé)
               </h3>
             </div>
 
-            <div className="space-y-2.5 font-mono text-[11px]">
+            <div className="space-y-2.5 font-mono text-xs">
               <div className="p-3 rounded-lg bg-red-50/80 dark:bg-red-950/40 border border-red-200 dark:border-red-900 space-y-1">
                 <p className="font-sans font-bold text-red-800 dark:text-red-300">
                   ✕ À NE JAMAIS FAIRE (Concaténation directe)
                 </p>
-                <pre className="text-red-950 dark:text-red-200 whitespace-pre-wrap leading-relaxed">
+                <pre tabIndex={0} className="text-red-950 dark:text-red-200 whitespace-pre-wrap leading-relaxed">
 {`const sql = "SELECT * FROM users WHERE email = '" + email + "'";
 db.query(sql);`}
                 </pre>
@@ -997,7 +999,7 @@ db.query(sql);`}
                 <p className="font-sans font-bold text-emerald-800 dark:text-emerald-300">
                   ✓ BONNE PRATIQUE (Requête Préparée / Paramétrée)
                 </p>
-                <pre className="text-emerald-950 dark:text-emerald-200 whitespace-pre-wrap leading-relaxed">
+                <pre tabIndex={0} className="text-emerald-950 dark:text-emerald-200 whitespace-pre-wrap leading-relaxed">
 {`const sql = "SELECT id, email, role FROM users WHERE email = $1";
 db.query(sql, [email]); // Donnée isolée, jamais interprétée`}
                 </pre>

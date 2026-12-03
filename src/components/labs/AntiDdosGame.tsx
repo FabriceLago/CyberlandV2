@@ -700,7 +700,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
               type="button"
               onClick={handleGuidedResolution}
               disabled={isAutoSolving}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-action-deep hover:bg-teal-800 disabled:opacity-60 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
             >
               <Wand2 className="w-4 h-4" />
               {isAutoSolving ? 'Résolution en cours...' : 'Démo : Comment résoudre'}
@@ -756,7 +756,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
                   <Flame className={`w-4 h-4 ${isSelected ? 'text-rose-500' : 'text-slate-400'}`} />
                   {item.name}
                 </span>
-                <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-mono font-semibold text-slate-600 dark:text-slate-400">
                   {item.layer}
                 </span>
               </div>
@@ -770,14 +770,14 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
 
       {/* Victory Banner when DDoS is neutralized */}
       {mitigatedVictory && (
-        <div className="rounded-2xl border border-emerald-300 dark:border-emerald-700/70 bg-emerald-50 dark:bg-emerald-950/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="rounded-2xl border border-amber-300 dark:border-reward/40 bg-amber-50 dark:bg-reward/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+            <ShieldCheck className="w-6 h-6 text-amber-700 dark:text-reward shrink-0 mt-0.5" />
             <div>
-              <div className="font-extrabold text-sm sm:text-base text-emerald-900 dark:text-emerald-200">
+              <div className="font-extrabold text-sm sm:text-base text-amber-900 dark:text-reward">
                 Attaque {scenario.name} neutralisée avec succès ! (+100 XP Cyberland)
               </div>
-              <p className="text-xs sm:text-sm text-emerald-800 dark:text-emerald-300/90 mt-0.5">
+              <p className="text-xs sm:text-sm text-amber-900 dark:text-reward mt-0.5">
                 {mitigationStats.pct} % du trafic botnet est désormais filtré avant le serveur d’origine. Les visiteurs légitimes accèdent de nouveau au site en {latencyMs} ms.
               </p>
             </div>
@@ -789,7 +789,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
               const next = order[(order.indexOf(scenarioId) + 1) % order.length];
               handleSelectScenario(next);
             }}
-            className="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
+            className="shrink-0 px-3.5 py-2 rounded-xl bg-action-deep hover:bg-teal-800 text-white text-xs font-bold transition-colors"
           >
             Tester l’attaque suivante
           </button>
@@ -806,7 +806,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
           <div className="mt-1.5 text-lg sm:text-xl font-black text-slate-900 dark:text-white tabular-nums">
             {attackActive ? scenario.rawVolumeLabel : '0 req/s'}
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
             {attackActive ? scenario.zombieCount : 'Attaque stoppée'}
           </div>
         </div>
@@ -814,20 +814,20 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-3.5">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>Trafic filtré (Mitigation)</span>
-            <Shield className="w-4 h-4 text-indigo-500" />
+            <Shield className="w-4 h-4 text-action-deep dark:text-action" />
           </div>
           <div
             className={`mt-1.5 text-lg sm:text-xl font-black tabular-nums ${
               mitigationStats.pct >= 85
-                ? 'text-emerald-600 dark:text-emerald-400'
+                ? 'text-emerald-700 dark:text-emerald-400'
                 : mitigationStats.pct >= 40
-                  ? 'text-amber-600 dark:text-amber-400'
-                  : 'text-rose-600 dark:text-rose-400'
+                  ? 'text-amber-700 dark:text-amber-400'
+                  : 'text-rose-700 dark:text-rose-400'
             }`}
           >
             {mitigationStats.pct} %
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
             {blockedTotal.toLocaleString('fr-FR')} paquets bloqués
           </div>
         </div>
@@ -835,15 +835,15 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-3.5">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>CPU Serveur d’origine</span>
-            <Cpu className="w-4 h-4 text-sky-500" />
+            <Cpu className="w-4 h-4 text-action-deep dark:text-action" />
           </div>
           <div
             className={`mt-1.5 text-lg sm:text-xl font-black tabular-nums ${
               originCpu >= 85
-                ? 'text-rose-600 dark:text-rose-400'
+                ? 'text-rose-700 dark:text-rose-400'
                 : originCpu >= 50
-                  ? 'text-amber-600 dark:text-amber-400'
-                  : 'text-emerald-600 dark:text-emerald-400'
+                  ? 'text-amber-700 dark:text-amber-400'
+                  : 'text-emerald-700 dark:text-emerald-400'
             }`}
           >
             {originCpu} %
@@ -864,15 +864,15 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
           <div
             className={`mt-1.5 text-lg sm:text-xl font-black tabular-nums ${
               latencyMs >= 900
-                ? 'text-rose-600 dark:text-rose-400'
+                ? 'text-rose-700 dark:text-rose-400'
                 : latencyMs >= 220
-                  ? 'text-amber-600 dark:text-amber-400'
-                  : 'text-emerald-600 dark:text-emerald-400'
+                  ? 'text-amber-700 dark:text-amber-400'
+                  : 'text-emerald-700 dark:text-emerald-400'
             }`}
           >
             {latencyMs >= 1000 ? `${(latencyMs / 1000).toFixed(1)} s` : `${latencyMs} ms`}
           </div>
-          <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">
+          <div className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">
             {serverStatus.label}
           </div>
         </div>
@@ -881,15 +881,15 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
       {/* Main Live Stage: Animated Network Topology + Real-Time Remediation Controls */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         {/* Left / Main Visual Stage (7 cols) */}
-        <div className="xl:col-span-7 space-y-4">
+        <div className="xl:col-span-12 space-y-4">
           {/* Animated Packet Flow Topology */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100 p-4 sm:p-5 overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
-                <Activity className="w-4 h-4 text-cyan-400" />
+                <Activity className="w-4 h-4 text-action" />
                 Flux réseau temps réel · {scenario.name}
               </div>
-              <div className="flex items-center gap-3 text-[11px] font-mono text-slate-400">
+              <div className="flex items-center gap-3 text-xs font-mono text-slate-400">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
                   Botnet ({scenario.packetTag})
@@ -918,10 +918,10 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
             </div>
 
             {/* Responsive SVG Flow Canvas */}
-            <div className="relative w-full">
+            <div className="relative w-full overflow-x-auto" tabIndex={0}>
               <svg
                 viewBox="0 0 760 270"
-                className="w-full h-auto select-none"
+                className="w-full min-w-[912px] h-auto select-none"
                 role="img"
                 aria-label="Schéma animé du trafic DDoS, de la couche de mitigation et du serveur d'origine"
               >
@@ -1019,14 +1019,14 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
                           stroke={isOn ? (isRec ? '#34d399' : '#6366f1') : '#334155'}
                           strokeWidth="1.2"
                         />
-                        <text x="10" y="14" fill={isOn ? '#ffffff' : '#64748b'} fontSize="9.5" fontWeight="700">
+                        <text x="10" y="14" fill={isOn ? '#ffffff' : '#94a3b8'} fontSize="10" fontWeight="700">
                           {ctrl.name.slice(0, 18)}
                         </text>
                         <text
                           x="10"
                           y="26"
-                          fill={isOn ? (isRec ? '#6ee7b7' : '#a5b4fc') : '#475569'}
-                          fontSize="8.8"
+                          fill={isOn ? (isRec ? '#6ee7b7' : '#a5b4fc') : '#94a3b8'}
+                          fontSize="10"
                           fontFamily="monospace"
                         >
                           {isOn ? `ACTIF · ${ctrl.dropLabel}` : 'INACTIF'}
@@ -1131,7 +1131,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
                           y={y - 8}
                           textAnchor="end"
                           fill="#a5b4fc"
-                          fontSize="9"
+                          fontSize="10"
                           fontFamily="monospace"
                           fontWeight="700"
                         >
@@ -1146,7 +1146,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
                     const fade = Math.max(0, 1 - (pkt.progress - 82) / 12);
                     return (
                       <g key={pkt.id} opacity={fade}>
-                        <text x={568} y={y - 6} textAnchor="end" fill="#fda4af" fontSize="9.5" fontFamily="monospace" fontWeight="700">
+                        <text x={568} y={y - 6} textAnchor="end" fill="#fda4af" fontSize="10" fontFamily="monospace" fontWeight="700">
                           503
                         </text>
                         <circle cx={x} cy={y} r="5" fill="#fb7185" />
@@ -1173,7 +1173,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
                 <span className="font-bold text-white">Objectif de défense :</span> filtrer ≥ 88 % du botnet et ramener le CPU serveur sous 42 %.
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-[11px] font-mono text-slate-400 tabular-nums">
+                <span className="text-xs font-mono text-slate-400 tabular-nums">
                   Stabilisation {Math.round((stableTicks / 6) * 100)} %
                 </span>
                 <div className="w-24 h-2 rounded-full bg-slate-800 overflow-hidden">
@@ -1190,16 +1190,16 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Layers className="w-4 h-4 text-indigo-500" />
+                <Layers className="w-4 h-4 text-action-deep dark:text-action" />
                 Courbe temps réel : Trafic brut vs Charge serveur
               </h3>
-              <div className="flex items-center gap-3 text-[11px] font-medium text-slate-600 dark:text-slate-400">
+              <div className="flex items-center gap-3 text-xs font-medium text-slate-600 dark:text-slate-400">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-3 h-0.5 bg-rose-500 inline-block" />
                   Trafic brut entrant
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-3 h-2 rounded-xs bg-indigo-500/70 inline-block" />
+                  <span className="w-3 h-2 rounded-xs bg-emerald-500/70 inline-block" />
                   Charge serveur
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -1220,7 +1220,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
                 strokeWidth="1.2"
                 strokeDasharray="4 4"
               />
-              <text x="6" y={thresholdY - 4} fill="#d97706" fontSize="9.5" fontFamily="monospace" fontWeight="700">
+              <text x="6" y={thresholdY - 4} className="fill-amber-700 dark:fill-amber-400" fontSize="12" fontFamily="monospace" fontWeight="700">
                 Capacité max serveur (100 %)
               </text>
 
@@ -1249,12 +1249,12 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
         </div>
 
         {/* Right Column: Live Remediation Controls + Step-by-Step Guide (5 cols) */}
-        <div className="xl:col-span-5 space-y-4">
+        <div className="xl:col-span-12 space-y-4">
           {/* Interactive Defense Switches */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2 mb-3">
               <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                <Shield className="w-4 h-4 text-indigo-500" />
+                <Shield className="w-4 h-4 text-action-deep dark:text-action" />
                 Contre-mesures en temps réel
               </h3>
               <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
@@ -1287,7 +1287,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
                           <span className="font-bold text-sm text-slate-900 dark:text-white">
                             {ctrl.name}
                           </span>
-                          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                          <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
                             {ctrl.layer}
                           </span>
                         </div>
@@ -1298,19 +1298,19 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
 
                       <div className="shrink-0 flex flex-col items-end gap-1">
                         <span
-                          className={`px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide ${
+                          className={`px-2 py-0.5 rounded-md text-xs font-bold uppercase tracking-wide ${
                             isOn
-                              ? 'bg-emerald-600 text-white'
+                              ? 'bg-emerald-700 text-white'
                               : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                           }`}
                         >
                           {isOn ? 'Actif' : 'Inactif'}
                         </span>
                         <span
-                          className={`text-[10.5px] font-mono font-semibold tabular-nums ${
+                          className={`text-xs font-mono font-semibold tabular-nums ${
                             weightPct >= 25
                               ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-slate-400 dark:text-slate-500'
+                              : 'text-slate-600 dark:text-slate-400'
                           }`}
                         >
                           Impact : -{weightPct}%
@@ -1344,7 +1344,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
                       isDone
                         ? 'bg-emerald-50/90 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-700/60'
                         : isHighlighted
-                          ? 'bg-indigo-50 dark:bg-indigo-950/30 border-indigo-400'
+                          ? 'bg-teal-50 dark:bg-teal-950/30 border-teal-400'
                           : 'bg-white dark:bg-slate-950/50 border-slate-200 dark:border-slate-800'
                     }`}
                   >
@@ -1353,7 +1353,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
                         {step.title}
                       </span>
                       {isDone ? (
-                        <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
+                        <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           Appliqué
                         </span>
@@ -1361,7 +1361,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
                         <button
                           type="button"
                           onClick={() => toggleDefense(step.defenseId)}
-                          className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                          className="text-xs font-bold text-action-deep dark:text-action hover:underline"
                         >
                           Appliquer
                         </button>
@@ -1389,7 +1389,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
             }}
             className={`px-3.5 py-2 text-xs sm:text-sm font-bold border-b-2 transition-colors inline-flex items-center gap-1.5 ${
               activeBottomTab === 'logs'
-                ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
+                ? 'border-action-deep dark:border-action text-action-deep dark:text-action'
                 : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
@@ -1404,7 +1404,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
             }}
             className={`px-3.5 py-2 text-xs sm:text-sm font-bold border-b-2 transition-colors inline-flex items-center gap-1.5 ${
               activeBottomTab === 'config'
-                ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
+                ? 'border-action-deep dark:border-action text-action-deep dark:text-action'
                 : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
@@ -1414,23 +1414,23 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
         </div>
 
         {activeBottomTab === 'logs' ? (
-          <div className="p-4 space-y-2 max-h-56 overflow-y-auto font-mono text-xs">
+          <div className="p-4 space-y-2 max-h-56 overflow-y-auto font-mono text-xs" tabIndex={0}>
             {logs.map((entry) => (
               <div
                 key={entry.id}
                 className="flex items-start gap-2.5 py-1.5 border-b border-slate-100 dark:border-slate-800/80 last:border-0"
               >
-                <span className="text-slate-400 dark:text-slate-500 shrink-0 tabular-nums">
+                <span className="text-slate-600 dark:text-slate-400 shrink-0 tabular-nums">
                   [{entry.time}]
                 </span>
                 <span
                   className={`font-bold uppercase shrink-0 ${
                     entry.level === 'alert'
-                      ? 'text-rose-600 dark:text-rose-400'
+                      ? 'text-rose-700 dark:text-rose-400'
                       : entry.level === 'defense'
-                        ? 'text-indigo-600 dark:text-indigo-400'
+                        ? 'text-action-deep dark:text-action'
                         : entry.level === 'success'
-                          ? 'text-emerald-600 dark:text-emerald-400'
+                          ? 'text-emerald-700 dark:text-emerald-400'
                           : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
@@ -1452,10 +1452,10 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
           <div className="p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
-                <Globe className="w-4 h-4 text-indigo-500" />
+                <Globe className="w-4 h-4 text-action-deep dark:text-action" />
                 {scenario.configTitle}
               </div>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
                 Tick #{tick}
               </span>
             </div>
@@ -1465,7 +1465,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
                   <AlertTriangle className="w-3.5 h-3.5" />
                   Avant (Vulnérable)
                 </div>
-                <pre className="text-[11.5px] font-mono text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">
+                <pre tabIndex={0} className="text-xs font-mono text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">
                   {scenario.vulnerableSnippet}
                 </pre>
               </div>
@@ -1474,7 +1474,7 @@ export const AntiDdosGame: React.FC<AntiDdosGameProps> = ({
                   <Users className="w-3.5 h-3.5" />
                   Après (Résilient en production)
                 </div>
-                <pre className="text-[11.5px] font-mono text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">
+                <pre tabIndex={0} className="text-xs font-mono text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">
                   {scenario.hardenedSnippet}
                 </pre>
               </div>

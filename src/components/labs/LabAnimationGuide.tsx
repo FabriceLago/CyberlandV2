@@ -364,7 +364,7 @@ export const LabAnimationGuide: React.FC<LabAnimationGuideProps> = ({
                       <span>{copiedExample ? 'Copié' : 'Copier'}</span>
                     </button>
                   </div>
-                  <div className="rounded-lg bg-slate-950 text-teal-200 px-3 py-2 font-mono text-[11.5px] leading-relaxed break-words">
+                  <div className="rounded-lg bg-slate-950 text-teal-200 px-3 py-2 font-mono text-xs leading-relaxed break-words">
                     {guide.exampleAction}
                   </div>
                 </div>
