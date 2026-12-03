@@ -190,7 +190,7 @@ export const HttpApiInspectorLab: React.FC = () => {
       {/* Left: Request Builder */}
       <section className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
         <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
-          <p className="text-xs font-medium text-sky-700 dark:text-sky-400">
+          <p className="text-xs font-medium text-action-deep dark:text-action">
             Client REST interactif · Codes HTTP (2xx, 3xx, 4xx, 5xx)
           </p>
           <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-100">
@@ -214,7 +214,7 @@ export const HttpApiInspectorLab: React.FC = () => {
                 }}
                 className={`px-3.5 py-2 text-xs font-mono font-bold rounded-lg border transition-colors ${
                   method === m
-                    ? 'bg-sky-700 text-white border-sky-700'
+                    ? 'bg-action-deep text-white border-action-deep'
                     : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
                 }`}
               >
@@ -240,12 +240,12 @@ export const HttpApiInspectorLab: React.FC = () => {
                 }}
                 className={`w-full text-left px-3.5 py-2.5 rounded-lg border transition-colors ${
                   endpoint === ep.path
-                    ? 'bg-sky-50 dark:bg-sky-950/50 border-sky-600 text-sky-950 dark:text-sky-100'
+                    ? 'bg-teal-50 dark:bg-teal-950/50 border-action-deep text-teal-950 dark:text-teal-100'
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
               >
                 <p className="font-mono text-xs font-bold">{ep.label}</p>
-                <p className="text-[11px] opacity-80">{ep.description}</p>
+                <p className="text-xs opacity-80">{ep.description}</p>
               </button>
             ))}
           </div>
@@ -274,7 +274,7 @@ export const HttpApiInspectorLab: React.FC = () => {
                 }}
                 className={`px-2.5 py-2 text-xs font-semibold rounded-lg border transition-colors ${
                   role === r.id
-                    ? 'bg-slate-900 dark:bg-sky-700 text-white border-slate-900 dark:border-sky-700'
+                    ? 'bg-slate-900 dark:bg-teal-700 text-white border-slate-900 dark:border-teal-700'
                     : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                 }`}
               >
@@ -287,7 +287,7 @@ export const HttpApiInspectorLab: React.FC = () => {
         <button
           type="button"
           onClick={handleSend}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors"
         >
           <Send className="w-4 h-4" />
           Envoyer la requête HTTPS
@@ -298,7 +298,7 @@ export const HttpApiInspectorLab: React.FC = () => {
       <section className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="flex items-center gap-2">
-            <Code2 className="w-5 h-5 text-sky-700 dark:text-sky-400" />
+            <Code2 className="w-5 h-5 text-action-deep dark:text-action" />
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
               Réponse du serveur Cyberland
             </h3>
@@ -323,7 +323,7 @@ export const HttpApiInspectorLab: React.FC = () => {
             response.category === 'ok'
               ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200'
               : response.category === 'redirect'
-              ? 'bg-sky-50 dark:bg-sky-950/40 border-sky-300 dark:border-sky-800 text-sky-950 dark:text-sky-200'
+              ? 'bg-teal-50 dark:bg-teal-950/40 border-teal-300 dark:border-teal-800 text-teal-950 dark:text-teal-200'
               : 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800 text-amber-950 dark:text-amber-200'
           }`}
         >
@@ -332,7 +332,7 @@ export const HttpApiInspectorLab: React.FC = () => {
 
         {/* Raw HTTP Trace */}
         <div className="bg-slate-950 text-slate-100 rounded-xl p-4 font-mono text-xs space-y-3 overflow-x-auto border border-slate-800">
-          <div className="space-y-0.5 text-sky-300">
+          <div className="space-y-0.5 text-teal-300">
             <p>
               &gt; {method} {endpoint} HTTP/2
             </p>
@@ -351,7 +351,7 @@ export const HttpApiInspectorLab: React.FC = () => {
               </p>
             ))}
           </div>
-          <pre className="border-t border-slate-800 pt-2.5 text-amber-200 whitespace-pre-wrap">
+          <pre tabIndex={0} className="border-t border-slate-800 pt-2.5 text-amber-200 whitespace-pre-wrap">
             {response.body}
           </pre>
         </div>
@@ -369,7 +369,7 @@ export const HttpApiInspectorLab: React.FC = () => {
               className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"
             >
               <p className={`font-mono font-bold ${fam.tone}`}>{fam.code}</p>
-              <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">{fam.label}</p>
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">{fam.label}</p>
             </div>
           ))}
         </div>

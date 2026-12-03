@@ -406,7 +406,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-white/[0.08]">
         <div className="space-y-1.5">
-          <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-mono text-slate-600 dark:text-slate-400">
             Moteur Pare-feu Stateful · Évaluation First-Match-Wins · {passedChecks}/{complianceChecks.length} contrôles sécurité conformes
           </div>
           <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
@@ -434,7 +434,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
               playClick();
               updateRules(() => ZERO_TRUST_PRESET);
             }}
-            className="px-3 py-2 text-xs font-semibold rounded-lg text-white bg-[#0369A1] hover:bg-[#075985]"
+            className="px-3 py-2 text-xs font-semibold rounded-lg text-white bg-action-deep hover:bg-teal-800"
           >
             Modèle Zero Trust
           </button>
@@ -443,14 +443,14 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
 
       {/* Rules Table */}
       <div className="rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+        <div className="px-4 py-3 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between text-xs font-mono text-slate-600 dark:text-slate-400">
           <span>Table des règles (évaluée de haut en bas — première correspondance appliquée)</span>
           <span className="tabular-nums">{rules.length} règle(s) + Implicit DENY ALL</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-white/[0.03] text-slate-500 dark:text-slate-400 font-mono border-b border-slate-200/80 dark:border-white/[0.08]">
+            <thead className="bg-slate-50 dark:bg-white/[0.03] text-slate-600 dark:text-slate-400 font-mono border-b border-slate-200/80 dark:border-white/[0.08]">
               <tr>
                 <th className="py-2.5 px-3">#</th>
                 <th className="py-2.5 px-3">Action</th>
@@ -470,7 +470,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
                     key={r.id}
                     className={`${
                       isMatched
-                        ? 'bg-sky-50/90 dark:bg-sky-500/15'
+                        ? 'bg-teal-50/90 dark:bg-teal-500/15'
                         : !r.enabled
                           ? 'opacity-50'
                           : ''
@@ -483,14 +483,14 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
                       <span
                         className={`font-bold ${
                           r.action === 'ALLOW'
-                            ? 'text-emerald-600 dark:text-emerald-400'
-                            : 'text-rose-600 dark:text-rose-400'
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-rose-700 dark:text-rose-400'
                         }`}
                       >
                         {r.action}
                       </span>
                       {r.log && (
-                        <span className="ml-1.5 text-[10px] text-slate-400">+LOG</span>
+                        <span className="ml-1.5 text-xs text-slate-600 dark:text-slate-400">+LOG</span>
                       )}
                     </td>
                     <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">{r.direction}</td>
@@ -532,7 +532,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
                               )
                             );
                           }}
-                          className="px-2 py-1 text-[11px] font-sans font-semibold rounded border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10"
+                          className="px-2 py-1 text-xs font-sans font-semibold rounded border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10"
                         >
                           {r.enabled ? 'Actif' : 'Inactif'}
                         </button>
@@ -562,14 +562,14 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
                 }
               >
                 <td className="py-2.5 px-3 text-slate-400">∞</td>
-                <td className="py-2.5 px-3 font-bold text-rose-600 dark:text-rose-400">
-                  DENY <span className="text-[10px] text-slate-400 font-normal">+LOG</span>
+                <td className="py-2.5 px-3 font-bold text-rose-700 dark:text-rose-400">
+                  DENY <span className="text-xs text-slate-600 dark:text-slate-400 font-normal">+LOG</span>
                 </td>
-                <td className="py-2.5 px-3 text-slate-500">ANY</td>
-                <td className="py-2.5 px-3 text-slate-500">0.0.0.0/0</td>
-                <td className="py-2.5 px-3 text-slate-500">0.0.0.0/0</td>
-                <td className="py-2.5 px-3 text-slate-500">ANY/ANY</td>
-                <td colSpan={2} className="py-2.5 px-3 font-sans text-slate-500 italic">
+                <td className="py-2.5 px-3 text-slate-600 dark:text-slate-400">ANY</td>
+                <td className="py-2.5 px-3 text-slate-600 dark:text-slate-400">0.0.0.0/0</td>
+                <td className="py-2.5 px-3 text-slate-600 dark:text-slate-400">0.0.0.0/0</td>
+                <td className="py-2.5 px-3 text-slate-600 dark:text-slate-400">ANY/ANY</td>
+                <td colSpan={2} className="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-400 italic">
                   Règle implicite finale (tout flux non explicitement autorisé est bloqué)
                 </td>
               </tr>
@@ -583,9 +583,10 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
           className="p-4 border-t border-slate-200/80 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.02] grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 items-end"
         >
           <div>
-            <label className="block text-[11px] font-medium text-slate-500 mb-1">Action</label>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Action</label>
             <select
               value={newAction}
+              aria-label="Action"
               onChange={(e) => setNewAction(e.target.value as FwAction)}
               className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
             >
@@ -594,9 +595,10 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500 mb-1">Flux</label>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Flux</label>
             <select
               value={newDir}
+              aria-label="Flux"
               onChange={(e) => setNewDir(e.target.value as FwDirection)}
               className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
             >
@@ -605,27 +607,30 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500 mb-1">Source CIDR</label>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Source CIDR</label>
             <input
               type="text"
               value={newSrc}
+              aria-label="Source CIDR"
               onChange={(e) => setNewSrc(e.target.value)}
               className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500 mb-1">Dest CIDR</label>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Dest CIDR</label>
             <input
               type="text"
               value={newDst}
+              aria-label="Dest CIDR"
               onChange={(e) => setNewDst(e.target.value)}
               className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500 mb-1">Protocole</label>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Protocole</label>
             <select
               value={newProto}
+              aria-label="Protocole"
               onChange={(e) => setNewProto(e.target.value as FwProto)}
               className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
             >
@@ -636,27 +641,29 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500 mb-1">Port</label>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Port</label>
             <input
               type="text"
               value={newPort}
+              aria-label="Port"
               onChange={(e) => setNewPort(e.target.value)}
               placeholder="443 ou ANY"
               className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500 mb-1">Libellé</label>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Libellé</label>
             <input
               type="text"
               value={newComment}
+              aria-label="Libellé"
               onChange={(e) => setNewComment(e.target.value)}
               placeholder="Ex: HTTPS DMZ"
               className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
             />
           </div>
           <div className="flex items-center gap-2">
-            <label className="inline-flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300 shrink-0">
+            <label className="inline-flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300 shrink-0">
               <input
                 type="checkbox"
                 checked={newLog}
@@ -666,7 +673,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
             </label>
             <button
               type="submit"
-              className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg text-white bg-[#0369A1] hover:bg-[#075985]"
+              className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg text-white bg-action-deep hover:bg-teal-800"
             >
               <Plus className="w-3.5 h-3.5" />
               Ajouter
@@ -692,7 +699,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
                   onClick={() => handleRunPacket(pkt)}
                   className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
                     selected
-                      ? 'bg-[#0369A1] text-white'
+                      ? 'bg-action-deep text-white'
                       : 'bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/10'
                   }`}
                 >
@@ -724,7 +731,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
             {lastEval.steps.map((s) => (
               <div
                 key={s.ruleId}
-                className={s.matched ? 'text-sky-300 font-semibold' : 'text-slate-400'}
+                className={s.matched ? 'text-teal-300 font-semibold' : 'text-slate-400'}
               >
                 Règle #{s.index} : {s.reason}
               </div>
@@ -738,10 +745,10 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
 
           {connLog.length > 0 && (
             <div className="space-y-1.5">
-              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
                 Journal Stateful récent :
               </div>
-              <div className="space-y-1 font-mono text-[11px]">
+              <div className="space-y-1 font-mono text-xs">
                 {connLog.slice(0, 4).map((entry) => (
                   <div
                     key={entry.id}
@@ -753,8 +760,8 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
                     <span
                       className={
                         entry.action === 'ALLOW'
-                          ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
-                          : 'text-rose-600 dark:text-rose-400 font-semibold'
+                          ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
+                          : 'text-rose-700 dark:text-rose-400 font-semibold'
                       }
                     >
                       {entry.action === 'ALLOW' ? 'ESTABLISHED' : 'DROPPED'}
@@ -772,7 +779,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
               Audit de conformité Pare-feu
             </h3>
-            <span className="font-mono text-xs font-semibold text-[#0369A1] dark:text-sky-400 tabular-nums">
+            <span className="font-mono text-xs font-semibold text-action-deep dark:text-action tabular-nums">
               {passedChecks}/{complianceChecks.length}
             </span>
           </div>
@@ -781,14 +788,14 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
             {complianceChecks.map((chk) => (
               <div key={chk.id} className="pt-3 first:pt-0 flex items-start gap-2.5 text-xs">
                 {chk.pass ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-amber-700 dark:text-reward shrink-0 mt-0.5" />
                 ) : (
                   <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                 )}
                 <span
                   className={
                     chk.pass
-                      ? 'text-emerald-700 dark:text-emerald-400 font-medium'
+                      ? 'text-amber-700 dark:text-reward font-medium'
                       : 'text-slate-700 dark:text-slate-300'
                   }
                 >
@@ -799,7 +806,7 @@ export const FirewallRuleEngineSim: React.FC<FirewallRuleEngineSimProps> = ({
           </div>
 
           {passedChecks === complianceChecks.length ? (
-            <div className="p-3.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2">
+            <div className="p-3.5 rounded-lg bg-amber-50 dark:bg-reward/10 border border-amber-300 dark:border-reward/40 text-xs text-amber-900 dark:text-reward flex items-start gap-2">
               <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
               <div>
                 <strong>Politique pare-feu durcie validée !</strong> +140 XP attribués. Tous les flux légitimes passent et les mouvements latéraux sont neutralisés.

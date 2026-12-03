@@ -1040,7 +1040,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="space-y-1.5 max-w-3xl">
-            <p className="text-xs font-medium text-sky-700 dark:text-cyan-400">
+            <p className="text-xs font-medium text-action-deep dark:text-action">
               Topologie 2D ultra-fluide · Manipulation directe Routeur L3, Pare-feu ACL, Serveurs &amp; Paquets
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
@@ -1055,8 +1055,8 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
 
           <div className="flex items-center gap-3 shrink-0">
             <div className="text-right font-mono tabular-nums">
-              <div className="text-xs text-slate-500 dark:text-slate-400">Objectifs réseau</div>
-              <div className="text-lg font-bold text-emerald-700 dark:text-emerald-400">
+              <div className="text-xs text-slate-600 dark:text-slate-400">Objectifs réseau</div>
+              <div className="text-lg font-bold text-amber-700 dark:text-reward">
                 {completedChallengesCount} / {challenges.length}
                 {rewardClaimed ? ' · +120 XP' : ''}
               </div>
@@ -1079,16 +1079,16 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
               key={ch.id}
               className={`p-3.5 rounded-xl border text-xs space-y-1 transition-colors ${
                 ch.done
-                  ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30'
+                  ? 'border-amber-300 dark:border-reward/40 bg-amber-50 dark:bg-reward/10'
                   : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50'
               }`}
             >
               <div className="flex items-center justify-between gap-2 font-semibold">
                 <span className="text-slate-900 dark:text-slate-100">{ch.title}</span>
                 {ch.done ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-amber-700 dark:text-reward shrink-0" />
                 ) : (
-                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
                     À faire
                   </span>
                 )}
@@ -1102,14 +1102,14 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
       {/* Main 2-Zone Sandbox: Left Interactive SVG Topology + Packet Injector | Right Live Device Config */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* LEFT ZONE (7 cols): Interactive Topology Canvas + Live Packet Injector + Hop Trace */}
-        <div className="xl:col-span-7 space-y-5">
+        <div className="xl:col-span-12 space-y-5">
           {/* Interactive SVG Network Canvas */}
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
             <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-semibold text-slate-800 dark:text-slate-200">
                 Topologie manipulable (cliquez pour configurer · glissez pour réorganiser)
               </span>
-              <span className="font-mono tabular-nums text-slate-500 dark:text-slate-400">
+              <span className="font-mono tabular-nums text-slate-600 dark:text-slate-400">
                 Politique FW :{' '}
                 <strong
                   className={
@@ -1123,14 +1123,14 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
               </span>
             </div>
 
-            <div className="bg-slate-950 p-2 sm:p-3 overflow-x-auto">
+            <div className="bg-slate-950 p-2 sm:p-3 overflow-x-auto" tabIndex={0}>
               <svg
                 ref={svgRef}
                 viewBox="0 0 860 380"
                 onPointerMove={handleSvgPointerMove}
                 onPointerUp={handleSvgPointerUp}
                 onPointerLeave={handleSvgPointerUp}
-                className="w-full min-w-[640px] h-auto select-none touch-none"
+                className="w-full min-w-[1032px] h-auto select-none touch-none"
                 role="img"
                 aria-label="Topologie réseau interactive avec postes, routeur, pare-feu et serveurs"
               >
@@ -1204,7 +1204,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                             : blockedHere
                             ? '#f43f5e'
                             : activeEdge
-                            ? '#22d3ee'
+                            ? '#2dd4bf'
                             : '#334155'
                         }
                         strokeWidth={activeEdge ? 3.5 : 2}
@@ -1224,7 +1224,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                         y={my + 3}
                         textAnchor="middle"
                         fill={activeEdge ? '#67e8f9' : '#94a3b8'}
-                        fontSize="9.5"
+                        fontSize="10"
                         fontFamily="monospace"
                       >
                         {label}
@@ -1248,7 +1248,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                     : isOkHere
                     ? '#34d399'
                     : isSelected
-                    ? '#38bdf8'
+                    ? '#2dd4bf'
                     : '#475569';
 
                   const fillBg = !node.online
@@ -1297,7 +1297,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                         y="7"
                         textAnchor="middle"
                         fill="#94a3b8"
-                        fontSize="9.5"
+                        fontSize="10"
                       >
                         {node.role}
                       </text>
@@ -1305,8 +1305,8 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                         x="0"
                         y="20"
                         textAnchor="middle"
-                        fill={node.online ? '#38bdf8' : '#f43f5e'}
-                        fontSize="9.5"
+                        fill={node.online ? '#2dd4bf' : '#f43f5e'}
+                        fontSize="10"
                         fontFamily="monospace"
                       >
                         {node.online ? node.ip : 'HORS LIGNE'}
@@ -1324,7 +1324,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                       width="92"
                       height="20"
                       rx="6"
-                      fill={currentHop.status === 'blocked' ? '#be123c' : '#0284c7'}
+                      fill={currentHop.status === 'blocked' ? '#be123c' : '#0d9488'}
                       stroke="#ffffff"
                       strokeWidth="1"
                     />
@@ -1333,7 +1333,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                       y="2.5"
                       textAnchor="middle"
                       fill="#ffffff"
-                      fontSize="9.5"
+                      fontSize="10"
                       fontWeight="700"
                       fontFamily="monospace"
                     >
@@ -1351,7 +1351,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 inline-flex items-center gap-2">
-                <Activity className="w-4 h-4 text-sky-700 dark:text-cyan-400" />
+                <Activity className="w-4 h-4 text-action-deep dark:text-action" />
                 Générateur de paquets &amp; Test de flux en direct
               </h3>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -1369,9 +1369,9 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                       setActiveHopIndex(-1);
                       setIsPlaying(false);
                     }}
-                    className={`px-2 py-1 text-[11px] font-mono rounded border transition-colors whitespace-nowrap ${
+                    className={`px-2 py-1 text-xs font-mono rounded border transition-colors whitespace-nowrap ${
                       packet.protocol === preset.protocol && packet.port === preset.port
-                        ? 'bg-sky-700 dark:bg-cyan-400 text-white dark:text-slate-950 border-sky-700 dark:border-cyan-400 font-semibold'
+                        ? 'bg-action-deep dark:bg-action text-white dark:text-slate-950 border-action-deep dark:border-action font-semibold'
                         : 'bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800'
                     }`}
                   >
@@ -1383,9 +1383,10 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
               <label className="space-y-1">
-                <span className="text-slate-500 dark:text-slate-400 font-medium">Source</span>
+                <span className="text-slate-600 dark:text-slate-400 font-medium">Source</span>
                 <select
                   value={packet.srcId}
+                  aria-label="Source"
                   onChange={(e) => {
                     setPacket((p) => ({
                       ...p,
@@ -1402,9 +1403,10 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
               </label>
 
               <label className="space-y-1">
-                <span className="text-slate-500 dark:text-slate-400 font-medium">Destination</span>
+                <span className="text-slate-600 dark:text-slate-400 font-medium">Destination</span>
                 <select
                   value={packet.dstId}
+                  aria-label="Destination"
                   onChange={(e) => {
                     setPacket((p) => ({
                       ...p,
@@ -1421,9 +1423,10 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
               </label>
 
               <label className="space-y-1">
-                <span className="text-slate-500 dark:text-slate-400 font-medium">Protocole</span>
+                <span className="text-slate-600 dark:text-slate-400 font-medium">Protocole</span>
                 <select
                   value={packet.protocol}
+                  aria-label="Protocole"
                   onChange={(e) => {
                     setPacket((p) => ({
                       ...p,
@@ -1440,7 +1443,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
               </label>
 
               <label className="space-y-1">
-                <span className="text-slate-500 dark:text-slate-400 font-medium">Port</span>
+                <span className="text-slate-600 dark:text-slate-400 font-medium">Port</span>
                 <input
                   type="number"
                   min={0}
@@ -1459,9 +1462,10 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
               </label>
 
               <label className="space-y-1">
-                <span className="text-slate-500 dark:text-slate-400 font-medium">TTL initial</span>
+                <span className="text-slate-600 dark:text-slate-400 font-medium">TTL initial</span>
                 <select
                   value={packet.ttl}
+                  aria-label="TTL initial"
                   onChange={(e) => {
                     setPacket((p) => ({ ...p, ttl: Number(e.target.value) }));
                     setActiveHopIndex(-1);
@@ -1480,7 +1484,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                 <button
                   type="button"
                   onClick={handleSendPacket}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-sky-700 hover:bg-sky-800 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-300 text-white dark:text-slate-950 transition-colors whitespace-nowrap"
                 >
                   <Play className="w-3.5 h-3.5" />
                   Envoyer le paquet
@@ -1516,7 +1520,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
             {/* Live Hop-by-Hop Packet Trace Table */}
             <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 dark:bg-slate-950/70 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <thead className="bg-slate-50 dark:bg-slate-950/70 text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="py-2 px-3 font-semibold">Saut</th>
                     <th className="py-2 px-3 font-semibold">Équipement · Couche</th>
@@ -1534,21 +1538,21 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                         key={`${hop.nodeId}-${idx}`}
                         className={`transition-opacity ${
                           visible ? 'opacity-100' : 'opacity-30'
-                        } ${isCurrent ? 'bg-sky-50/70 dark:bg-cyan-950/35' : ''}`}
+                        } ${isCurrent ? 'bg-teal-50/70 dark:bg-teal-950/35' : ''}`}
                       >
-                        <td className="py-2 px-3 font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                        <td className="py-2 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-400">
                           #{idx + 1}
                         </td>
                         <td className="py-2 px-3 whitespace-nowrap">
                           <div className="font-mono font-bold text-slate-900 dark:text-slate-100">
                             {hop.nodeName}
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <div className="text-xs text-slate-600 dark:text-slate-400">
                             {hop.layer} · +{hop.latencyMs} ms
                           </div>
                         </td>
                         <td className="py-2 px-3">
-                          <div className="font-mono text-[11px] text-sky-700 dark:text-cyan-400">
+                          <div className="font-mono text-xs text-action-deep dark:text-action">
                             {hop.headerSummary}
                           </div>
                           <div className="text-slate-600 dark:text-slate-300 mt-0.5">
@@ -1579,7 +1583,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
         </div>
 
         {/* RIGHT ZONE (5 cols): Direct Equipment Inspector & Configuration Panel */}
-        <aside className="xl:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-5">
+        <aside className="xl:col-span-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-5">
           {/* Quick Equipment Selector Tabs */}
           <div className="flex flex-wrap gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-4">
             {nodes.map((n) => {
@@ -1594,7 +1598,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                   }}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono border transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-sky-700 dark:bg-cyan-400 text-white dark:text-slate-950 border-sky-700 dark:border-cyan-400 font-bold'
+                      ? 'bg-action-deep dark:bg-action text-white dark:text-slate-950 border-action-deep dark:border-action font-bold'
                       : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300'
                   }`}
                 >
@@ -1608,7 +1612,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
           {/* Selected Node Header & Power Switch */}
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono">
+              <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-mono">
                 <span>Zone {selectedNode.zone}</span>
                 <span aria-hidden="true">·</span>
                 <span>{selectedNode.ip}</span>
@@ -1639,7 +1643,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                   <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                     Traduction d&apos;adresses NAT / PAT (Sortie WAN)
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="text-xs text-slate-600 dark:text-slate-400">
                     Masque les IP privées 192.168.x.x derrière 198.51.100.1
                   </div>
                 </div>
@@ -1651,7 +1655,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                     natEnabled
-                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      ? 'bg-emerald-700 text-white border-emerald-700'
                       : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'
                   }`}
                 >
@@ -1672,11 +1676,11 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                       <div className="font-mono min-w-0">
                         <div className="font-bold text-slate-900 dark:text-slate-100">
                           {rt.destination}{' '}
-                          <span className="text-sky-700 dark:text-cyan-400 font-normal">
+                          <span className="text-action-deep dark:text-action font-normal">
                             ({rt.zone})
                           </span>
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <div className="text-xs text-slate-600 dark:text-slate-400">
                           via {rt.nextHop} · {rt.iface} · métrique {rt.metric}
                         </div>
                       </div>
@@ -1707,7 +1711,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                   <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                     Politique par défaut (si aucune règle ne correspond)
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="text-xs text-slate-600 dark:text-slate-400">
                     Bonne pratique Zero Trust : DEFAULT DENY
                   </div>
                 </div>
@@ -1720,7 +1724,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-colors whitespace-nowrap shrink-0 ${
                     defaultPolicy === 'DENY'
-                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      ? 'bg-emerald-700 text-white border-emerald-700'
                       : 'bg-amber-500 text-slate-950 border-amber-500'
                   }`}
                 >
@@ -1734,12 +1738,12 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                   <h4 className="font-bold text-slate-900 dark:text-slate-100">
                     Règles ACL ordonnées (1re correspondance gagne)
                   </h4>
-                  <span className="font-mono text-slate-500 dark:text-slate-400">
+                  <span className="font-mono text-slate-600 dark:text-slate-400">
                     {fwRules.filter((r) => r.enabled).length}/{fwRules.length} actives
                   </span>
                 </div>
 
-                <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+                <div className="space-y-2 max-h-72 overflow-y-auto pr-1" tabIndex={0}>
                   {fwRules.map((rule, idx) => {
                     const isMatched = evaluation.matchedRuleId === rule.id && activeHopIndex >= 0;
                     return (
@@ -1747,9 +1751,9 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                         key={rule.id}
                         className={`p-3 rounded-xl border text-xs space-y-2 transition-colors ${
                           isMatched
-                            ? 'border-sky-500 dark:border-cyan-400 bg-sky-50/60 dark:bg-cyan-950/30'
+                            ? 'border-teal-500 dark:border-action bg-teal-50/60 dark:bg-teal-950/30'
                             : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40'
-                        } ${!rule.enabled ? 'opacity-60' : ''}`}
+                        }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="font-mono font-semibold text-slate-900 dark:text-slate-100 truncate">
@@ -1792,7 +1796,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                             <button
                               type="button"
                               onClick={() => flipFwRuleAction(rule.id)}
-                              className={`px-2 py-0.5 rounded font-mono text-[11px] font-bold border ${
+                              className={`px-2 py-0.5 rounded font-mono text-xs font-bold border ${
                                 rule.action === 'ALLOW'
                                   ? 'border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400'
                                   : 'border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-400'
@@ -1803,7 +1807,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                             <button
                               type="button"
                               onClick={() => toggleFwRule(rule.id)}
-                              className={`px-2 py-0.5 rounded text-[11px] font-semibold border ${
+                              className={`px-2 py-0.5 rounded text-xs font-semibold border ${
                                 rule.enabled
                                   ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 border-slate-900 dark:border-slate-100'
                                   : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400'
@@ -1825,12 +1829,13 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                 className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-2.5"
               >
                 <div className="text-xs font-bold text-slate-900 dark:text-slate-100 inline-flex items-center gap-1.5">
-                  <Plus className="w-3.5 h-3.5 text-sky-700 dark:text-cyan-400" />
+                  <Plus className="w-3.5 h-3.5 text-action-deep dark:text-action" />
                   Ajouter une règle pare-feu personnalisée (en tête)
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
                   <select
                     value={newRuleSrc}
+                    aria-label="Source de la règle"
                     onChange={(e) => setNewRuleSrc(e.target.value as ZoneId)}
                     className="px-2 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono"
                   >
@@ -1842,6 +1847,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                   </select>
                   <select
                     value={newRuleDst}
+                    aria-label="Destination de la règle"
                     onChange={(e) => setNewRuleDst(e.target.value as ZoneId)}
                     className="px-2 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono"
                   >
@@ -1852,6 +1858,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                   </select>
                   <select
                     value={newRuleProto}
+                    aria-label="Protocole de la règle"
                     onChange={(e) => setNewRuleProto(e.target.value as ProtocolType | 'ANY')}
                     className="px-2 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono"
                   >
@@ -1863,12 +1870,14 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                   <input
                     type="text"
                     value={newRulePort}
+                    aria-label="Port de la règle"
                     onChange={(e) => setNewRulePort(e.target.value)}
                     placeholder="Port / ANY"
                     className="px-2 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono"
                   />
                   <select
                     value={newRuleAction}
+                    aria-label="Action de la règle"
                     onChange={(e) => setNewRuleAction(e.target.value as RuleAction)}
                     className="px-2 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono font-bold"
                   >
@@ -1878,7 +1887,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-2 rounded-lg text-xs font-semibold bg-sky-700 hover:bg-sky-800 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 transition-colors"
+                  className="w-full py-2 rounded-lg text-xs font-semibold bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-300 text-white dark:text-slate-950 transition-colors"
                 >
                   Insérer la règle en priorité #1
                 </button>
@@ -1890,7 +1899,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
           {(selectedNode.id === 'srv-web' || selectedNode.id === 'srv-db') && (
             <div className="space-y-3">
               <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wide inline-flex items-center gap-1.5">
-                <Cpu className="w-3.5 h-3.5 text-sky-700 dark:text-cyan-400" />
+                <Cpu className="w-3.5 h-3.5 text-action-deep dark:text-action" />
                 Services &amp; Ports en écoute (démarrer / couper)
               </h4>
               <div className="space-y-2">
@@ -1903,7 +1912,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                       <div className="font-semibold text-slate-900 dark:text-slate-100">
                         {svc.name}
                       </div>
-                      <div className="font-mono text-slate-500 dark:text-slate-400">
+                      <div className="font-mono text-slate-600 dark:text-slate-400">
                         {svc.protocol}/{svc.port}
                       </div>
                     </div>
@@ -1921,7 +1930,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 Astuce : coupez un service pour observer la réponse{' '}
                 <code className="font-mono">TCP RST (Port fermé)</code> même si le pare-feu laisse
                 passer le flux.
@@ -1950,7 +1959,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                   }));
                   setActiveHopIndex(-1);
                 }}
-                className="w-full py-2.5 rounded-lg text-xs font-semibold bg-sky-700 hover:bg-sky-800 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 transition-colors"
+                className="w-full py-2.5 rounded-lg text-xs font-semibold bg-action-deep hover:bg-teal-800 dark:bg-action dark:hover:bg-teal-300 text-white dark:text-slate-950 transition-colors"
               >
                 Définir {selectedNode.name} comme source du paquet
               </button>
@@ -1959,7 +1968,7 @@ export const InteractiveTopologyLab: React.FC<InteractiveTopologyLabProps> = ({
                   {selectedNode.kind === 'wan' ? (
                     <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
                   ) : (
-                    <ShieldCheck className="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-action-deep dark:text-action" />
                   )}
                   Conseil d&apos;architecture
                 </div>

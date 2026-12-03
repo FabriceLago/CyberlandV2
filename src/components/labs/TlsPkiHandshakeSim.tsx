@@ -280,7 +280,7 @@ export const TlsPkiHandshakeSim: React.FC<TlsPkiHandshakeSimProps> = ({ onComple
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-white/[0.08]">
         <div className="space-y-1.5">
-          <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-mono text-slate-600 dark:text-slate-400">
             Cryptographie &amp; PKI · Handshake TLS 1.3 · {resolvedIds.length}/{TLS_INCIDENTS.length} incidents corrigés en grade A+
           </div>
           <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
@@ -304,7 +304,7 @@ export const TlsPkiHandshakeSim: React.FC<TlsPkiHandshakeSimProps> = ({ onComple
               onClick={() => handleSelectIncident(idx)}
               className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
                 active
-                  ? 'bg-[#0369A1] text-white'
+                  ? 'bg-action-deep text-white'
                   : 'bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/10'
               }`}
             >
@@ -319,7 +319,7 @@ export const TlsPkiHandshakeSim: React.FC<TlsPkiHandshakeSimProps> = ({ onComple
         {/* Controls Panel */}
         <div className="lg:col-span-5 rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-5 space-y-4">
           <div className="space-y-1">
-            <div className="text-xs font-mono text-amber-600 dark:text-amber-400 font-semibold">
+            <div className="text-xs font-mono text-amber-700 dark:text-amber-400 font-semibold">
               Symptôme signalé
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -334,6 +334,7 @@ export const TlsPkiHandshakeSim: React.FC<TlsPkiHandshakeSimProps> = ({ onComple
               </label>
               <select
                 value={config.protocol}
+                aria-label="Protocole TLS du serveur"
                 onChange={(e) => setConfig((c) => ({ ...c, protocol: e.target.value as TlsVersion }))}
                 className="w-full px-3 py-2 text-xs font-mono rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
               >
@@ -350,6 +351,7 @@ export const TlsPkiHandshakeSim: React.FC<TlsPkiHandshakeSimProps> = ({ onComple
               <input
                 type="text"
                 value={config.certSan}
+                aria-label="Champ SAN du certificat X.509"
                 onChange={(e) => setConfig((c) => ({ ...c, certSan: e.target.value }))}
                 className="w-full px-3 py-2 text-xs font-mono rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
               />
@@ -361,6 +363,7 @@ export const TlsPkiHandshakeSim: React.FC<TlsPkiHandshakeSimProps> = ({ onComple
               </label>
               <select
                 value={config.issuer}
+                aria-label="Autorité de Certification (Issuer)"
                 onChange={(e) => setConfig((c) => ({ ...c, issuer: e.target.value as CertIssuer }))}
                 className="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
               >
@@ -375,6 +378,7 @@ export const TlsPkiHandshakeSim: React.FC<TlsPkiHandshakeSimProps> = ({ onComple
               </label>
               <select
                 value={config.validity}
+                aria-label="Validité et statut OCSP"
                 onChange={(e) => setConfig((c) => ({ ...c, validity: e.target.value as CertValidity }))}
                 className="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-[#0B1220] border border-slate-300 dark:border-white/15"
               >
@@ -397,7 +401,7 @@ export const TlsPkiHandshakeSim: React.FC<TlsPkiHandshakeSimProps> = ({ onComple
           <button
             type="button"
             onClick={handleRunHandshake}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985]"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold text-white bg-action-deep hover:bg-teal-800"
           >
             <Play className="w-3.5 h-3.5" />
             Lancer le Handshake TLS &amp; Valider (Grade A+)
@@ -408,16 +412,16 @@ export const TlsPkiHandshakeSim: React.FC<TlsPkiHandshakeSimProps> = ({ onComple
         <div className="lg:col-span-7 rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80 dark:border-white/[0.08]">
             <div className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-              <Lock className="w-4 h-4 text-[#0284C7]" />
+              <Lock className="w-4 h-4 text-action-deep" />
               Séquence Handshake · {config.hostnameRequested}:443
             </div>
             <div
               className={`font-mono text-sm font-bold ${
                 result.grade === 'A+'
-                  ? 'text-emerald-600 dark:text-emerald-400'
+                  ? 'text-emerald-700 dark:text-emerald-400'
                   : result.grade === 'A'
                     ? 'text-sky-600 dark:text-sky-400'
-                    : 'text-rose-600 dark:text-rose-400'
+                    : 'text-rose-700 dark:text-rose-400'
               }`}
             >
               SSL Grade : {result.grade}
@@ -434,7 +438,7 @@ export const TlsPkiHandshakeSim: React.FC<TlsPkiHandshakeSimProps> = ({ onComple
                       ? 'border-emerald-200/80 dark:border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-500/[0.06]'
                       : step.status === 'fail'
                         ? 'border-rose-300 dark:border-rose-500/40 bg-rose-50/70 dark:bg-rose-500/10'
-                        : 'border-slate-200/70 dark:border-white/[0.06] bg-slate-50/50 dark:bg-white/[0.02] opacity-60'
+                        : 'border-slate-200/70 dark:border-white/[0.06] bg-slate-50/50 dark:bg-white/[0.02]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -447,7 +451,7 @@ export const TlsPkiHandshakeSim: React.FC<TlsPkiHandshakeSimProps> = ({ onComple
                       )}
                       <span>{step.phase}</span>
                     </div>
-                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                    <span className="font-mono text-xs text-slate-600 dark:text-slate-400">
                       {step.direction}
                     </span>
                   </div>
@@ -455,7 +459,7 @@ export const TlsPkiHandshakeSim: React.FC<TlsPkiHandshakeSimProps> = ({ onComple
                     {step.detail}
                   </p>
                   {step.alertCode && (
-                    <div className="font-mono text-[11px] font-bold text-rose-600 dark:text-rose-400 pt-0.5">
+                    <div className="font-mono text-xs font-bold text-rose-700 dark:text-rose-400 pt-0.5">
                       {step.alertCode}
                     </div>
                   )}

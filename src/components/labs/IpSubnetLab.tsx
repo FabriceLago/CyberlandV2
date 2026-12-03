@@ -56,7 +56,7 @@ export const IpSubnetLab: React.FC = () => {
           <span className="text-sm font-semibold">
             Calculateur visuel IPv4 &amp; Sous-réseaux (Binaire / Décimal)
           </span>
-          <span className="font-mono text-xs text-sky-200 tabular-nums">
+          <span className="font-mono text-xs text-teal-200 tabular-nums">
             {ipA.join('.')}/{cidr}
           </span>
         </div>
@@ -85,7 +85,7 @@ export const IpSubnetLab: React.FC = () => {
                         : 'bg-amber-50 dark:bg-amber-950/40 border-amber-500 text-amber-950 dark:text-amber-100'
                     }`}
                   >
-                    <p className="text-[11px] font-semibold">
+                    <p className="text-xs font-semibold">
                       Octet {idx + 1} · {isNetwork ? 'RÉSEAU' : 'HÔTE'}
                     </p>
                     <p className="font-mono text-2xl font-bold tabular-nums">{octet}</p>
@@ -101,25 +101,25 @@ export const IpSubnetLab: React.FC = () => {
           {/* Calculated Properties Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5">
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">Masque de sous-réseau</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400">Masque de sous-réseau</p>
               <p className="font-mono text-sm font-bold text-slate-900 dark:text-slate-100 mt-1 tabular-nums">
                 {analysis.maskStr}
               </p>
             </div>
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5">
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">Adresse du réseau</p>
-              <p className="font-mono text-sm font-bold text-sky-800 dark:text-sky-400 mt-1 tabular-nums">
+              <p className="text-xs text-slate-600 dark:text-slate-400">Adresse du réseau</p>
+              <p className="font-mono text-sm font-bold text-teal-800 dark:text-action mt-1 tabular-nums">
                 {analysis.networkStr}
               </p>
             </div>
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5">
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">Adresse de diffusion</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400">Adresse de diffusion</p>
               <p className="font-mono text-sm font-bold text-slate-900 dark:text-slate-100 mt-1 tabular-nums">
                 {analysis.broadcastStr}
               </p>
             </div>
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5">
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">Machines possibles</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400">Machines possibles</p>
               <p className="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums">
                 {analysis.usableHosts.toLocaleString('fr-FR')}
               </p>
@@ -135,9 +135,9 @@ export const IpSubnetLab: React.FC = () => {
             }`}
           >
             {analysis.sameSubnet ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
             ) : (
-              <ArrowLeftRight className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+              <ArrowLeftRight className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
             )}
             <div className="space-y-0.5">
               <p className="font-bold">
@@ -238,7 +238,7 @@ export const IpSubnetLab: React.FC = () => {
 
         {/* Quick presets */}
         <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
             Exemples rapides Cyberland
           </p>
           <div className="flex flex-wrap gap-2">

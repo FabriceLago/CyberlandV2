@@ -466,10 +466,10 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
   return (
     <div className="space-y-6">
       {/* Lab Header & Live Progress */}
-      <section className="rounded-2xl border border-slate-200 dark:border-cyan-500/25 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
+      <section className="rounded-2xl border border-slate-200 dark:border-teal-500/25 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-mono font-semibold text-sky-700 dark:text-cyan-400">
+            <p className="text-xs font-mono font-semibold text-action-deep dark:text-action">
               Lab Temps Réel · Création &amp; Configuration VPN WireGuard (Linux)
             </p>
             <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
@@ -488,8 +488,8 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
               <strong
                 className={
                   allObjectivesDone
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-sky-700 dark:text-cyan-300'
+                    ? 'text-amber-700 dark:text-reward'
+                    : 'text-action-deep dark:text-action'
                 }
               >
                 {completedObjectivesCount} / {objectives.length}
@@ -501,7 +501,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
               className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-colors whitespace-nowrap ${
                 isConnectedLive
                   ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                  : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  : 'bg-emerald-700 hover:bg-emerald-800 text-white'
               }`}
             >
               <Play className="w-3.5 h-3.5" />
@@ -525,13 +525,13 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
               key={obj.id}
               className={`rounded-xl border p-3 text-xs flex items-start gap-2 transition-colors ${
                 obj.done
-                  ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200'
+                  ? 'bg-amber-50 dark:bg-reward/10 border-amber-300 dark:border-reward/40 text-amber-900 dark:text-reward'
                   : 'bg-slate-50 dark:bg-slate-950/50 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
               }`}
             >
               <CheckCircle2
                 className={`w-4 h-4 shrink-0 mt-0.5 ${
-                  obj.done ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'
+                  obj.done ? 'text-amber-700 dark:text-reward' : 'text-slate-600 dark:text-slate-400'
                 }`}
               />
               <span>
@@ -543,7 +543,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
       </section>
 
       {/* Live Animated Tunnel Topology + Public Wi-Fi Sniffer */}
-      <section className="rounded-2xl border border-slate-200 dark:border-cyan-500/25 bg-[#070E1D] text-slate-100 overflow-hidden shadow-lg">
+      <section className="rounded-2xl border border-slate-200 dark:border-teal-500/25 bg-[#070E1D] text-slate-100 overflow-hidden shadow-lg">
         <div className="px-5 py-3 bg-[#060B16] border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 font-semibold">
             {isConnectedLive ? (
@@ -571,10 +571,10 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] tabular-nums text-slate-300">
+          <div className="flex flex-wrap items-center gap-4 font-mono text-xs tabular-nums text-slate-300">
             <span>
               Handshake :{' '}
-              <strong className="text-cyan-300">
+              <strong className="text-teal-300">
                 {handshakeAgeSec !== null ? `il y a ${handshakeAgeSec}s` : 'aucun'}
               </strong>
             </span>
@@ -593,12 +593,12 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y divide-slate-800">
           {/* Left 8 cols: Animated VPN Encapsulation SVG */}
-          <div className="lg:col-span-8 p-4 sm:p-5">
+          <div className="lg:col-span-12 p-4 sm:p-5 overflow-x-auto" tabIndex={0}>
             <svg
               viewBox="0 0 680 175"
-              className="w-full h-auto max-h-[185px]"
+              className="w-full min-w-[816px] h-auto"
               role="img"
               aria-label="Schéma temps réel du tunnel WireGuard entre le poste nomade, Internet, la passerelle VPN et le réseau interne"
             >
@@ -687,10 +687,10 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
               <text x="70" y="75" textAnchor="middle" className="fill-white text-[11px] font-bold">
                 POSTE CLIENT
               </text>
-              <text x="70" y="93" textAnchor="middle" className="fill-cyan-300 text-[9.5px] font-mono">
+              <text x="70" y="93" textAnchor="middle" className="fill-cyan-300 text-[10px] font-mono">
                 wg0 {tunnelSubnet}.2
               </text>
-              <text x="70" y="110" textAnchor="middle" className="fill-slate-400 text-[9px] font-mono">
+              <text x="70" y="110" textAnchor="middle" className="fill-slate-400 text-[10px] font-mono">
                 Wi-Fi Café
               </text>
 
@@ -704,10 +704,10 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
                 fill="#091122"
                 stroke="#334155"
               />
-              <text x="277" y="84" textAnchor="middle" className="fill-slate-200 text-[9.5px] font-bold">
+              <text x="277" y="84" textAnchor="middle" className="fill-slate-200 text-[10px] font-bold">
                 INTERNET PUBLIC
               </text>
-              <text x="277" y="98" textAnchor="middle" className="fill-slate-400 text-[8.5px] font-mono">
+              <text x="277" y="98" textAnchor="middle" className="fill-slate-400 text-[10px] font-mono">
                 203.0.113.45:{endpointPort}
               </text>
 
@@ -725,14 +725,14 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
               <text x="480" y="68" textAnchor="middle" className="fill-white text-[11px] font-bold">
                 SERVEUR VPN
               </text>
-              <text x="480" y="86" textAnchor="middle" className="fill-cyan-300 text-[9.5px] font-mono">
+              <text x="480" y="86" textAnchor="middle" className="fill-cyan-300 text-[10px] font-mono">
                 wg0 {tunnelSubnet}.1
               </text>
               <text
                 x="480"
                 y="103"
                 textAnchor="middle"
-                className={`text-[8.5px] font-mono ${ufwPortOpen ? 'fill-emerald-300' : 'fill-rose-300'}`}
+                className={`text-[10px] font-mono ${ufwPortOpen ? 'fill-emerald-300' : 'fill-rose-300'}`}
               >
                 UFW:{serverPort} {ufwPortOpen ? 'OK' : 'FERMÉ'}
               </text>
@@ -740,7 +740,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
                 x="480"
                 y="119"
                 textAnchor="middle"
-                className={`text-[8.5px] font-mono ${ipForwardEnabled ? 'fill-emerald-300' : 'fill-amber-300'}`}
+                className={`text-[10px] font-mono ${ipForwardEnabled ? 'fill-emerald-300' : 'fill-amber-300'}`}
               >
                 FWD:{ipForwardEnabled ? '1' : '0'} · NAT:{natMasqueradeEnabled ? 'ON' : 'OFF'}
               </text>
@@ -759,26 +759,26 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
               <text x="621" y="75" textAnchor="middle" className="fill-white text-[10.5px] font-bold">
                 LAN INTERNE
               </text>
-              <text x="621" y="93" textAnchor="middle" className="fill-indigo-300 text-[9px] font-mono">
+              <text x="621" y="93" textAnchor="middle" className="fill-indigo-300 text-[10px] font-mono">
                 192.168.10.50
               </text>
-              <text x="621" y="110" textAnchor="middle" className="fill-slate-400 text-[8.5px] font-mono">
+              <text x="621" y="110" textAnchor="middle" className="fill-slate-400 text-[10px] font-mono">
                 Intranet / ERP
               </text>
             </svg>
           </div>
 
           {/* Right 4 cols: Live Public Wi-Fi Sniffer View */}
-          <div className="lg:col-span-4 p-4 sm:p-5 bg-[#091020] space-y-3">
+          <div className="lg:col-span-12 p-4 sm:p-5 bg-[#091020] space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="inline-flex items-center gap-1.5 font-bold text-white">
                 <Eye className="w-4 h-4 text-amber-400" />
                 Vue Sniffer Wi-Fi Public
               </span>
-              <Wifi className="w-4 h-4 text-slate-500" />
+              <Wifi className="w-4 h-4 text-slate-600 dark:text-slate-400" />
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#050A14] p-3 font-mono text-[11px] space-y-1.5">
+            <div className="rounded-xl border border-slate-800 bg-[#050A14] p-3 font-mono text-xs space-y-1.5">
               {!isConnectedLive ? (
                 <>
                   <div className="text-rose-400 font-bold">
@@ -793,7 +793,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
                   <div className="text-emerald-400 font-bold">
                     [CHIFFRÉ] Seuls des paquets UDP/{serverPort} visibles :
                   </div>
-                  <div className="text-cyan-300 break-all">
+                  <div className="text-teal-300 break-all">
                     WG-DATA len=1420 aead=9c4f7a1b08e3d2...
                   </div>
                   <div className="text-slate-400">
@@ -824,12 +824,12 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-display text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <KeyRound className="w-4 h-4 text-sky-700 dark:text-cyan-400" />
+                <KeyRound className="w-4 h-4 text-action-deep dark:text-action" />
                 1. Création des clés cryptographiques (Curve25519)
               </h3>
               <span
                 className={`text-xs font-mono font-bold ${
-                  keysReady ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'
+                  keysReady ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
                 {keysReady ? 'Prêtes ✓' : 'À générer'}
@@ -844,17 +844,17 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
             <button
               type="button"
               onClick={handleGenerateKeys}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-action-deep hover:bg-teal-800 dark:bg-teal-500 dark:hover:bg-teal-300 text-white dark:text-slate-950 text-xs font-bold transition-colors"
             >
               <KeyRound className="w-3.5 h-3.5" />
               {keysReady ? 'Régénérer les paires de clés + PSK' : 'Générer clés Serveur, Client + PSK'}
             </button>
 
             {keysReady && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                 <div className="rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5 truncate">
                   <span className="text-slate-400 block">Clé Publique Serveur</span>
-                  <span className="text-sky-700 dark:text-cyan-300">{serverPubKey}</span>
+                  <span className="text-action-deep dark:text-action">{serverPubKey}</span>
                 </div>
                 <div className="rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5 truncate">
                   <span className="text-slate-400 block">Clé Publique Client</span>
@@ -867,7 +867,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
           {/* Step 2: Server Configuration */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <h3 className="font-display text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Network className="w-4 h-4 text-sky-700 dark:text-cyan-400" />
+              <Network className="w-4 h-4 text-action-deep dark:text-action" />
               2. Configuration du Serveur VPN (/etc/wireguard/wg0.conf)
             </h3>
 
@@ -949,19 +949,19 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
               ].map((item) => (
                 <label
                   key={item.label}
-                  className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 cursor-pointer hover:border-sky-400/70 transition-colors"
+                  className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 cursor-pointer hover:border-teal-400/70 transition-colors"
                 >
                   <input
                     type="checkbox"
                     checked={item.checked}
                     onChange={item.onChange}
-                    className="mt-0.5 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+                    className="mt-0.5 rounded border-slate-300 text-action-deep focus:ring-teal-500"
                   />
                   <div className="space-y-0.5">
                     <div className="font-semibold text-slate-900 dark:text-slate-100">
                       {item.label}
                     </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400">{item.hint}</div>
+                    <div className="text-xs text-slate-600 dark:text-slate-400">{item.hint}</div>
                   </div>
                 </label>
               ))}
@@ -971,7 +971,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
           {/* Step 3: Client Configuration */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <h3 className="font-display text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Lock className="w-4 h-4 text-sky-700 dark:text-cyan-400" />
+              <Lock className="w-4 h-4 text-action-deep dark:text-action" />
               3. Configuration du Client Nomade (client-nomade.conf)
             </h3>
 
@@ -989,7 +989,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
                   className={`w-full px-3 py-2 rounded-lg border font-mono bg-white dark:bg-slate-950 text-slate-900 dark:text-white ${
                     portMatches
                       ? 'border-slate-300 dark:border-slate-700'
-                      : 'border-rose-500 text-rose-600 dark:text-rose-400'
+                      : 'border-rose-500 text-rose-700 dark:text-rose-400'
                   }`}
                 >
                   <option value={51820}>203.0.113.45:51820</option>
@@ -997,7 +997,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
                   <option value={51821}>203.0.113.45:51821</option>
                 </select>
                 {!portMatches && (
-                  <span className="text-[11px] text-rose-600 dark:text-rose-400 block">
+                  <span className="text-xs text-rose-700 dark:text-rose-400 block">
                     Désaccord : le serveur écoute sur {serverPort}.
                   </span>
                 )}
@@ -1035,7 +1035,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
                     }}
                     className={`px-2.5 py-2 rounded-lg border font-semibold transition-colors ${
                       tunnelMode === 'full'
-                        ? 'bg-sky-50 dark:bg-cyan-950/60 border-sky-600 dark:border-cyan-400 text-sky-900 dark:text-cyan-200'
+                        ? 'bg-teal-50 dark:bg-teal-950/60 border-action-deep dark:border-action text-teal-900 dark:text-teal-200'
                         : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -1049,7 +1049,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
                     }}
                     className={`px-2.5 py-2 rounded-lg border font-semibold transition-colors ${
                       tunnelMode === 'split'
-                        ? 'bg-sky-50 dark:bg-cyan-950/60 border-sky-600 dark:border-cyan-400 text-sky-900 dark:text-cyan-200'
+                        ? 'bg-teal-50 dark:bg-teal-950/60 border-action-deep dark:border-action text-teal-900 dark:text-teal-200'
                         : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -1111,7 +1111,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
                   }}
                   className={`px-3 py-1 rounded-md text-xs font-mono font-bold transition-colors ${
                     activeConfigTab === 'server'
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-cyan-300 shadow-sm'
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-action shadow-sm'
                       : 'text-slate-600 dark:text-slate-400'
                   }`}
                 >
@@ -1125,7 +1125,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
                   }}
                   className={`px-3 py-1 rounded-md text-xs font-mono font-bold transition-colors ${
                     activeConfigTab === 'client'
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-cyan-300 shadow-sm'
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-action shadow-sm'
                       : 'text-slate-600 dark:text-slate-400'
                   }`}
                 >
@@ -1149,7 +1149,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
                 <button
                   type="button"
                   onClick={() => handleDownloadConfig(activeConfigTab)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-action-deep hover:bg-teal-800 text-white text-xs font-semibold transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   .conf
@@ -1157,7 +1157,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
               </div>
             </div>
 
-            <pre className="p-4 bg-[#070E1D] text-cyan-100 font-mono text-[11px] sm:text-xs leading-relaxed overflow-x-auto">
+            <pre tabIndex={0} className="p-4 bg-[#070E1D] text-teal-100 font-mono text-xs sm:text-xs leading-relaxed overflow-x-auto">
               {activeConfigTab === 'server' ? serverConfigText : clientConfigText}
             </pre>
           </div>
@@ -1166,10 +1166,10 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
             <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950/60">
               <span className="inline-flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
-                <Terminal className="w-4 h-4 text-sky-700 dark:text-cyan-400" />
+                <Terminal className="w-4 h-4 text-action-deep dark:text-action" />
                 Console de Test &amp; Diagnostic Temps Réel
               </span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1 text-xs font-mono text-slate-600 dark:text-slate-400">
                 <Activity className="w-3.5 h-3.5 text-emerald-500" />
                 Live
               </span>
@@ -1180,7 +1180,7 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
                 <button
                   type="button"
                   onClick={handleToggleTunnel}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs font-bold transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-mono text-xs font-bold transition-colors"
                 >
                   {isConnectedLive ? 'wg-quick down wg0' : 'wg-quick up wg0'}
                 </button>
@@ -1214,10 +1214,10 @@ AllowedIPs = ${allowedIps}${keepaliveSec > 0 ? `\nPersistentKeepalive = ${keepal
                 </button>
               </div>
 
-              <div className="rounded-xl bg-[#050A14] border border-slate-800 p-3.5 font-mono text-[11px] space-y-1.5 max-h-[240px] overflow-y-auto">
+              <div className="rounded-xl bg-[#050A14] border border-slate-800 p-3.5 font-mono text-xs space-y-1.5 max-h-[240px] overflow-y-auto" tabIndex={0}>
                 {logs.map((entry) => (
                   <div key={entry.id} className="leading-relaxed">
-                    <span className="text-slate-500 mr-2">[{entry.time}]</span>
+                    <span className="text-slate-400 mr-2">[{entry.time}]</span>
                     <span
                       className={
                         entry.level === 'ok'

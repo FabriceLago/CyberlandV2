@@ -118,14 +118,14 @@ export const BandwidthCalculatorLab: React.FC = () => {
         <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-medium text-sky-700 dark:text-sky-400">
+              <p className="text-xs font-medium text-action-deep dark:text-action">
                 Simulateur de débit réel
               </p>
               <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-100">
                 Choisissez la taille du fichier à transférer
               </h2>
             </div>
-            <span className="font-mono text-lg font-bold text-sky-700 dark:text-sky-400 tabular-nums">
+            <span className="font-mono text-lg font-bold text-action-deep dark:text-action tabular-nums">
               {fileSizeMb.toLocaleString('fr-FR')} Mo
             </span>
           </div>
@@ -143,7 +143,7 @@ export const BandwidthCalculatorLab: React.FC = () => {
                 }}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
                   fileSizeMb === preset.mb
-                    ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-600 text-sky-900 dark:text-sky-200'
+                    ? 'bg-teal-50 dark:bg-teal-950/60 border-action-deep text-teal-900 dark:text-teal-200'
                     : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
@@ -174,7 +174,7 @@ export const BandwidthCalculatorLab: React.FC = () => {
                 setElapsedSimSec(0);
                 setFileSizeMb(Number(e.target.value));
               }}
-              className="w-full accent-sky-700"
+              className="w-full accent-action-deep"
             />
           </div>
 
@@ -182,7 +182,7 @@ export const BandwidthCalculatorLab: React.FC = () => {
             <button
               type="button"
               onClick={handleStartRace}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors"
             >
               <Play className="w-4 h-4" />
               {racing ? 'Course en cours...' : 'Lancer la course de téléchargement'}
@@ -201,7 +201,7 @@ export const BandwidthCalculatorLab: React.FC = () => {
         {/* Educational Conversion Box: Bits vs Octets */}
         <div className="lg:col-span-5 bg-slate-900 text-white rounded-xl p-6 flex flex-col justify-between space-y-4">
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs text-sky-300 font-semibold">
+            <div className="flex items-center gap-2 text-xs text-teal-300 font-semibold">
               <Info className="w-4 h-4" />
               <span>Le piège classique : Mbit/s ≠ Mo/s</span>
             </div>
@@ -233,12 +233,12 @@ export const BandwidthCalculatorLab: React.FC = () => {
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
           <div className="flex items-center gap-2">
-            <Gauge className="w-5 h-5 text-sky-700 dark:text-sky-400" />
+            <Gauge className="w-5 h-5 text-action-deep dark:text-action" />
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
               Comparaison des 5 technologies pour {fileSizeMb.toLocaleString('fr-FR')} Mo
             </h3>
           </div>
-          <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+          <span className="font-mono text-xs text-slate-600 dark:text-slate-400 tabular-nums">
             {racing || elapsedSimSec > 0
               ? `Temps simulé : ${formatDuration(elapsedSimSec)} (accéléré ×${speedMultiplier.toFixed(1)})`
               : 'Cliquez sur « Lancer la course » pour animer'}
@@ -269,7 +269,7 @@ export const BandwidthCalculatorLab: React.FC = () => {
                       {conn.mbps >= 1000 ? `${conn.mbps / 1000} Gbit/s` : `${conn.mbps} Mbit/s`} (
                       {moPerSec.toFixed(moPerSec < 10 ? 2 : 0)} Mo/s)
                     </span>
-                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                    <span className="font-mono text-xs text-slate-600 dark:text-slate-400 tabular-nums">
                       Ping ~{conn.latencyMs} ms
                     </span>
                   </div>
@@ -297,7 +297,7 @@ export const BandwidthCalculatorLab: React.FC = () => {
                   />
                 </div>
 
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">{conn.usage}</p>
+                <p className="text-xs text-slate-600 dark:text-slate-400">{conn.usage}</p>
               </div>
             );
           })}

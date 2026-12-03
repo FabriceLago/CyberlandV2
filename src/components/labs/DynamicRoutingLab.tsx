@@ -179,10 +179,10 @@ export const DynamicRoutingLab: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Left: Interactive Topology Canvas */}
-      <div className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6 space-y-5">
+      <div className="lg:col-span-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-medium text-sky-700 dark:text-sky-400">
+            <p className="text-xs font-medium text-action-deep dark:text-action">
               Routage dynamique OSPF / BGP · Algorithme de Dijkstra
             </p>
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-100">
@@ -200,11 +200,11 @@ export const DynamicRoutingLab: React.FC = () => {
         </div>
 
         {/* SVG Graph */}
-        <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F4F8FC] dark:bg-slate-800/70 p-3">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F4F8FC] dark:bg-slate-800/70 p-3 overflow-x-auto" tabIndex={0}>
           <svg
             viewBox="0 0 640 300"
-            className="w-full h-auto select-none"
-            role="img"
+            className="w-full min-w-[768px] h-auto select-none"
+            role="group"
             aria-label="Graphe interactif des 6 routeurs de Cyberland"
           >
             {/* Submarine cables */}
@@ -277,7 +277,7 @@ export const DynamicRoutingLab: React.FC = () => {
                 <g key={node.id} transform={`translate(${node.x}, ${node.y})`}>
                   <circle
                     r={isEndpoint ? 28 : 23}
-                    fill={isEndpoint ? '#0369A1' : onPath ? '#059669' : '#FFFFFF'}
+                    fill={isEndpoint ? '#0f766e' : onPath ? '#059669' : '#FFFFFF'}
                     stroke={onPath || isEndpoint ? '#0F172A' : '#64748B'}
                     strokeWidth="2.5"
                   />
@@ -293,8 +293,8 @@ export const DynamicRoutingLab: React.FC = () => {
                   <text
                     y="11"
                     textAnchor="middle"
-                    className={`text-[8px] font-medium ${
-                      isEndpoint || onPath ? 'fill-sky-100' : 'fill-slate-500'
+                    className={`text-[10px] font-medium ${
+                      isEndpoint || onPath ? 'fill-teal-100' : 'fill-slate-500'
                     }`}
                   >
                     {node.role}
@@ -321,9 +321,9 @@ export const DynamicRoutingLab: React.FC = () => {
           }`}
         >
           {result.totalCost === null ? (
-            <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+            <AlertTriangle className="w-5 h-5 text-red-700 dark:text-red-400 shrink-0 mt-0.5" />
           ) : (
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
           )}
           <div className="space-y-1">
             <p className="font-semibold">{lastEvent}</p>
@@ -338,11 +338,11 @@ export const DynamicRoutingLab: React.FC = () => {
       </div>
 
       {/* Right: Live Routing Table of R1 */}
-      <aside className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+      <aside className="lg:col-span-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
         <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-          <GitBranch className="w-4 h-4 text-sky-700 dark:text-sky-400" />
+          <GitBranch className="w-4 h-4 text-action-deep dark:text-action" />
           <div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Table calculée en direct</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400">Table calculée en direct</p>
             <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
               Table de routage de R1 (Village)
             </h3>
@@ -366,7 +366,7 @@ export const DynamicRoutingLab: React.FC = () => {
                   <tr
                     key={r.id}
                     className={
-                      r.id === 'R6' ? 'bg-sky-50/70 dark:bg-sky-950/40 font-semibold' : ''
+                      r.id === 'R6' ? 'bg-teal-50/70 dark:bg-teal-950/40 font-semibold' : ''
                     }
                   >
                     <td className="py-2.5 px-3 text-slate-900 dark:text-slate-100">{r.id}</td>
@@ -374,7 +374,7 @@ export const DynamicRoutingLab: React.FC = () => {
                       className={`py-2.5 px-3 ${
                         reachable
                           ? 'text-emerald-700 dark:text-emerald-400'
-                          : 'text-red-600 dark:text-red-400'
+                          : 'text-red-700 dark:text-red-400'
                       }`}
                     >
                       {result.nextHopFromR1[r.id]}

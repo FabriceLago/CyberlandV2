@@ -262,11 +262,11 @@ export const PacketSimulatorView: React.FC = () => {
       {/* Two-Zone Sandbox Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left 65% Interactive Animated Map */}
-        <div className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+        <div className="lg:col-span-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
           <div className="px-5 py-3.5 bg-slate-900 dark:bg-slate-950 text-white flex flex-wrap items-center justify-between gap-3">
             <span className="text-sm font-semibold">Carte réseau animée (Bac à sable)</span>
             <div className="flex items-center gap-4 font-mono text-xs tabular-nums">
-              <span className="inline-flex items-center gap-1.5 text-sky-200">
+              <span className="inline-flex items-center gap-1.5 text-teal-200">
                 <Gauge className="w-3.5 h-3.5" />
                 Latence :{' '}
                 <strong>
@@ -279,10 +279,10 @@ export const PacketSimulatorView: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-6 bg-[#EEF5FA] dark:bg-slate-800/80">
+          <div className="p-6 bg-[#EEF5FA] dark:bg-slate-800/80 overflow-x-auto" tabIndex={0}>
             <svg
               viewBox="0 0 640 215"
-              className="w-full h-auto"
+              className="w-full min-w-[768px] h-auto"
               role="img"
               aria-label="Parcours animé d'un paquet du Client jusqu'au Cloud"
             >
@@ -299,7 +299,7 @@ export const PacketSimulatorView: React.FC = () => {
                     y1={110}
                     x2={next.x - 36}
                     y2={110}
-                    stroke={blockedHere ? '#DC2626' : reached ? '#0284C7' : '#CBD5E1'}
+                    stroke={blockedHere ? '#DC2626' : reached ? '#0d9488' : '#CBD5E1'}
                     strokeWidth={reached ? 4 : 3}
                     strokeDasharray={reached ? 'none' : '6 5'}
                   />
@@ -337,7 +337,7 @@ export const PacketSimulatorView: React.FC = () => {
                         isBlocked || (idx === 1 && sandbox.dnsDown)
                           ? '#FEF2F2'
                           : isActive
-                          ? '#0369A1'
+                          ? '#0f766e'
                           : isPassed
                           ? '#ECFDF5'
                           : '#FFFFFF'
@@ -348,7 +348,7 @@ export const PacketSimulatorView: React.FC = () => {
                           : nodeIsFaulty
                           ? '#D97706'
                           : isActive
-                          ? '#0369A1'
+                          ? '#0f766e'
                           : isPassed
                           ? '#059669'
                           : '#94A3B8'
@@ -369,9 +369,9 @@ export const PacketSimulatorView: React.FC = () => {
                       x="0"
                       y="13"
                       textAnchor="middle"
-                      className={`text-[9px] font-mono ${
+                      className={`text-[10px] font-mono ${
                         isActive && !isBlocked
-                          ? 'fill-sky-100'
+                          ? 'fill-teal-100'
                           : isBlocked || (idx === 1 && sandbox.dnsDown)
                           ? 'fill-red-700 font-semibold'
                           : 'fill-slate-500'
@@ -427,13 +427,13 @@ export const PacketSimulatorView: React.FC = () => {
                     ? 'bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-900 text-red-950 dark:text-red-200'
                     : activeStepData.status === 'warn'
                     ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-900 text-amber-950 dark:text-amber-200'
-                    : 'bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-900 text-sky-950 dark:text-sky-200'
+                    : 'bg-teal-50 dark:bg-teal-950/40 border-teal-200 dark:border-teal-900 text-teal-950 dark:text-teal-200'
                 }`}
               >
                 {activeStepData.status === 'blocked' ? (
-                  <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-5 h-5 text-red-700 dark:text-red-400 shrink-0 mt-0.5" />
                 ) : (
-                  <CheckCircle2 className="w-5 h-5 text-sky-700 dark:text-sky-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-action-deep dark:text-action shrink-0 mt-0.5" />
                 )}
                 <div className="space-y-1 flex-1">
                   <div className="flex items-center justify-between gap-2">
@@ -455,11 +455,11 @@ export const PacketSimulatorView: React.FC = () => {
             {/* Live Packet Header Inspector */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-mono">
               <div>
-                <p className="text-slate-400 font-sans">IP Source</p>
+                <p className="text-slate-600 dark:text-slate-400 font-sans">IP Source</p>
                 <p className="font-semibold text-slate-900 dark:text-slate-100">192.168.1.12</p>
               </div>
               <div>
-                <p className="text-slate-400 font-sans">IP Destination</p>
+                <p className="text-slate-600 dark:text-slate-400 font-sans">IP Destination</p>
                 <p className="font-semibold text-slate-900 dark:text-slate-100">
                   {sandbox.dnsDown
                     ? 'Échec DNS'
@@ -469,13 +469,13 @@ export const PacketSimulatorView: React.FC = () => {
                 </p>
               </div>
               <div>
-                <p className="text-slate-400 font-sans">Port / Protocole</p>
-                <p className="font-semibold text-sky-800 dark:text-sky-400">
+                <p className="text-slate-600 dark:text-slate-400 font-sans">Port / Protocole</p>
+                <p className="font-semibold text-teal-800 dark:text-action">
                   {port} ({protocol.toUpperCase()})
                 </p>
               </div>
               <div>
-                <p className="text-slate-400 font-sans">Chiffrement</p>
+                <p className="text-slate-600 dark:text-slate-400 font-sans">Chiffrement</p>
                 <p
                   className={`font-semibold inline-flex items-center gap-1 ${
                     encrypted
@@ -492,7 +492,7 @@ export const PacketSimulatorView: React.FC = () => {
         </div>
 
         {/* Right 35% Parameters & Sandbox Topology Controls */}
-        <div className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
+        <div className="lg:col-span-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
           <div className="space-y-1">
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
               Bac à sable &amp; Protocole
@@ -588,7 +588,7 @@ export const PacketSimulatorView: React.FC = () => {
                   type="checkbox"
                   checked={sandbox[item.key]}
                   onChange={() => toggleSandbox(item.key)}
-                  className="w-4 h-4 accent-sky-700 shrink-0"
+                  className="w-4 h-4 accent-action-deep shrink-0"
                 />
                 <span>{item.label}</span>
               </label>
@@ -599,7 +599,7 @@ export const PacketSimulatorView: React.FC = () => {
             <button
               type="button"
               onClick={handleLaunch}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors"
             >
               <Play className="w-4 h-4" />
               Envoyer le paquet

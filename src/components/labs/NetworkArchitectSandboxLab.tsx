@@ -343,7 +343,7 @@ export const NetworkArchitectSandboxLab: React.FC = () => {
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-sky-700 dark:text-sky-400">
+            <p className="text-xs font-medium text-action-deep dark:text-action">
               Constructeur interactif · Topologie, NAT, VPN &amp; Règles Pare-feu
             </p>
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
@@ -366,10 +366,10 @@ export const NetworkArchitectSandboxLab: React.FC = () => {
         </div>
 
         {/* Interactive Animated Topology Canvas */}
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F4F8FC] dark:bg-slate-950 p-4 overflow-x-auto">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F4F8FC] dark:bg-slate-950 p-4 overflow-x-auto" tabIndex={0}>
           <svg
             viewBox="0 0 740 165"
-            className="w-full min-w-[640px] h-auto"
+            className="w-full min-w-[888px] h-auto"
             role="img"
             aria-label="Topologie interactive du bac à sable réseau"
           >
@@ -384,7 +384,7 @@ export const NetworkArchitectSandboxLab: React.FC = () => {
                   y1="78"
                   x2={next.x}
                   y2="78"
-                  stroke={traversed ? '#0284C7' : '#CBD5E1'}
+                  stroke={traversed ? '#0d9488' : '#CBD5E1'}
                   strokeWidth={traversed ? '4' : '2.5'}
                   strokeDasharray={n.active && next.active ? 'none' : '5 4'}
                 />
@@ -402,7 +402,7 @@ export const NetworkArchitectSandboxLab: React.FC = () => {
                 : isSuccessEnd
                 ? '#059669'
                 : node.active
-                ? '#0284C7'
+                ? '#0d9488'
                 : '#94A3B8';
               const fill = isStoppedHere
                 ? '#FEF2F2'
@@ -436,7 +436,7 @@ export const NetworkArchitectSandboxLab: React.FC = () => {
                     x={node.x + 48}
                     y="88"
                     textAnchor="middle"
-                    className="fill-slate-600 text-[9px] font-mono"
+                    className="fill-slate-600 text-[10px] font-mono"
                   >
                     {node.sub}
                   </text>
@@ -444,7 +444,7 @@ export const NetworkArchitectSandboxLab: React.FC = () => {
                     x={node.x + 48}
                     y="108"
                     textAnchor="middle"
-                    className={`text-[8px] font-bold ${
+                    className={`text-[10px] font-bold ${
                       node.active ? 'fill-emerald-700' : 'fill-slate-400'
                     }`}
                   >
@@ -471,14 +471,14 @@ export const NetworkArchitectSandboxLab: React.FC = () => {
                       ? '#DC2626'
                       : config.vpnEnabled
                       ? '#059669'
-                      : '#0284C7'
+                      : '#0d9488'
                   }
                 />
                 <text
                   x="24"
                   y="14"
                   textAnchor="middle"
-                  className="fill-white text-[9px] font-mono font-bold"
+                  className="fill-white text-[10px] font-mono font-bold"
                 >
                   {flow.toUpperCase()}
                 </text>
@@ -516,7 +516,7 @@ export const NetworkArchitectSandboxLab: React.FC = () => {
                     onClick={() => toggleField(item.key)}
                     className={`p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition-colors ${
                       active
-                        ? 'bg-sky-50 dark:bg-sky-950/40 border-sky-600 text-sky-950 dark:text-sky-100 font-semibold'
+                        ? 'bg-teal-50 dark:bg-teal-950/40 border-action-deep text-teal-950 dark:text-teal-100 font-semibold'
                         : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -524,7 +524,7 @@ export const NetworkArchitectSandboxLab: React.FC = () => {
                       <Icon className="w-4 h-4 shrink-0" />
                       {item.label}
                     </span>
-                    <span className="font-mono text-[11px] shrink-0">{active ? 'ON' : 'OFF'}</span>
+                    <span className="font-mono text-xs shrink-0">{active ? 'ON' : 'OFF'}</span>
                   </button>
                 );
               })}
@@ -548,15 +548,15 @@ export const NetworkArchitectSandboxLab: React.FC = () => {
                   }}
                   className={`w-full text-left p-3 rounded-lg border transition-colors ${
                     flow === f.id
-                      ? 'bg-white dark:bg-slate-900 border-sky-600 text-slate-900 dark:text-slate-100'
+                      ? 'bg-white dark:bg-slate-900 border-action-deep text-slate-900 dark:text-slate-100'
                       : 'bg-transparent border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-white/60 dark:hover:bg-slate-900/50'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs font-bold">
                     <span>{f.label}</span>
-                    <span className="font-mono text-sky-700 dark:text-sky-400">{f.port}</span>
+                    <span className="font-mono text-action-deep dark:text-action">{f.port}</span>
                   </div>
-                  <p className="text-[11px] opacity-80 mt-0.5">{f.summary}</p>
+                  <p className="text-xs mt-0.5">{f.summary}</p>
                 </button>
               ))}
             </div>
@@ -565,7 +565,7 @@ export const NetworkArchitectSandboxLab: React.FC = () => {
               <button
                 type="button"
                 onClick={handleRunSimulation}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors"
               >
                 <Play className="w-4 h-4" />
                 Lancer la simulation
@@ -592,11 +592,11 @@ export const NetworkArchitectSandboxLab: React.FC = () => {
               >
                 <p className="font-bold flex items-center gap-1.5">
                   {outcome.passed && !(flow === 'telnet' || (flow === 'rdp' && !config.vpnEnabled)) ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : flow === 'telnet' && !outcome.passed ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
-                    <XCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                    <XCircle className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
                   )}
                   {outcome.verdictTitle}
                 </p>

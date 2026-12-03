@@ -412,7 +412,7 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-white/[0.08]">
         <div className="space-y-1.5">
-          <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-mono text-slate-600 dark:text-slate-400">
             Passerelle Simulateurs Externes · 6 kits téléchargeables · {completedCheckpoints}/{totalCheckpoints} étapes terrain validées
           </div>
           <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
@@ -424,7 +424,7 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
         </div>
 
         {/* Category Filter Segmented Control */}
-        <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.08] w-fit">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.08] w-fit">
           {(
             [
               { id: 'all', label: 'Tous (6)' },
@@ -442,7 +442,7 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
               }}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                 filter === f.id
-                  ? 'bg-white dark:bg-[#0F1626] text-[#0369A1] dark:text-sky-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#0F1626] text-action-deep dark:text-action shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -471,11 +471,11 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
                 }}
                 className={`w-full text-left p-4 rounded-xl border transition-colors space-y-1.5 ${
                   selected
-                    ? 'border-[#0284C7] bg-sky-50/70 dark:bg-sky-500/10'
+                    ? 'border-action-deep bg-teal-50/70 dark:bg-teal-500/10'
                     : 'border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] hover:border-slate-300 dark:hover:border-white/20'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
                   <span>{kit.categoryLabel}</span>
                   <span className="tabular-nums">
                     {doneCount}/{kit.checkpoints.length}
@@ -495,7 +495,7 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
           <div className="rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div className="space-y-1">
-                <div className="text-xs font-mono text-[#0369A1] dark:text-sky-400">
+                <div className="text-xs font-mono text-action-deep dark:text-action">
                   {activeKit.categoryLabel} · {activeKit.level}
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -507,7 +507,7 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
                 href={activeKit.officialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985] shrink-0 w-fit"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-action-deep hover:bg-teal-800 shrink-0 w-fit"
               >
                 <span>{activeKit.officialLabel}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -521,7 +521,7 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
             {/* Downloadable Starter Kit File */}
             <div className="rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-[#070D19] text-slate-100 overflow-hidden">
               <div className="px-4 py-2.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                <span className="inline-flex items-center gap-2 text-sky-400">
+                <span className="inline-flex items-center gap-2 text-action">
                   <Terminal className="w-3.5 h-3.5" />
                   {activeKit.filename}
                 </span>
@@ -529,7 +529,7 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
                   <button
                     type="button"
                     onClick={() => handleCopy(activeKit)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/10 hover:bg-white/15 text-slate-200 text-[11px]"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/10 hover:bg-white/15 text-slate-200 text-xs"
                   >
                     {copiedId === activeKit.id ? (
                       <Check className="w-3 h-3 text-emerald-400" />
@@ -541,14 +541,14 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
                   <button
                     type="button"
                     onClick={() => handleDownload(activeKit)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#0369A1] hover:bg-[#075985] text-white text-[11px]"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-action-deep hover:bg-teal-800 text-white text-xs"
                   >
                     <Download className="w-3 h-3" />
                     Télécharger
                   </button>
                 </div>
               </div>
-              <pre className="p-4 text-[11px] font-mono text-slate-200 overflow-x-auto max-h-[260px] leading-relaxed">
+              <pre tabIndex={0} className="p-4 text-xs font-mono text-slate-200 overflow-x-auto max-h-[260px] leading-relaxed">
                 {activeKit.starterContent}
               </pre>
             </div>
@@ -557,7 +557,7 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
             <div className="space-y-2.5 pt-2 border-t border-slate-200/80 dark:border-white/[0.08]">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
-                  <Layers className="w-3.5 h-3.5 text-[#0284C7]" />
+                  <Layers className="w-3.5 h-3.5 text-action-deep" />
                   Validation pratique sur votre poste (sauvegarde locale +140 XP)
                 </span>
               </div>
@@ -572,14 +572,14 @@ export const ExternalSimulatorsHub: React.FC<ExternalSimulatorsHubProps> = ({
                       className="w-full text-left flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200/70 dark:border-white/[0.06] hover:bg-slate-50 dark:hover:bg-white/[0.04] text-xs"
                     >
                       {done ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-amber-700 dark:text-reward shrink-0 mt-0.5" />
                       ) : (
                         <Circle className="w-4 h-4 text-slate-300 dark:text-slate-600 shrink-0 mt-0.5" />
                       )}
                       <span
                         className={
                           done
-                            ? 'text-emerald-700 dark:text-emerald-400 font-medium'
+                            ? 'text-amber-700 dark:text-reward font-medium'
                             : 'text-slate-700 dark:text-slate-300'
                         }
                       >

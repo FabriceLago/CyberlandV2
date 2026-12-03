@@ -124,7 +124,7 @@ export const DhcpNatLab: React.FC = () => {
         <section className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6 space-y-5">
           <div className="flex items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
             <div>
-              <p className="text-xs font-medium text-sky-700 dark:text-sky-400">
+              <p className="text-xs font-medium text-action-deep dark:text-action">
                 Étape 1 · Attribution automatique d&apos;IP locales (DORA)
               </p>
               <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-100">
@@ -152,12 +152,12 @@ export const DhcpNatLab: React.FC = () => {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <Icon className="w-5 h-5 text-sky-700 dark:text-sky-400" />
+                      <Icon className="w-5 h-5 text-action-deep dark:text-action" />
                       <div>
                         <p className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
                           {dev.name}
                         </p>
-                        <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                        <p className="font-mono text-xs text-slate-600 dark:text-slate-400">
                           MAC {dev.mac}
                         </p>
                       </div>
@@ -182,7 +182,7 @@ export const DhcpNatLab: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => advanceDhcp(dev.id)}
-                        className="px-3.5 py-1.5 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors"
+                        className="px-3.5 py-1.5 text-xs font-semibold text-white bg-action-deep hover:bg-teal-800 rounded-lg transition-colors"
                       >
                         {dev.doraStep === 0
                           ? '1. Envoyer DHCP Discover'
@@ -213,7 +213,7 @@ export const DhcpNatLab: React.FC = () => {
         <section className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6 space-y-5">
           <div className="flex items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
             <div>
-              <p className="text-xs font-medium text-sky-700 dark:text-sky-400">
+              <p className="text-xs font-medium text-action-deep dark:text-action">
                 Étape 2 · Traduction d&apos;adresses &amp; de ports (NAT / PAT)
               </p>
               <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-100">
@@ -221,13 +221,13 @@ export const DhcpNatLab: React.FC = () => {
               </h2>
             </div>
             <div className="text-right font-mono text-xs">
-              <p className="text-slate-500 dark:text-slate-400">IP Publique unique (WAN)</p>
-              <p className="font-bold text-sky-700 dark:text-sky-400 tabular-nums">{PUBLIC_BOX_IP}</p>
+              <p className="text-slate-600 dark:text-slate-400">IP Publique unique (WAN)</p>
+              <p className="font-bold text-action-deep dark:text-action tabular-nums">{PUBLIC_BOX_IP}</p>
             </div>
           </div>
 
           <div className="p-3.5 rounded-lg bg-slate-900 text-slate-100 font-mono text-xs flex items-center gap-2.5">
-            <Router className="w-4 h-4 text-sky-400 shrink-0" />
+            <Router className="w-4 h-4 text-action shrink-0" />
             <span className="leading-relaxed">{lastLog}</span>
           </div>
 
@@ -258,7 +258,7 @@ export const DhcpNatLab: React.FC = () => {
             </table>
           </div>
 
-          <div className="p-4 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-xs text-sky-950 dark:text-sky-200 space-y-1.5 leading-relaxed">
+          <div className="p-4 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-xs text-teal-950 dark:text-teal-200 space-y-1.5 leading-relaxed">
             <p className="font-semibold flex items-center gap-1.5">
               <Globe className="w-4 h-4" />
               Pourquoi le NAT a sauvé IPv4 ?
